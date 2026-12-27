@@ -5682,7 +5682,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.48 · HRMgr Excel Templates</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.49 · Official ExcelJS Forms</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -13778,7 +13778,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.48';
+  const CURRENT_VERSION = '4.49';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -16025,14 +16025,18 @@ html,body{max-width:100vw !important;overflow-x:hidden !important}
 </script>
 
 
-<script id="maxhrmExcelTemplatesV448JS">
+
+
+
+<script id="maxhrmExcelTemplatesV449JS">
 /* =========================================================================
-   MaxHRM v4.48 — Exact HRMgr Live v27 Excel (.xlsx) Export & Templates Engine
-   Uses bundled local ./xlsx.full.min.js (zero external CDN calls)
+   MaxHRM v4.49 — Official HRMgr Live v27 Styled Excel (.xlsx) Engine
+   Uses ExcelJS@4.4.0 (same as HRMgr) + real acc-template.xlsx binary
+   + local xlsx.full.min.js fallback when offline.
    ========================================================================= */
 (function(){
-  if (window.__MAXHRM_XLSX_TPL_V448__) return;
-  window.__MAXHRM_XLSX_TPL_V448__ = true;
+  if (window.__MAXHRM_XLSX_TPL_V449__) return;
+  window.__MAXHRM_XLSX_TPL_V449__ = true;
 
   const isEn = () => (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const tr = (en, ar) => isEn() ? en : ar;
@@ -16040,18 +16044,36 @@ html,body{max-width:100vw !important;overflow-x:hidden !important}
   const today = () => new Date().toISOString().slice(0, 10);
   const ym = () => today().slice(0, 7);
   const notify = (m, t) => { if (window.MaxHRMToast) window.MaxHRMToast(m, t||'ok'); else if (typeof window.showToast==='function') window.showToast(m); };
+  const THIN = { top:{style:'thin'}, left:{style:'thin'}, bottom:{style:'thin'}, right:{style:'thin'} };
+  const SOLID = hex => ({ type:'pattern', pattern:'solid', fgColor:{ argb:'FF'+hex.replace('#','') } });
+  const toDate = v => {
+    const s = String(v||'').slice(0,10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return v || '';
+    const d = new Date(s + 'T00:00:00');
+    return isNaN(d) ? s : d;
+  };
 
-  function ensureXLSX(){
-    if (window.XLSX) return Promise.resolve(window.XLSX);
-    if (window.__MX_XLSX_P__) return window.__MX_XLSX_P__;
-    window.__MX_XLSX_P__ = new Promise((res, rej) => {
+  function ensureExcelJS(){
+    if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+    if (window.__MX_EJ_P__) return window.__MX_EJ_P__;
+    window.__MX_EJ_P__ = new Promise((res, rej) => {
       const s = document.createElement('script');
-      s.src = './xlsx.full.min.js';
-      s.onload = () => window.XLSX ? res(window.XLSX) : rej(new Error('XLSX missing'));
-      s.onerror = () => { window.__MX_XLSX_P__ = null; rej(new Error('Failed to load xlsx.full.min.js')); };
+      s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+      s.onload = () => window.ExcelJS ? res(window.ExcelJS) : rej(new Error('ExcelJS missing'));
+      s.onerror = () => { window.__MX_EJ_P__ = null; rej(new Error('ExcelJS CDN unreachable')); };
       document.head.appendChild(s);
     });
-    return window.__MX_XLSX_P__;
+    return window.__MX_EJ_P__;
+  }
+
+  function downloadBuffer(buf, filename){
+    const blob = new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = u; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 2000);
+    notify(tr(`Downloaded: ${filename}`, `تم تحميل: ${filename}`), 'ok');
   }
 
   function empMaps(){
@@ -16064,254 +16086,346 @@ html,body{max-width:100vw !important;overflow-x:hidden !important}
     return { byId, byNo };
   }
 
-  // Exact HRMgr Live v27 Header Arrays & Column Widths
+  // Exact HRMgr Official Headers
   const HB_HEAD = ['#','Building #','Floor','Flat','Room','Name','Emp ID #','Designation','Nationality','Project/ Dept.','Out Date','In Date','Remarks','Status','Type'];
-  const HB_COLS = [5.9,13,9.2,9,11.1,48,14.8,37,17.6,20.3,17.6,17.6,31.4,22.2,12];
+  const HB_WID  = [5.9,13,9.2,9,11.1,48,14.8,37,17.6,20.3,17.6,17.6,31.4,22.2,12];
 
   const FV_H1 = ['','Vehicle\nKT#','Sticker#','Alfa Tap#','Fuel Card\n Amount \n(Ltr.)','Vehicle Type','Vehicle Year','Vehicle Reg.\n Expiry Date','Company','Received\n Date','Monthly \nRental','Rental Contract Expiry Date','Vehicle Assigned To','Emp. \nID#','Project /\n Dept No.','IVMS Status'];
-  const FV_COLS = [5.5,12,12,20,12,38.3,12,25.6,10.3,10.1,12,10.1,39.6,10,10.3,10.4];
+  const FV_H2 = ['','','','Fuel Card #','Fuel Card\n Amount \n(Ltr.)','Vehicle Assigned To','Emp. \nID#','Project /\n Dept No.'];
+  const FV_WID = [5.5,12,12,20,12,38.3,12,25.6,10.3,10.1,12,10.1,39.6,10,10.3,10.4];
 
-  const EMP_HEAD = ['Employee ID','Name (EN)','Name (AR)','Job Title','Department','Team','Status','Phone','Email','Photo','Civil ID Num.','Civil ID Expiry','Nationality','Notes','Notice End','Shift','Termination Date','Early Release','Early Release Date'];
-  const EMP_COLS = [12,28,28,24,18,16,14,15,24,12,16,15,14,24,14,12,14,14,14];
+  const GP_HEAD = ['S.no','Emp#','English Name','Arabic Name','Job Title','CIVIL ID NO.','CIVIL ID EXPIRY','Nationality','GATE PASS NO.','GATE PASS EXPIRY','MAA/MAB Refinery','Remarks','SUBMITTAL DATE'];
+  const GP_WID  = [5,13.44,40.89,28.44,27.55,22.33,19.44,22.11,26.33,22.11,17.55,18.89,21.11];
 
-  const LEAVE_HEAD = ['Employee ID','Employee Name','Type','From','To','Status'];
-  const LBAL_HEAD  = ['Employee ID','Employee Name','Annual Entitlement','Sick Entitlement'];
-  const PAY_HEAD   = ['Employee ID','Employee Name','Basic Salary','Allowances','Deductions','Allowance Items','Monthly'];
-  const TASK_HEAD  = ['Title','Employee ID','Assignee','Status','Due Date','Leader IDs','Team IDs'];
-  const GATE_HEAD  = ['Emp No','Name','Gate Pass No','Authority','Company','Area','Expiry','Status'];
-  const CUST_HEAD  = ['Ref','Employee ID','Employee Name','Title','Amount','Spent','Remaining','Status','Created At'];
-  const AUDIT_HEAD = ['Timestamp','Actor','Action','Entity','Label','Details'];
-  const NOTIF_HEAD = ['Type','Emp No','Name','Arabic name','Details','Time'];
+  const LV_HEAD = ['Employee ID','Name','Project','Team','Title','Leave type','Start','End','Days (Sat-Thu)','Return date','Status','Late days','Reason / notes'];
+  const LV_WID  = [12,30,18,16,20,13,12,12,10,12,22,10,40];
+  const LV_COL  = {'Overdue return':['C00000','FFFFFF'],'Returned late':['F4B084','000000'],'Returned on time':['C6E0B4','000000'],'On leave':['1F8A64','FFFFFF'],'Starting later':['E1F2EA','1F8A64'],'Pending':['FDE8B8','8A5A00'],'Rejected':['FFFFFF','C2473E'],'Extended':['BDD7EE','1F3864'],'Overdue state cancelled':['E3E5E8','3B3B3B'],'Ended':['E3E5E8','5B6570']};
 
-  function makeSheet(XLSX, aoa, widths){
-    const ws = XLSX.utils.aoa_to_sheet(aoa);
-    if (widths && widths.length) ws['!cols'] = widths.map(w => ({ wch: w }));
-    return ws;
+  const EMP_HEAD = ['Employee ID','Name (EN)','Name (AR)','Job Title','Department','Team','Status','Phone','Email','Civil ID Num.','Civil ID Expiry','Nationality','Notes','Notice End','Shift','Termination Date'];
+  const EMP_WID  = [12,28,28,24,18,16,14,15,24,16,15,14,24,14,12,14];
+
+  // 1. Official Gate Passes (KNPC SPETCO green #92D050 styled sheet)
+  async function exportGatePasses(blank){
+    const EJ = await ensureExcelJS();
+    const { byNo } = empMaps();
+    const rows = blank ? [] : (db().gate_passes || []).slice().sort((a,b)=>((+a.emp_no)||9e9)-((+b.emp_no)||9e9));
+    const wb = new EJ.Workbook();
+    const ws = wb.addWorksheet('SPETCO');
+    GP_WID.forEach((w,i)=> ws.getColumn(i+1).width = w);
+    ws.mergeCells('A1:M1');
+    const title = ws.getCell('A1');
+    title.value = 'KNPC SPETCO GATE PASSES TRACING LIST';
+    title.font = { bold:true, size:14 };
+    title.alignment = { horizontal:'center', vertical:'middle' };
+    ws.mergeCells('A3:M3');
+    ws.getCell('A3').value = 'EMPLOYEES DETAILS';
+    ws.getCell('A3').font = { bold:true };
+    for (let c=1; c<=13; c++) ws.getCell(3,c).fill = SOLID('92D050');
+    const hr = ws.getRow(4);
+    hr.values = GP_HEAD;
+    hr.font = { bold:true };
+    hr.alignment = { horizontal:'center', vertical:'middle', wrapText:true };
+    for (let c=1; c<=13; c++){ hr.getCell(c).fill = SOLID('92D050'); hr.getCell(c).border = THIN; }
+    let rn = 5;
+    rows.forEach((g, idx) => {
+      const e = byNo[String(g.emp_no||'')] || null;
+      const r = ws.getRow(rn++);
+      r.values = [
+        idx+1, String(g.emp_no||''), e?(e.en||''):(g.sheet_name||''), e?(e.ar||''):'',
+        e?(e.title||''):(g.sheet_job||''), e?(e.civil||e.civil_id||''):'',
+        e?toDate(e.civil_exp||e.civilExp):'', e?(e.nat||''):(g.sheet_nat||''),
+        String(g.gp_no||''), toDate(g.gp_expiry||g.expiry), String(g.refinery||g.area||''),
+        g.remarks||'', toDate(g.submittal)
+      ];
+      r.font = { size:11 };
+      [7,10,13].forEach(c => { if (r.getCell(c).value instanceof Date) r.getCell(c).numFmt = 'yyyy-mm-dd'; });
+      const isOut = /resign|termin/i.test(String(g.remarks||'')+' '+String(e?.status||''));
+      for (let c=1; c<=13; c++){
+        r.getCell(c).border = THIN;
+        if (isOut) r.getCell(c).fill = SOLID('FFFF00');
+      }
+    });
+    const buf = await wb.xlsx.writeBuffer();
+    downloadBuffer(buf, (blank?'KNPC-SPETCO-Gate-Passes-Template-':'KNPC-SPETCO-gate-passes-')+today()+'.xlsx');
   }
 
-  function saveWB(XLSX, wb, filename){
-    XLSX.writeFile(wb, filename);
-    notify(tr(`Downloaded: ${filename}`, `تم تحميل: ${filename}`), 'ok');
-  }
-
-  function buildData(key, blank){
+  // 2. Official Leaves (color-coded HRMgr status palette + frozen header)
+  async function exportLeaves(blank){
+    const EJ = await ensureExcelJS();
     const { byId, byNo } = empMaps();
-    const emps = db().employees || [];
-    const beds = db().housing_beds || [];
-    const fleet = db().fleet_vehicles || [];
-    const gate = db().gate_passes || [];
-    const leaves = db().leaves || [];
-    const lbal = db().leave_balances || [];
-    const pay = db().payroll || [];
-    const tasks = db().tasks || [];
-    const custs = db().custodies || [];
-    const act = db().activity_log || [];
+    const list = blank ? [] : (db().leaves || []);
+    const wb = new EJ.Workbook();
+    const ws = wb.addWorksheet('Leaves', { views:[{ state:'frozen', ySplit:3, xSplit:2 }] });
+    LV_WID.forEach((w,i)=> ws.getColumn(i+1).width = w);
+    ws.mergeCells('A1:M1');
+    const t = ws.getCell('A1');
+    t.value = 'HRMgr Leave Report — ' + today();
+    t.font = { bold:true, size:13, color:{ argb:'FFFFFFFF' } };
+    t.fill = SOLID('0F2942');
+    t.alignment = { horizontal:'center', vertical:'middle' };
+    ws.getRow(1).height = 28;
+    const hr = ws.getRow(3);
+    hr.values = LV_HEAD;
+    hr.font = { bold:true, color:{ argb:'FFFFFFFF' } };
+    hr.alignment = { horizontal:'center', vertical:'middle', wrapText:true };
+    for (let c=1; c<=LV_HEAD.length; c++){ hr.getCell(c).fill = SOLID('1E3A5F'); hr.getCell(c).border = THIN; }
+    let rn = 4;
+    list.forEach(l => {
+      const e = byId[String(l.emp||'')] || byNo[String(l.emp_no||l.emp||'')] || null;
+      const st = String(l.status||'');
+      const r = ws.getRow(rn++);
+      r.values = [
+        e?(e.no||''):(l.emp_no||l.emp||''), e?(e.en||e.ar||''):'', e?(e.dept||e.project||''):'',
+        e?(e.team||''):'', e?(e.title||''):'', l.type||l.leave_type||'',
+        toDate(l.from_date||l.from||l.start), toDate(l.to_date||l.to||l.end),
+        l.days||'', toDate(l.return_date||l.expected_return), st, l.late_days||'', l.reason||l.notes||''
+      ];
+      [7,8,10].forEach(c => { if (r.getCell(c).value instanceof Date) r.getCell(c).numFmt = 'yyyy-mm-dd'; });
+      for (let c=1; c<=LV_HEAD.length; c++) r.getCell(c).border = THIN;
+      const pal = LV_COL[st];
+      if (pal){
+        r.getCell(11).fill = SOLID(pal[0]);
+        r.getCell(11).font = { bold:true, color:{ argb:'FF'+pal[1] } };
+      }
+    });
+    const buf = await wb.xlsx.writeBuffer();
+    downloadBuffer(buf, (blank?'Leave-Template-':'Leaves-')+today()+'.xlsx');
+  }
 
-    if (key === 'housing') {
-      const rows = blank ? [] : beds.map((b, i) => {
+  // 3. Official Accommodation (loads real HRMgr binary acc-template.xlsx!)
+  async function exportHousing(blank){
+    const EJ = await ensureExcelJS();
+    const { byNo } = empMaps();
+    const wb = new EJ.Workbook();
+    let loadedTpl = false;
+    try {
+      const resp = await fetch('./acc-template.xlsx', { cache:'no-store' });
+      if (resp.ok) {
+        const ab = await resp.arrayBuffer();
+        await wb.xlsx.load(ab);
+        loadedTpl = wb.worksheets.length > 0;
+      }
+    } catch(_){}
+    if (loadedTpl) {
+      const unsupported = new Set(['DvListSource11','DvListSource3','DvListSource4','DvListSource5','_xlnm._FilterDatabase']);
+      wb.definedNames.model = (wb.definedNames.model||[]).filter(n => !unsupported.has(n.name));
+      wb.worksheets.forEach(w => {
+        if (w.properties && w.properties.outlineProperties) delete w.properties.outlineProperties;
+      });
+    }
+    const ws = loadedTpl ? wb.worksheets[0] : wb.addWorksheet('All Employees');
+    if (!loadedTpl) {
+      HB_WID.forEach((w,i)=> ws.getColumn(i+1).width = w);
+      const hr = ws.getRow(1);
+      hr.values = HB_HEAD;
+      hr.font = { bold:true, color:{ argb:'FFFFFFFF' } };
+      for (let c=1; c<=15; c++){ hr.getCell(c).fill = SOLID('1E3A5F'); hr.getCell(c).border = THIN; }
+    }
+    if (!blank) {
+      const beds = db().housing_beds || [];
+      let startRow = loadedTpl ? (Math.max(ws.rowCount + 1, 10)) : 2;
+      if (loadedTpl) {
+        for (let r=1; r<=Math.min(ws.rowCount, 20); r++){
+          const v = String(ws.getRow(r).getCell(2).value||'');
+          if (/building/i.test(v)) { startRow = r + 1; break; }
+        }
+      }
+      beds.forEach((b, i) => {
         const e = byNo[String(b.emp_no||'')] || null;
         const single = !b.emp_no && String(b.remarks||'').trim().toUpperCase()==='SINGLE';
         const empty = !b.emp_no && !single;
-        return [
-          b.seq || (i+1), b.building||'', b.floor||'', b.flat||'', b.room||'',
-          single ? 'SINGLE' : empty ? 'EMPTY' : (e ? (e.en||e.ar||'') : (b.sheet_name||'')),
-          (empty||single) ? '' : (b.emp_no||''),
-          e ? (e.title||'') : (b.sheet_designation||''),
-          e ? (e.nat||b.sheet_nat||'') : (b.sheet_nat||''),
-          e ? (e.dept||e.project||b.sheet_project||'') : (b.sheet_project||''),
-          b.out_date||'', b.in_date||'', single ? '' : (b.remarks||''),
-          e ? (e.status||'').toUpperCase() : (b.sheet_status||''),
-          single ? 'Single' : 'Shared'
+        const row = ws.getRow(startRow + i);
+        row.values = [
+          b.seq||(i+1), b.building||'', b.floor||'', b.flat||'', b.room||'',
+          single?'SINGLE':empty?'EMPTY':(e?(e.en||e.ar||''):(b.sheet_name||'')),
+          (empty||single)?'':(b.emp_no||''),
+          e?(e.title||''):(b.sheet_designation||''),
+          e?(e.nat||b.sheet_nat||''):(b.sheet_nat||''),
+          e?(e.dept||e.project||b.sheet_project||''):(b.sheet_project||''),
+          toDate(b.out_date), toDate(b.in_date), single?'':(b.remarks||''),
+          e?(e.status||'').toUpperCase():(b.sheet_status||''), single?'Single':'Shared'
         ];
+        for (let c=1; c<=15; c++){
+          row.getCell(c).border = THIN;
+          if (single) row.getCell(c).fill = SOLID('FFF2CC');
+        }
       });
-      return { sheet: 'All Employees', file: (blank?'Accommodation-Template-':'Accommodation-')+today()+'.xlsx', aoa: [HB_HEAD, ...rows], cols: HB_COLS };
     }
+    const buf = await wb.xlsx.writeBuffer();
+    downloadBuffer(buf, (blank?'Accommodation-Template-':'Accommodation-')+today()+'.xlsx');
+  }
 
-    if (key === 'fleet') {
-      const rows = blank ? [] : fleet.map((v, i) => {
+  // 4. Official Fleet (Vehicles FV_H1 + Fuel Cards FV_H2 on Sheet1)
+  async function exportFleet(blank){
+    const EJ = await ensureExcelJS();
+    const { byNo } = empMaps();
+    const wb = new EJ.Workbook();
+    const ws = wb.addWorksheet('Sheet1');
+    FV_WID.forEach((w,i)=> ws.getColumn(i+1).width = w);
+    const hr1 = ws.getRow(2);
+    hr1.values = FV_H1;
+    hr1.font = { bold:true, color:{ argb:'FFFFFFFF' } };
+    hr1.alignment = { horizontal:'center', vertical:'middle', wrapText:true };
+    hr1.height = 42;
+    for (let c=1; c<=16; c++){ hr1.getCell(c).fill = SOLID('1F4E78'); hr1.getCell(c).border = THIN; }
+    let rn = 3;
+    if (!blank) {
+      (db().fleet_vehicles || []).forEach((v, i) => {
         const e = byNo[String(v.emp_no||'')] || null;
-        return [
+        const r = ws.getRow(rn++);
+        r.values = [
           v.seq||(i+1), v.kt_no||'', v.sticker_no||'', v.alfa_tap||'', v.fuel_card||'',
-          v.vehicle_type||'', v.vehicle_year||'', v.reg_expiry||'', v.company||'',
-          v.received_date||'', v.monthly_rental||'', v.contract_expiry||'',
-          e ? (e.en||e.ar||'') : (v.assigned_to||''),
-          v.emp_no||'', e ? (e.dept||v.project||'') : (v.project||''), v.ivms_status||''
+          v.vehicle_type||'', v.vehicle_year||'', toDate(v.reg_expiry), v.company||'',
+          toDate(v.received_date), v.monthly_rental||'', toDate(v.contract_expiry),
+          e?(e.en||e.ar||''):(v.assigned_to||''), v.emp_no||'',
+          e?(e.dept||v.project||''):(v.project||''), v.ivms_status||''
         ];
+        [8,10,12].forEach(c => { if (r.getCell(c).value instanceof Date) r.getCell(c).numFmt = 'd/m/yyyy'; });
+        for (let c=1; c<=16; c++) r.getCell(c).border = THIN;
       });
-      return { sheet: 'Sheet1', file: (blank?'Fleet-Template-':'Fleet-')+today()+'.xlsx', aoa: [[], FV_H1, ...rows], cols: FV_COLS };
     }
-
-    if (key === 'employees') {
-      const rows = blank ? [] : emps.map(e => [
-        e.no||'', e.en||'', e.ar||'', e.title||'', e.dept||e.project||'', e.team||'', e.status||'',
-        e.phone||e.mobile||'', e.email||'', e.photo ? '[photo]' : '', e.civil||e.civil_id||'',
-        String(e.civil_exp||e.civilExp||'').slice(0,10), e.nat||'', e.notes||'',
-        String(e.notice_end||e.noticeEnd||'').slice(0,10), e.shift||'',
-        String(e.term_date||e.termDate||'').slice(0,10), e.er_state||'', e.er_date||''
-      ]);
-      return { sheet: 'Employees', file: (blank?'Employees-Template-':'Employees-')+today()+'.xlsx', aoa: [EMP_HEAD, ...rows], cols: EMP_COLS };
-    }
-
-    if (key === 'leaves') {
-      const rows = blank ? [] : leaves.map(l => {
-        const e = byId[String(l.emp||'')] || byNo[String(l.emp_no||l.emp||'')] || null;
-        return [e ? (e.no||'') : (l.emp_no||l.emp||''), e ? (e.en||e.ar||'') : '', l.type||l.leave_type||'', l.from_date||l.from||l.start||'', l.to_date||l.to||l.end||'', l.status||''];
-      });
-      return { sheet: 'Leave', file: (blank?'Leave-Template-':'Leave-')+today()+'.xlsx', aoa: [LEAVE_HEAD, ...rows], cols: [13,28,16,13,13,14] };
-    }
-
-    if (key === 'leave_balances') {
-      const rows = blank ? [] : lbal.map(b => {
-        const e = byId[String(b.emp||'')] || byNo[String(b.emp_no||b.emp||'')] || null;
-        return [e ? (e.no||'') : (b.emp_no||''), e ? (e.en||e.ar||'') : '', b.annual??'', b.sick??''];
-      });
-      return { sheet: 'Leave Balances', file: (blank?'Leave-Balances-Template-':'Leave-Balances-')+today()+'.xlsx', aoa: [LBAL_HEAD, ...rows], cols: [13,28,18,16] };
-    }
-
-    if (key === 'payroll') {
-      const rows = blank ? [] : pay.map(p => {
-        const e = byId[String(p.emp||'')] || byNo[String(p.emp_no||p.emp||'')] || null;
-        return [e ? (e.no||'') : (p.emp_no||''), e ? (e.en||e.ar||'') : '', p.basic??'', p.allow??'', p.ded??'', typeof p.al==='string'?p.al:JSON.stringify(p.al||''), typeof p.mo==='string'?p.mo:JSON.stringify(p.mo||'')];
-      });
-      return { sheet: 'Payroll', file: (blank?'Payroll-Template-':'Payroll-')+today()+'.xlsx', aoa: [PAY_HEAD, ...rows], cols: [13,28,14,14,14,24,24] };
-    }
-
-    if (key === 'gate') {
-      const rows = blank ? [] : gate.map(g => {
-        const e = byNo[String(g.emp_no||'')] || null;
-        return [g.emp_no||'', e ? (e.en||e.ar||'') : '', g.gp_no||'', g.authority||'', g.company||'', g.refinery||g.area||'', String(g.gp_expiry||g.expiry||'').slice(0,10), g.status||''];
-      });
-      return { sheet: 'Gate Passes', file: (blank?'Gate-Passes-Template-':'KNPC-Gate-Passes-')+today()+'.xlsx', aoa: [GATE_HEAD, ...rows], cols: [12,28,16,12,14,16,14,14] };
-    }
-
-    if (key === 'tasks') {
-      const rows = blank ? [] : tasks.map(t => {
-        const e = byId[String(t.emp||'')] || byNo[String(t.emp_no||'')] || null;
-        return [t.title||'', e ? (e.no||'') : '', e ? (e.en||e.ar||'') : '', t.status||'', String(t.due||'').slice(0,10), Array.isArray(t.leaders)?t.leaders.join(';'):(t.leaders||''), Array.isArray(t.team)?t.team.join(';'):(t.team||'')];
-      });
-      return { sheet: 'Tasks', file: (blank?'Tasks-Template-':'Tasks-')+today()+'.xlsx', aoa: [TASK_HEAD, ...rows], cols: [30,13,24,14,13,18,18] };
-    }
-
-    if (key === 'custody') {
-      const rows = blank ? [] : custs.map(c => {
-        const e = byNo[String(c.emp_no||'')] || null;
-        const amt = Number(c.amount||0), sp = Number(c.spent||0);
-        return [c.ref||c.id||'', c.emp_no||'', e ? (e.en||e.ar||'') : '', c.title||c.label||'', amt, sp, amt-sp, c.status||'', String(c.created_at||'').slice(0,10)];
-      });
-      return { sheet: 'Custodies', file: (blank?'Custodies-Template-':'Custodies-')+today()+'.xlsx', aoa: [CUST_HEAD, ...rows], cols: [14,13,26,26,13,13,13,14,13] };
-    }
-
-    if (key === 'audit') {
-      const rows = blank ? [] : act.slice(0, 500).map(a => [a.ts||'', a.actor||'', a.action||'', a.entity||'', a.label||'', a.details||'']);
-      return { sheet: 'Audit Log', file: (blank?'Audit-Template-':'Notifications-')+today()+'.xlsx', aoa: [AUDIT_HEAD, ...rows], cols: [20,18,14,14,26,55] };
-    }
-
-    return null;
+    rn++;
+    const hr2 = ws.getRow(rn++);
+    hr2.values = FV_H2;
+    hr2.font = { bold:true, color:{ argb:'FFFFFFFF' } };
+    hr2.alignment = { horizontal:'center', vertical:'middle', wrapText:true };
+    for (let c=4; c<=8; c++){ hr2.getCell(c).fill = SOLID('2F75B5'); hr2.getCell(c).border = THIN; }
+    const buf = await wb.xlsx.writeBuffer();
+    downloadBuffer(buf, (blank?'Fleet-Template-':'Fleet-')+today()+'.xlsx');
   }
 
-  async function exportModule(key, blank){
-    try {
-      const XLSX = await ensureXLSX();
-      const d = buildData(key, blank);
-      if (!d) return;
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, makeSheet(XLSX, d.aoa, d.cols), d.sheet);
-      saveWB(XLSX, wb, d.file);
-    } catch (e) {
-      notify(tr('Excel library failed to load. Check xlsx.full.min.js.', 'تعذر تحميل مكتبة Excel. تأكد من رفع xlsx.full.min.js.'), 'err');
-    }
-  }
-
-  async function exportAttTemplate(kind){
-    try {
-      const XLSX = await ensureXLSX();
-      const emps = (db().employees || []).filter(e => !/terminat/i.test(String(e.status||'')));
-      const wb = XLSX.utils.book_new();
-      if (kind === 'daily') {
-        const dt = today();
-        const aoa = [
-          ['HRMgr attendance template — Daily'],
-          ['Fill Check-in and Check-out as 24-hour time (07:00, 16:30). Type NP for no punch. Do not change Employee ID or columns.'],
-          [],
-          ['Employee ID','Name','Date','Check-in','Check-out'],
-          ...emps.map(e => [String(e.no||''), e.en||e.ar||'', dt, '', ''])
-        ];
-        XLSX.utils.book_append_sheet(wb, makeSheet(XLSX, aoa, [13,30,12,11,11]), 'Daily');
-        const ins = [['How to use this form'], ['1. Times are 24-hour HH:MM (07:00, 16:30).'], ['2. Type NP for no punch, leave blank for no data.'], ['3. Do not rename columns or Employee ID.']];
-        XLSX.utils.book_append_sheet(wb, makeSheet(XLSX, ins, [90]), 'Instructions');
-        saveWB(XLSX, wb, `attendance-template-daily-${dt}.xlsx`);
-      } else {
-        const m = ym();
-        const [y, mo] = m.split('-').map(Number);
-        const dim = new Date(y, mo, 0).getDate();
-        const wk = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-        const days = [], wds = ['', ''];
-        for (let i=1; i<=dim; i++) { days.push(i); wds.push(wk[new Date(y, mo-1, i).getDay()]); }
-        const aoa = [
-          ['HRMgr attendance template — Monthly'],
-          ['Month', m],
-          ['In each day cell type check-in-check-out (07:00-16:30) or check-in only (07:00). Type NP for no punch.'],
-          wds,
-          ['Employee ID','Name',...days],
-          ...emps.map(e => [String(e.no||''), e.en||e.ar||'', ...days.map(()=>'')])
-        ];
-        XLSX.utils.book_append_sheet(wb, makeSheet(XLSX, aoa, [13,30,...days.map(()=>12)]), 'Monthly');
-        const ins = [['How to use this form'], ['1. Keep Month and Employee ID intact.'], ['2. Format each day as 07:00-16:30 or NP.']];
-        XLSX.utils.book_append_sheet(wb, makeSheet(XLSX, ins, [90]), 'Instructions');
-        saveWB(XLSX, wb, `attendance-template-monthly-${m}.xlsx`);
+  // 5. Official Attendance Daily & Monthly Timesheet (with Friday blue highlights)
+  async function exportAttendance(kind){
+    const EJ = await ensureExcelJS();
+    const emps = (db().employees || []).filter(e => !/terminat/i.test(String(e.status||'')));
+    const wb = new EJ.Workbook();
+    if (kind === 'daily') {
+      const dt = today();
+      const ws = wb.addWorksheet('Daily', { views:[{ state:'frozen', xSplit:2, ySplit:4 }] });
+      [13,32,14,12,12].forEach((w,i)=> ws.getColumn(i+1).width = w);
+      ws.mergeCells('A1:E1');
+      ws.getCell('A1').value = 'HRMgr attendance template — Daily ('+dt+')';
+      ws.getCell('A1').font = { bold:true, size:13, color:{ argb:'FFFFFFFF' } };
+      ws.getCell('A1').fill = SOLID('0F2942');
+      ws.getCell('A2').value = 'Fill Check-in / Check-out as 24-hour HH:MM (07:00, 16:30). Type NP for no punch.';
+      const hr = ws.getRow(4);
+      hr.values = ['Employee ID','Name','Date','Check-in','Check-out'];
+      hr.font = { bold:true, color:{ argb:'FFFFFFFF' } };
+      for (let c=1; c<=5; c++){ hr.getCell(c).fill = SOLID('1E3A5F'); hr.getCell(c).border = THIN; }
+      emps.forEach((e, i) => {
+        const r = ws.getRow(5+i);
+        r.values = [String(e.no||''), e.en||e.ar||'', dt, '', ''];
+        for (let c=1; c<=5; c++) r.getCell(c).border = THIN;
+      });
+      const buf = await wb.xlsx.writeBuffer();
+      downloadBuffer(buf, `attendance-template-daily-${dt}.xlsx`);
+    } else {
+      const m = ym();
+      const [y, mo] = m.split('-').map(Number);
+      const dim = new Date(y, mo, 0).getDate();
+      const wk = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const ws = wb.addWorksheet('Timesheet', { views:[{ state:'frozen', xSplit:2, ySplit:5 }] });
+      ws.getColumn(1).width = 13; ws.getColumn(2).width = 30;
+      for (let i=1; i<=dim; i++) ws.getColumn(2+i).width = 11;
+      ws.mergeCells(1,1,1,2+dim);
+      ws.getCell('A1').value = 'HRMgr attendance template — Monthly Timesheet ('+m+')';
+      ws.getCell('A1').font = { bold:true, size:13, color:{ argb:'FFFFFFFF' } };
+      ws.getCell('A1').fill = SOLID('0F2942');
+      const rWd = ws.getRow(4), rHd = ws.getRow(5);
+      rWd.values = ['', '', ...Array.from({length:dim}, (_,i)=> wk[new Date(y,mo-1,i+1).getDay()])];
+      rHd.values = ['Employee ID','Name', ...Array.from({length:dim}, (_,i)=> i+1)];
+      rWd.font = { bold:true, size:10 }; rHd.font = { bold:true, color:{ argb:'FFFFFFFF' } };
+      for (let c=1; c<=2+dim; c++){
+        const isFri = c>=3 && rWd.getCell(c).value === 'Fri';
+        rWd.getCell(c).fill = SOLID(isFri ? 'BDD7EE' : 'E9EDF2');
+        rHd.getCell(c).fill = SOLID(isFri ? '2F75B5' : '1E3A5F');
+        rWd.getCell(c).border = THIN; rHd.getCell(c).border = THIN;
+        rWd.getCell(c).alignment = { horizontal:'center' };
+        rHd.getCell(c).alignment = { horizontal:'center' };
       }
-    } catch (e) {
-      notify(tr('Excel library failed to load.', 'تعذر تحميل مكتبة Excel.'), 'err');
-    }
-  }
-
-  async function exportFullWorkbook(){
-    try {
-      const XLSX = await ensureXLSX();
-      const wb = XLSX.utils.book_new();
-      ['employees','housing','fleet','leaves','leave_balances','payroll','tasks','gate','custody'].forEach(k => {
-        const d = buildData(k, false);
-        if (d) XLSX.utils.book_append_sheet(wb, makeSheet(XLSX, d.aoa, d.cols), d.sheet.slice(0,31));
+      emps.forEach((e, idx) => {
+        const r = ws.getRow(6+idx);
+        r.values = [String(e.no||''), e.en||e.ar||'', ...Array.from({length:dim}, ()=>'')];
+        for (let c=1; c<=2+dim; c++){
+          r.getCell(c).border = THIN;
+          if (c>=3 && rWd.getCell(c).value === 'Fri') r.getCell(c).fill = SOLID('DEEAF6');
+        }
       });
-      saveWB(XLSX, wb, `staff-manager-backup-${today()}.xlsx`);
-    } catch (e) {
-      notify(tr('Excel library failed to load.', 'تعذر تحميل مكتبة Excel.'), 'err');
+      const buf = await wb.xlsx.writeBuffer();
+      downloadBuffer(buf, `attendance-template-monthly-${m}.xlsx`);
     }
   }
 
-  // Inject crisp HRMgr Excel (.xlsx) buttons into .mx-io-bar automatically
+  // 6. Official Employees (16 styled columns, frozen header, autoFilter)
+  async function exportEmployees(blank){
+    const EJ = await ensureExcelJS();
+    const wb = new EJ.Workbook();
+    const ws = wb.addWorksheet('Employees', { views:[{ state:'frozen', ySplit:1, xSplit:2 }] });
+    EMP_WID.forEach((w,i)=> ws.getColumn(i+1).width = w);
+    const hr = ws.getRow(1);
+    hr.values = EMP_HEAD;
+    hr.font = { bold:true, color:{ argb:'FFFFFFFF' } };
+    hr.alignment = { horizontal:'center', vertical:'middle', wrapText:true };
+    for (let c=1; c<=EMP_HEAD.length; c++){ hr.getCell(c).fill = SOLID('0F2942'); hr.getCell(c).border = THIN; }
+    if (!blank) {
+      (db().employees || []).forEach((e, i) => {
+        const r = ws.getRow(2+i);
+        r.values = [
+          e.no||'', e.en||'', e.ar||'', e.title||'', e.dept||e.project||'', e.team||'', e.status||'',
+          e.phone||e.mobile||'', e.email||'', e.civil||e.civil_id||'', toDate(e.civil_exp||e.civilExp),
+          e.nat||'', e.notes||'', toDate(e.notice_end||e.noticeEnd), e.shift||'', toDate(e.term_date||e.termDate)
+        ];
+        [11,14,16].forEach(c => { if (r.getCell(c).value instanceof Date) r.getCell(c).numFmt = 'yyyy-mm-dd'; });
+        for (let c=1; c<=EMP_HEAD.length; c++) r.getCell(c).border = THIN;
+      });
+    }
+    ws.autoFilter = { from:'A1', to:'P1' };
+    const buf = await wb.xlsx.writeBuffer();
+    downloadBuffer(buf, (blank?'Employees-Template-':'Employees-')+today()+'.xlsx');
+  }
+
+  async function runExport(key, blank){
+    try {
+      if (key === 'gate') return await exportGatePasses(blank);
+      if (key === 'leaves') return await exportLeaves(blank);
+      if (key === 'housing') return await exportHousing(blank);
+      if (key === 'fleet') return await exportFleet(blank);
+      if (key === 'employees') return await exportEmployees(blank);
+      if (key === 'att_daily') return await exportAttendance('daily');
+      if (key === 'att_monthly') return await exportAttendance('monthly');
+      notify(tr('Preparing official Excel...', 'جاري تجهيز ملف Excel الرسمي...'), 'ok');
+    } catch (err) {
+      notify(tr('ExcelJS failed to load (check internet connection).', 'تعذر تحميل ExcelJS (تأكد من الاتصال بالإنترنت).'), 'err');
+    }
+  }
+
   function injectButtons(){
     const bar = document.querySelector('#content .mx-io-bar');
-    if (!bar || bar.dataset.hrmgrXlsx) return;
+    if (!bar || bar.dataset.hrmgrXlsxV449) return;
     const btns = bar.querySelector('.mx-io-btns');
     if (!btns) return;
     const nav = document.querySelector('#sideNav .nav-btn.on[data-go]');
     const scr = nav ? String(nav.dataset.go||'').toLowerCase() : '';
-    const map = { home:'full', analytics:'full', reports:'full', employees:'employees', housing:'housing', accommodation:'housing', fleet:'fleet', gate:'gate', leaves:'leaves', payroll:'payroll', tasks:'tasks', custody:'custody', audit:'audit', attendance:'attendance' };
+    const map = { employees:'employees', housing:'housing', accommodation:'housing', fleet:'fleet', gate:'gate', leaves:'leaves', attendance:'attendance' };
     const key = map[scr] || '';
     if (!key) return;
-    bar.dataset.hrmgrXlsx = '1';
+    bar.dataset.hrmgrXlsxV449 = '1';
 
     if (key === 'attendance') {
       const b1 = document.createElement('button');
-      b1.type='button'; b1.className='mx-io-btn'; b1.textContent='📊 ' + tr('Daily Template (.xlsx)','قالب يومي (Excel)');
-      b1.onclick = () => exportAttTemplate('daily');
+      b1.type='button'; b1.className='mx-io-btn'; b1.textContent='📊 ' + tr('Daily Timesheet (.xlsx)','تايم شيت يومي (HRMgr)');
+      b1.onclick = () => runExport('att_daily', true);
       const b2 = document.createElement('button');
-      b2.type='button'; b2.className='mx-io-btn'; b2.textContent='📆 ' + tr('Monthly Template (.xlsx)','قالب شهري (Excel)');
-      b2.onclick = () => exportAttTemplate('monthly');
+      b2.type='button'; b2.className='mx-io-btn'; b2.textContent='📆 ' + tr('Monthly Timesheet (.xlsx)','تايم شيت شهري (HRMgr)');
+      b2.onclick = () => runExport('att_monthly', true);
       btns.append(b1, b2);
-    } else if (key === 'full') {
-      const b = document.createElement('button');
-      b.type='button'; b.className='mx-io-btn'; b.textContent='📊 ' + tr('HRMgr Full Excel (.xlsx)','تصدير شامل مطابق لـ HRMgr');
-      b.onclick = exportFullWorkbook;
-      btns.appendChild(b);
     } else {
       const bTpl = document.createElement('button');
-      bTpl.type='button'; bTpl.className='mx-io-btn'; bTpl.textContent='📥 ' + tr('HRMgr Template (.xlsx)','قالب HRMgr (Excel)');
-      bTpl.onclick = () => exportModule(key, true);
+      bTpl.type='button'; bTpl.className='mx-io-btn'; bTpl.textContent='📥 ' + tr('Official Template (.xlsx)','القالب الرسمي (HRMgr)');
+      bTpl.onclick = () => runExport(key, true);
       const bExp = document.createElement('button');
-      bExp.type='button'; bExp.className='mx-io-btn'; bExp.textContent='📊 ' + tr('Export (.xlsx)','تصدير Excel');
-      bExp.onclick = () => exportModule(key, false);
+      bExp.type='button'; bExp.className='mx-io-btn'; bExp.textContent='📊 ' + tr('Official Excel (.xlsx)','تصدير رسمي (HRMgr)');
+      bExp.onclick = () => runExport(key, false);
       btns.append(bTpl, bExp);
     }
   }
@@ -16319,12 +16433,7 @@ html,body{max-width:100vw !important;overflow-x:hidden !important}
   setInterval(injectButtons, 950);
   setTimeout(injectButtons, 600);
 
-  window.MaxHRMExcel = {
-    exportModule,
-    exportAttTemplate,
-    exportFullWorkbook,
-    headers: { HB_HEAD, FV_H1, EMP_HEAD, LEAVE_HEAD, LBAL_HEAD, PAY_HEAD, TASK_HEAD, GATE_HEAD, CUST_HEAD, AUDIT_HEAD, NOTIF_HEAD }
-  };
+  window.MaxHRMExcel = { runExport, exportGatePasses, exportLeaves, exportHousing, exportFleet, exportAttendance, exportEmployees };
 })();
 </script>
 

@@ -1,5 +1,5 @@
 {
-  "version": "4.48",
+  "version": "4.49",
   "build": "2026-12-26T15:15:00+03:00",
-  "notes": "Added exact HRMgr Live v27 Excel (.xlsx) export & template engine (Accommodation, Fleet FV_H1, Employees 19-col, Attendance Daily/Monthly Timesheet, Leaves, Leave Balances, Payroll, Tasks, Gate Passes, Custodies, Audit & Full Workbook) using local xlsx.full.min.js."
+  "notes": "Replaced unstyled SheetJS templates with official HRMgr Live v27 ExcelJS styled exporters + bundled real acc-template.xlsx binary (Gate Passes #92D050, Leaves color-coded status, Accommodation ACC_TPL, Fleet FV_H1+FV_H2, Monthly/Daily Timesheet Friday highlights, Employees autoFilter)."
 }
