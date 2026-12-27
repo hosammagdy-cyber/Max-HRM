@@ -1,5 +1,5 @@
 {
-  "version": "4.46",
+  "version": "4.47",
   "build": "2026-12-26T15:15:00+03:00",
-  "notes": "Upgraded Global Quick Search across Profile 360, ID Card, Quick Edit, Gate Passes, Housing, Fleet, Leaves & Custodies. Added explicit Update button in sidebar footer."
+  "notes": "Fixed 'Use the existing workflow for these fields' RPC error in save_employee_revision_s by matching HRMgr exact allowlist (removed res_exp & notice_end from p_fields, marked read-only in modal)."
 }
