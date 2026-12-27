@@ -5682,7 +5682,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.45 · Quick Action Edit</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.46 · Global Search & Update</div>
+      <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
   </aside>
@@ -8706,17 +8707,115 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     document.getElementById('cmdBg').classList.add('open');
     const inp=document.getElementById('cmdIn'); inp.value=''; inp.focus();
     const paint = q => {
-      const ql=q.toLowerCase();
-      const hits=[
-        ...([
-          {ar:'إعدادات الطباعة والمشاركة',en:'Print & Share Settings',ico:'🖨️',fn:()=>openPrintShare(null,'print')},
-          {ar:'مشاركة ملخص الشاشة عبر واتساب',en:'Share Screen Summary (WhatsApp)',ico:'📤',fn:()=>openPrintShare(null,'share')}
-        ].filter(a=>(a.ar+a.en).toLowerCase().includes(ql)).map(a=>({lab:a.ico+' '+a[lang],fn:a.fn}))),
-        ...SCREENS.filter(s=>(s.ar+s.en).toLowerCase().includes(ql)).map(s=>({lab:s.icon+' '+s[lang],fn:()=>{curScreen=s.id;render();}})),
-        ...STATE.employees.filter(e=>[e.en,e.ar,e.no,e.dept].join(' ').toLowerCase().includes(ql)).slice(0,6).map(e=>({lab:`🪪 ${empName(e)} (#${e.no})`,fn:()=>openIdCard(e.id)})),
-        ...STATE.fleet.filter(v=>(v.plate+' '+v.vehicle).toLowerCase().includes(ql)).slice(0,4).map(v=>({lab:`🚗 ${v.plate} — ${v.vehicle}`,fn:()=>{curScreen='fleet';render();}}))
-      ];
-      document.getElementById('cmdList').innerHTML=hits.map((h,i)=>`<button class="nav-btn" data-hi="${i}">${esc(h.lab)}</button>`).join('') || `<div style="padding:18px;text-align:center;color:var(--muted)">${t('No results found','لا توجد نتائج مطابقة')}</div>`;
+      const ql=String(q||'').trim().toLowerCase();
+      const db = window.__MAXHRM_LIVE_DB__ || {};
+      const empByNo = {}, empById = {};
+      (STATE.employees||[]).forEach(e=>{
+        if(e.no) empByNo[String(e.no).trim()] = e;
+        if(e.id) empById[String(e.id).trim()] = e;
+      });
+      const ename = (noOrId) => {
+        const e = empByNo[String(noOrId||'').trim()] || empById[String(noOrId||'').trim()];
+        return e ? empName(e) : '';
+      };
+
+      const hits = [];
+      const pushHit = (ico, cat, lab, sub, fn) => hits.push({ ico, cat, lab, sub: sub || '', fn });
+
+      // 1. Employees (match name, no, civil, phone, title, dept) — offer 360° Profile, ID Card, and Quick Edit
+      const matchedEmps = ql
+        ? (STATE.employees||[]).filter(e => [e.en,e.ar,e.no,e.dept,e.project,e.title,e.civil,e.phone].join(' ').toLowerCase().includes(ql)).slice(0,5)
+        : (STATE.employees||[]).slice(0,3);
+
+      matchedEmps.forEach(e => {
+        const meta = [e.dept||e.project||'', e.title||'', e.status||''].filter(Boolean).join(' · ');
+        pushHit('👤', t('PROFILE','الملف'), `${empName(e)} (#${e.no})`, meta || t('Open 360° employee profile','فتح الملف الشامل 360°'), () => {
+          if(window.MaxHRMOpen360) window.MaxHRMOpen360(e.id);
+          else { curScreen='employees'; render(); }
+        });
+        if(ql){
+          pushHit('🪪', t('ID CARD','بطاقة الهوية'), `${empName(e)} (#${e.no})`, t('Digital Employee ID + QR Code','البطاقة الرقمية ورمز QR'), () => openIdCard(e.id));
+          if(window.MaxHRMNativeEdit && window.MaxHRMNativeEdit.openEmp){
+            pushHit('✎', t('QUICK EDIT','تعديل سريع'), `${t('Edit','تعديل')}: ${empName(e)} (#${e.no})`, t('Civil ID, phone, expiry, revision RPC','المدنية، الهاتف، الانتهاء، تعديل رسمي'), () => window.MaxHRMNativeEdit.openEmp(e.id));
+          }
+        }
+      });
+
+      if(ql){
+        // 2. Gate Passes
+        (STATE.gate||[]).filter(g => {
+          const en = ename(g.emp_no);
+          return [g.gp_no,g.emp_no,g.authority,g.area,g.status,en].join(' ').toLowerCase().includes(ql);
+        }).slice(0,5).forEach(g => {
+          const en = ename(g.emp_no);
+          pushHit('🛂', t('GATE PASS','تصريح دخول'), `${t('Pass','تصريح')} ${g.gp_no||'—'}${en?' — '+en:''} (#${g.emp_no||'—'})`, [g.authority, g.area, g.gp_expiry].filter(Boolean).join(' · '), () => { curScreen='gate'; render(); });
+        });
+
+        // 3. Housing Beds
+        (STATE.beds||[]).filter(b => {
+          const en = ename(b.emp_no);
+          return [b.emp_no,b.bldg,b.floor,b.flat,b.room,b.remarks,en].join(' ').toLowerCase().includes(ql);
+        }).slice(0,5).forEach(b => {
+          const en = ename(b.emp_no);
+          const roomTxt = String(b.room||'').replace(/^room\s*/i,'');
+          pushHit('🏠', t('HOUSING','السكن'), `${b.bldg||'—'} · ${t('Flat','شقة')} ${b.flat||'—'} · ${t('Room','غرفة')} ${roomTxt||'—'}`, en ? `${en} (#${b.emp_no})` : (b.remarks || t('Vacant','شاغر')), () => { curScreen='housing'; render(); });
+        });
+
+        // 4. Fleet Vehicles
+        (STATE.fleet||[]).filter(v => {
+          const en = ename(v.emp_no);
+          return [v.plate,v.vehicle,v.emp_no,v.year,v.color,en].join(' ').toLowerCase().includes(ql);
+        }).slice(0,5).forEach(v => {
+          const en = ename(v.emp_no);
+          pushHit('🚗', t('FLEET','الأسطول'), `${v.plate||'—'} — ${v.vehicle||'Vehicle'}`, en ? `${en} (#${v.emp_no})` : (v.reg_expiry||''), () => { curScreen='fleet'; render(); });
+        });
+
+        // 5. Leaves
+        const rawLeaves = Array.isArray(db.leaves) ? db.leaves : (STATE.leaves||[]);
+        rawLeaves.filter(l => {
+          const en = ename(l.emp_no || l.emp);
+          return [l.emp_no,l.emp,l.type,l.leave_type,l.status,l.start,l.from_date,l.end,l.to_date,en].join(' ').toLowerCase().includes(ql);
+        }).slice(0,5).forEach(l => {
+          const ref = l.emp_no || l.emp || '';
+          const en = ename(ref);
+          const range = [l.from_date||l.start||'', l.to_date||l.end||l.expected_return||''].filter(Boolean).join(' → ');
+          pushHit('🏖️', t('LEAVE','إجازة'), `${en||t('Employee','موظف')} (#${ref||'—'}) — ${l.leave_type||l.type||t('Leave','إجازة')}`, [range, l.status||''].filter(Boolean).join(' · '), () => { curScreen='leaves'; render(); });
+        });
+
+        // 6. Custodies
+        const rawCust = Array.isArray(db.custodies) ? db.custodies : (STATE.custody||[]);
+        rawCust.filter(c => {
+          const en = ename(c.emp_no || c.emp);
+          return [c.emp_no,c.ref,c.title,c.label,c.status,en].join(' ').toLowerCase().includes(ql);
+        }).slice(0,4).forEach(c => {
+          const ref = c.emp_no || '';
+          const en = ename(ref);
+          pushHit('💼', t('CUSTODY','عهدة'), `${c.title||c.label||c.ref||t('Custody','عهدة')}${en?' — '+en:''}`, [ref?'#'+ref:'', c.amount||'', c.status||''].filter(Boolean).join(' · '), () => { curScreen='custody'; render(); });
+        });
+      }
+
+      // 7. Print/Share & Screens
+      [
+        {ar:'إعدادات الطباعة والمشاركة',en:'Print & Share Settings',ico:'🖨️',fn:()=>openPrintShare(null,'print')},
+        {ar:'مشاركة ملخص الشاشة عبر واتساب',en:'Share Screen Summary (WhatsApp)',ico:'📤',fn:()=>openPrintShare(null,'share')}
+      ].filter(a=>(a.ar+a.en).toLowerCase().includes(ql)).forEach(a=>{
+        pushHit(a.ico, t('ACTION','إجراء'), a[lang], '', a.fn);
+      });
+
+      SCREENS.filter(s=>(s.ar+s.en).toLowerCase().includes(ql)).slice(0, ql?6:8).forEach(s=>{
+        pushHit(s.icon, t('PAGE','شاشة'), s[lang], '', ()=>{curScreen=s.id;render();});
+      });
+
+      document.getElementById('cmdList').innerHTML = hits.map((h,i)=>`
+        <button class="nav-btn mx-cmd-row" data-hi="${i}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:9px 10px;border-radius:10px">
+          <span style="font-size:17px;flex:0 0 24px;text-align:center">${h.ico}</span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(h.lab)}</span>
+            ${h.sub?`<span style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(h.sub)}</span>`:''}
+          </span>
+          <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--accent-soft,rgba(37,99,235,.12));color:var(--accent,#2563eb);flex-shrink:0">${esc(h.cat)}</span>
+        </button>`).join('') || `<div style="padding:18px;text-align:center;color:var(--muted)">${t('No results found','لا توجد نتائج مطابقة')}</div>`;
+
       document.querySelectorAll('#cmdList [data-hi]').forEach(b=>b.onclick=()=>{document.getElementById('cmdBg').classList.remove('open');hits[+b.dataset.hi].fn();});
     };
     inp.oninput=()=>paint(inp.value);
@@ -10942,7 +11041,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       <div class="emp">${avHtml}<div><div style="font-size:18px;font-weight:800">${name}</div><div style="font-size:13px;color:#334155;margin-top:3px">${job} • ${proj}</div><div style="font-size:12px;color:#64748b;margin-top:3px">${tt('Employee #','الرقم الوظيفي')}: <b>${no}</b></div></div></div>
       ${bodyHtml}
       <script>setTimeout(()=>window.print(), 280);<\/script>
-    </body>
+    
+</body>
 </body></html>`);
     w.document.close();
   }
@@ -13678,7 +13778,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.45';
+  const CURRENT_VERSION = '4.46';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -15856,5 +15956,69 @@ html,body{max-width:100vw !important;overflow-x:hidden !important}
   }
 }
 </style>
+
+<script id="maxhrmManualUpdateV446JS">
+(function(){
+  function isEn(){ return (document.documentElement.lang || '').toLowerCase().startsWith('en'); }
+  function tr(en, ar){ return isEn() ? en : ar; }
+  function syncLbl(){
+    const txt = document.getElementById('mxManualUpdateTxt');
+    if (txt && !txt.dataset.busy) txt.textContent = tr('Check for Update', 'تحديث النظام');
+  }
+  function wire(){
+    const btn = document.getElementById('mxManualUpdateBtn');
+    if (!btn || btn.dataset.wired) return;
+    btn.dataset.wired = '1';
+    syncLbl();
+    btn.addEventListener('click', async () => {
+      const txt = document.getElementById('mxManualUpdateTxt');
+      if (txt) { txt.dataset.busy = '1'; txt.textContent = tr('Checking...', 'جاري الفحص...'); }
+      btn.disabled = true;
+      try {
+        const cur = (window.MaxHRMUpdater && window.MaxHRMUpdater.version) || '4.46';
+        let latest = cur;
+        try {
+          const r = await fetch('./version.json?ts=' + Date.now(), { cache: 'no-store' });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.version) latest = String(j.version).trim();
+          }
+        } catch(_){}
+        if ('serviceWorker' in navigator) {
+          try {
+            const reg = await navigator.serviceWorker.getRegistration('./sw.js');
+            if (reg) await reg.update();
+          } catch(_){}
+        }
+        if (window.MaxHRMUpdater && window.MaxHRMUpdater.checkNow) {
+          await window.MaxHRMUpdater.checkNow();
+        }
+        if (latest !== cur) {
+          if (typeof window.showToast === 'function') window.showToast(tr('New version found: v'+latest+' — updating...', 'تم العثور على نسخة جديدة: v'+latest+' — جاري التحديث...'));
+          if (window.MaxHRMUpdater && window.MaxHRMUpdater.applyUpdate) window.MaxHRMUpdater.applyUpdate();
+          else location.reload();
+        } else {
+          const msg = tr('You are on the latest version (v'+cur+'). Tap OK to hard refresh.', 'أنت على أحدث نسخة (v'+cur+'). اضغط موافق لإعادة التحميل.');
+          if (confirm(msg)) {
+            if ('caches' in window) {
+              try {
+                const ks = await caches.keys();
+                await Promise.all(ks.map(k => caches.delete(k)));
+              } catch(_){}
+            }
+            location.reload();
+          }
+        }
+      } finally {
+        btn.disabled = false;
+        if (txt) { delete txt.dataset.busy; syncLbl(); }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+  setTimeout(wire, 800);
+})();
+</script>
 </body>
 </html>
