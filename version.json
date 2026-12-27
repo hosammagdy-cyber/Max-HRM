@@ -1,4 +1,5 @@
 {
-  "version": "4.41",
-  "build": "2026-12-26T15:15:00+03:00"
+  "version": "4.45",
+  "build": "2026-12-26T15:15:00+03:00",
+  "notes": "Added Quick Edit action button in Action Center & Data Integrity rows opening save_employee_revision_s pre-filled with the exact employee and focused directly on the missing/expiring field."
 }
