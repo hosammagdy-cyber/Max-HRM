@@ -3,6 +3,10 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://grwptanungnqllvpqeag.supabase.co; connect-src 'self' https://grwptanungnqllvpqeag.supabase.co wss://grwptanungnqllvpqeag.supabase.co https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'self';
+
+/version.json
+  Cache-Control: no-cache, no-store, must-revalidate
 
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate

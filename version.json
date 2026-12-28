@@ -1,5 +1,5 @@
 {
-  "version": "4.49",
+  "version": "4.50",
   "build": "2026-12-26T15:15:00+03:00",
-  "notes": "Replaced unstyled SheetJS templates with official HRMgr Live v27 ExcelJS styled exporters + bundled real acc-template.xlsx binary (Gate Passes #92D050, Leaves color-coded status, Accommodation ACC_TPL, Fleet FV_H1+FV_H2, Monthly/Daily Timesheet Friday highlights, Employees autoFilter)."
+  "notes": "All 5 high-impact audit upgrades: acc-template.xlsx cached in sw.js, Range-paginated sbGet (no silent 2000-row cutoff), MaxHRMDialog themed toasts/modals overriding native alert(), centralized rAF UI hook bus replacing 3 DOM polling intervals, and strict CSP in _headers."
 }
