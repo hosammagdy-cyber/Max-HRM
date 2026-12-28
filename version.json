@@ -1,5 +1,5 @@
 {
-  "version": "4.55",
-  "build": "v4.55",
-  "notes": "5 genuinely distinct architectural themes (Carbon Sharp, Swiss Bronze, Emerald Ops, Sapphire Glass, Nordic Slate) in Light & Dark modes"
+  "version": "4.57",
+  "build": "v4.57",
+  "notes": "Distinct icons, colors & badges for Pickup, SUV, Sedan, Bus, Heavy Truck, Generator & Site Equipment + broken avatar fallback"
 }
