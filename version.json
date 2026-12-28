@@ -1,5 +1,5 @@
 {
-  "version": "4.50",
+  "version": "4.52",
   "build": "2026-12-26T15:15:00+03:00",
-  "notes": "All 5 high-impact audit upgrades: acc-template.xlsx cached in sw.js, Range-paginated sbGet (no silent 2000-row cutoff), MaxHRMDialog themed toasts/modals overriding native alert(), centralized rAF UI hook bus replacing 3 DOM polling intervals, and strict CSP in _headers."
+  "notes": "Unified Design System contrast & anti-overflow layer, Single Source of Truth API (MaxHRMEmpSSOT), and event-driven Contextual Quick Edit buttons on Employee Cards, clickable status badges, and Focus Inbox rows."
 }
