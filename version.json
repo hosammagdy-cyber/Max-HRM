@@ -1,5 +1,5 @@
 {
-  "version": "4.58",
-  "build": "v4.58",
-  "notes": "Fix white inputs & invisible date text in dark mode (--surface-2 alias), fit Approver Substitutes table without horizontal scrollbar, soften Sapphire input/button radius, and remove hardcoded demo rows"
+  "version": "4.59",
+  "build": "v4.59",
+  "notes": "Fix employee card header overlaps (#emp_no hidden behind photo, On leave overlapping department pill) and instant initials fallback for broken photos"
 }
