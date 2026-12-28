@@ -1,5 +1,5 @@
 {
-  "version": "4.57",
-  "build": "v4.57",
-  "notes": "Distinct icons, colors & badges for Pickup, SUV, Sedan, Bus, Heavy Truck, Generator & Site Equipment + broken avatar fallback"
+  "version": "4.58",
+  "build": "v4.58",
+  "notes": "Fix white inputs & invisible date text in dark mode (--surface-2 alias), fit Approver Substitutes table without horizontal scrollbar, soften Sapphire input/button radius, and remove hardcoded demo rows"
 }

@@ -2802,7 +2802,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.57] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.58] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.57 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.58 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -5829,8 +5829,8 @@ html[data-palette="sapphire"] {
   --accent: #0284c7;
   --accent-soft: rgba(14,165,233,.16);
   --mx-r-card: 18px;
-  --mx-r-btn: 999px;
-  --mx-r-in: 14px;
+  --mx-r-btn: 10px;
+  --mx-r-in: 10px;
   --mx-blur: 16px;
   --mx-shadow-card: 0 12px 32px rgba(29,78,216,.10);
   --mx-btn-bg: linear-gradient(135deg, #0284c7, #2563eb);
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.57 contrast & native control alignment --- */
+/* --- v4.58 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6082,10 +6082,63 @@ html[data-palette] .score-num,
 html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
+
+/* --- v4.58: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+html[data-palette] {
+  --surface: var(--card) !important;
+  --surface-2: var(--card-alt) !important;
+}
+html[data-palette] .mdr-mini-form input,
+html[data-palette] .mdr-mini-form select,
+html[data-palette] .mdr-mini-form textarea,
+html[data-palette] input[type="date"],
+html[data-palette] input[type="time"],
+html[data-palette] .in,
+html[data-palette] .sel {
+  background: var(--card-alt) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: var(--mx-r-in, 10px) !important;
+}
+html[data-palette] .mdr-mini-form input::placeholder,
+html[data-palette] .in::placeholder {
+  color: var(--muted) !important;
+  opacity: 0.85 !important;
+}
+html[data-palette][data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-palette][data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.92) brightness(1.1);
+  opacity: 0.85;
+  cursor: pointer;
+}
+html[data-palette] .mdr-card .mdr-table {
+  font-size: 11.8px !important;
+  width: 100% !important;
+}
+html[data-palette] .mdr-card .mdr-table th,
+html[data-palette] .mdr-card .mdr-table td {
+  padding: 8px 6px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+html[data-palette] .mdr-card .mdr-table td:last-child,
+html[data-palette] .mdr-card .mdr-table th:last-child {
+  width: 1%;
+  white-space: nowrap !important;
+  text-align: end;
+}
+html[data-palette] .mdr-card .mdr-table-wrap {
+  overflow-x: hidden !important;
+}
+@media (max-width: 640px) {
+  html[data-palette] .mdr-card .mdr-table-wrap {
+    overflow-x: auto !important;
+  }
+}
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.57 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.58 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6225,7 +6278,7 @@ html[data-palette] .comp-score {
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.57 · Fleet Edit Fix</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.58 · Fleet Edit Fix</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -8052,25 +8105,19 @@ html[data-palette] .comp-score {
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      if(!tps.length){
-        tps = [
-          { emp: E[0]?empName(E[0]):'—', date:'2026-12-25', hours:'2h', reason:t('Official Ministry Visit','مراجعة رسمية'), status:'Approved' },
-          { emp: E[1]?empName(E[1]):'—', date:'2026-12-26', hours:'1.5h', reason:t('Medical Appointment','موعد طبي'), status:'Pending' }
-        ];
-        try{ localStorage.setItem(tpKey, JSON.stringify(tps)); }catch(_){}
-      }
-      if(!subs.length){
-        subs = [
-          { absent: E[0]?empName(E[0]):'Manager A', deputy: E[1]?empName(E[1]):'Deputy B', from:'2026-12-28', to:'2027-01-04' }
-        ];
-        try{ localStorage.setItem(subKey, JSON.stringify(subs)); }catch(_){}
-      }
+      // [v4.58] Removed fake hardcoded demo rows — only real user/saved records shown
+      tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
+      subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
+      try{
+        localStorage.setItem(tpKey, JSON.stringify(tps));
+        localStorage.setItem(subKey, JSON.stringify(subs));
+      }catch(_){}
 
       html = `
         <div class="mdr-grid-2 view-in">
           <div class="mdr-card">
             <b style="font-size:15px">${t('Time Permissions (Short Leave)','الأذونات الزمنية (خروج / تأخير)')}</b>
-            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">${t('Merged from MaxHRM • time_permissions','MaxHRM Enterprise • أذونات الخروج السريعة')}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">${t('Local quick log (saved in this browser)','سجل محلي سريع (محفوظ في هذا المتصفح)')}</div>
             <table class="mdr-table">
               <thead><tr><th>${t('Employee','الموظف')}</th><th>${t('Date','التاريخ')}</th><th>${t('Duration','المدة')}</th><th>${t('Status','الحالة')}</th></tr></thead>
               <tbody>
@@ -8092,7 +8139,7 @@ html[data-palette] .comp-score {
           </div>
           <div class="mdr-card">
             <b style="font-size:15px">${t('Approver Substitutes','بديل الاعتماد أثناء الإجازة')}</b>
-            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">${t('Merged from MaxHRM • approver_substitutes','MaxHRM Enterprise • تفويض الاعتماد تلقائياً')}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">${t('Local quick log (saved in this browser)','سجل محلي سريع (محفوظ في هذا المتصفح)')}</div>
             <table class="mdr-table">
               <thead><tr><th>${t('Absent Manager','المدير الغائب')}</th><th>${t('Deputy','البديل المفوّض')}</th><th>${t('Period','الفترة')}</th><th></th></tr></thead>
               <tbody>
@@ -14416,7 +14463,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.57';
+  const CURRENT_VERSION = '4.58';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
