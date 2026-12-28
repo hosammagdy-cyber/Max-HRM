@@ -2799,21 +2799,10 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --ink: #0f172a !important;
   --muted: #5b6478 !important;
   --pri: #4338ca !important;
-  --pri-2: #6366f1 !important;
+  --pri-2: var(--pri2);
   --pri-soft: #eef2ff !important;
 }
-[data-theme="dark"] {
-  --bg: #090d16 !important;
-  --surface: #111827 !important;
-  --card: #111827 !important;
-  --surface-2: #1a2234 !important;
-  --line: #243046 !important;
-  --ink: #f1f5f9 !important;
-  --muted: #94a3b8 !important;
-  --pri: #6366f1 !important;
-  --pri-2: #818cf8 !important;
-  --pri-soft: #1e1b4b !important;
-}
+/* [v4.55] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -4316,7 +4305,7 @@ table tbody tr:hover td,
 }
 </style>
 <script id="maxhrmPaletteEarlyBoot">
-(function(){try{var p=localStorage.getItem('maxhrm_palette_v1');if(p==='titanium'||p==='swiss'||p==='sapphire'){document.documentElement.setAttribute('data-palette',p);}else{document.documentElement.setAttribute('data-palette','titanium');}}catch(_){document.documentElement.setAttribute('data-palette','titanium');}})();
+(function(){try{var ok={titanium:1,swiss:1,emerald:1,sapphire:1,nordic:1};var p=localStorage.getItem('maxhrm_palette_v1');document.documentElement.setAttribute('data-palette',ok[p]?p:'titanium');}catch(_){document.documentElement.setAttribute('data-palette','titanium');}})();
 </script>
 <style id="hxmSplashBrandCSS">
 /* HxM Brand Marks & Active Splash Container (unslopped v4.42) */
@@ -4484,22 +4473,33 @@ table tbody tr:hover td,
   async function sbGet(table, selectCols='*', limit=2000){
     const c = cfg();
     const PAGE = 1000;
-    const HARD_CAP = Math.max(limit || 2000, 25000);
+    const HARD_CAP = Math.max(100, Math.min(Number(limit) || 2000, 10000));
     const out = [];
     let offset = 0;
     while (offset < HARD_CAP) {
       const end = Math.min(offset + PAGE - 1, HARD_CAP - 1);
       const url = `${c.url}/rest/v1/${table}?select=${encodeURIComponent(selectCols)}`;
-      const r = await fetchOrig(url, {
-        method: 'GET',
-        headers: {
-          apikey: c.publishableKey,
-          Authorization: 'Bearer ' + ACCESS_TOKEN,
-          Accept: 'application/json',
-          Range: `${offset}-${end}`,
-          'Range-Unit': 'items'
-        }
-      });
+      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const tid = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+      let r;
+      try {
+        r = await fetchOrig(url, {
+          method: 'GET',
+          signal: ctrl ? ctrl.signal : undefined,
+          headers: {
+            apikey: c.publishableKey,
+            Authorization: 'Bearer ' + ACCESS_TOKEN,
+            Accept: 'application/json',
+            Range: `${offset}-${end}`,
+            'Range-Unit': 'items'
+          }
+        });
+      } catch (err) {
+        console.warn('[MaxHRM] sbGet timeout/net:', table, err && err.message);
+        break;
+      } finally {
+        if (tid) clearTimeout(tid);
+      }
       if (!r.ok && r.status !== 206) {
         let errTxt = '';
         try { errTxt = await r.text(); } catch(_){}
@@ -4509,7 +4509,7 @@ table tbody tr:hover td,
       const data = await r.json().catch(() => []);
       if (!Array.isArray(data) || !data.length) break;
       out.push(...data);
-      if (data.length < PAGE) break;
+      if (data.length < PAGE || (end - offset + 1) < PAGE) break;
       offset += PAGE;
     }
     return out;
@@ -4583,15 +4583,28 @@ table tbody tr:hover td,
     ];
     const LIVE_DB = {};
     const LIVE_ERR = {};
-    await Promise.all(ALL_TABLES_35.map(async (tbl) => {
+    const CORE_TABLES = new Set(['employees','housing_beds','fleet_vehicles','gate_passes','leaves','custodies','profiles','settings']);
+    const loadOne = async (tbl) => {
       try {
-        const rows = await sbGet(tbl, '*', (tbl === 'custody_expenses' ? 5000 : 2000));
-        LIVE_DB[tbl] = rows;
+        const lim = tbl === 'custody_expenses' ? 5000 : (tbl === 'punch_log' || tbl === 'activity_log' ? 2000 : 1500);
+        LIVE_DB[tbl] = await sbGet(tbl, '*', lim);
       } catch(err){
         LIVE_DB[tbl] = [];
         LIVE_ERR[tbl] = String(err && err.message || err);
       }
-    }));
+    };
+    // Phase 1 (FAST LOGIN): load only 8 core tables so user enters app immediately
+    await Promise.all(ALL_TABLES_35.filter(t => CORE_TABLES.has(t)).map(loadOne));
+    // Phase 2 (NON-BLOCKING): load remaining secondary tables in background after entering
+    const bgTables = ALL_TABLES_35.filter(t => !CORE_TABLES.has(t));
+    setTimeout(() => {
+      Promise.all(bgTables.map(loadOne)).then(() => {
+        try {
+          if (typeof window.__MAXHRM_SYNC_EMPS__ === 'function') window.__MAXHRM_SYNC_EMPS__(false);
+          if (window.MaxHRMUI && window.MaxHRMUI.trigger) window.MaxHRMUI.trigger();
+        } catch(_){}
+      });
+    }, 60);
     window.__MAXHRM_LIVE_DB__ = LIVE_DB;
     window.__MAXHRM_LIVE_ERR__ = LIVE_ERR;
 
@@ -4611,7 +4624,7 @@ table tbody tr:hover td,
     const actlog = LIVE_DB.activity_log || [];
     const lbal = LIVE_DB.leave_balances || [];
     const fassets = LIVE_DB.form_assets || [];
-    await resolveEmployeePhotos(emps);
+    resolveEmployeePhotos(emps).then(()=>{ try{ if(window.MaxHRMUI) window.MaxHRMUI.trigger(); }catch(_){} }).catch(()=>{});
 
     const spentByCust = {};
     for(const x of exps){
@@ -5606,6 +5619,434 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 </style>
+
+<style id="maxhrmThemesV455CSS">
+/* =========================================================================
+   MaxHRM v4.55 — 5-Theme Real Architectural Design System (Light & Dark)
+   Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
+            shadows, buttons, sidebar, topbar, and auth screen.
+   ========================================================================= */
+
+/* --- 1. CARBON SHARP (titanium) — Obsidian / Hairline / Sharp 6px --- */
+html[data-palette="titanium"] {
+  --bg: #f5f5f6;
+  --bg-mesh-1: transparent;
+  --bg-mesh-2: transparent;
+  --bg-mesh-3: transparent;
+  --card: #ffffff;
+  --card-alt: #f0f0f2;
+  --soft: #eaeaed;
+  --ink: #09090b;
+  --muted: #52525b;
+  --line: #d9d9de;
+  --line-strong: #b8b8c2;
+  --pri: #2563eb;
+  --pri2: #1d4ed8;
+  --pri-dark: #1e40af;
+  --pri-soft: #eff6ff;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --mx-r-card: 6px;
+  --mx-r-btn: 4px;
+  --mx-r-in: 4px;
+  --mx-blur: 0px;
+  --mx-shadow-card: none;
+  --mx-btn-bg: #09090b;
+  --mx-btn-hover: #2563eb;
+  --mx-btn-border: #09090b;
+  --mx-btn-ink: #ffffff;
+  --mx-side-bg: #ffffff;
+  --mx-top-bg: #ffffff;
+  --mx-active-bg: #09090b;
+  --mx-active-ink: #ffffff;
+  --mx-app-bg: #f5f5f6;
+}
+html[data-palette="titanium"][data-theme="dark"] {
+  --bg: #09090b;
+  --card: #111113;
+  --card-alt: #18181b;
+  --soft: #202024;
+  --ink: #fafafa;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+  --pri: #3b82f6;
+  --pri2: #60a5fa;
+  --pri-dark: #1d4ed8;
+  --pri-soft: rgba(59,130,246,.14);
+  --accent: #3b82f6;
+  --accent-soft: rgba(59,130,246,.16);
+  --mx-btn-bg: #2563eb;
+  --mx-btn-hover: #3b82f6;
+  --mx-btn-border: #3b82f6;
+  --mx-btn-ink: #ffffff;
+  --mx-side-bg: #0c0c0e;
+  --mx-top-bg: #0c0c0e;
+  --mx-active-bg: rgba(59,130,246,.16);
+  --mx-active-ink: #60a5fa;
+  --mx-app-bg: #09090b;
+}
+
+/* --- 2. SWISS BRONZE (swiss) — Warm Stone / Bronze / Classic 10px --- */
+html[data-palette="swiss"] {
+  --bg: #f7f4ee;
+  --bg-mesh-1: rgba(154,107,47,.06);
+  --bg-mesh-2: rgba(20,18,14,.03);
+  --bg-mesh-3: rgba(180,130,60,.04);
+  --card: #fffdf9;
+  --card-alt: #f2ece1;
+  --soft: #e9e1d2;
+  --ink: #1a1712;
+  --muted: #665e51;
+  --line: #dfd5c4;
+  --line-strong: #c8b9a0;
+  --pri: #9a6b2f;
+  --pri2: #7f5521;
+  --pri-dark: #5e3d14;
+  --pri-soft: #f3e8d6;
+  --accent: #9a6b2f;
+  --accent-soft: #efe1c9;
+  --mx-r-card: 10px;
+  --mx-r-btn: 8px;
+  --mx-r-in: 8px;
+  --mx-blur: 6px;
+  --mx-shadow-card: 0 4px 16px rgba(42,32,16,.07);
+  --mx-btn-bg: linear-gradient(135deg, #1a1712, #2c261c);
+  --mx-btn-hover: linear-gradient(135deg, #9a6b2f, #7f5521);
+  --mx-btn-border: #9a6b2f;
+  --mx-btn-ink: #f7f1e6;
+  --mx-side-bg: #f2ede3;
+  --mx-top-bg: rgba(255,253,249,.92);
+  --mx-active-bg: rgba(154,107,47,.16);
+  --mx-active-ink: #5e3d14;
+  --mx-app-bg: radial-gradient(ellipse 60% 45% at 12% 8%, rgba(154,107,47,.08), transparent 60%), #f7f4ee;
+}
+html[data-palette="swiss"][data-theme="dark"] {
+  --bg: #110f0c;
+  --card: #1a1712;
+  --card-alt: #231e17;
+  --soft: #2b251c;
+  --ink: #f5efe4;
+  --muted: #b0a490;
+  --line: #332c21;
+  --line-strong: #4a3f2f;
+  --pri: #c89a56;
+  --pri2: #dfb574;
+  --pri-dark: #9a6b2f;
+  --pri-soft: rgba(200,154,86,.16);
+  --accent: #c89a56;
+  --accent-soft: rgba(200,154,86,.18);
+  --mx-shadow-card: 0 10px 28px rgba(0,0,0,.42);
+  --mx-btn-bg: linear-gradient(135deg, #c89a56, #a47634);
+  --mx-btn-hover: linear-gradient(135deg, #dfb574, #b88740);
+  --mx-btn-border: #c89a56;
+  --mx-btn-ink: #110f0c;
+  --mx-side-bg: #15120e;
+  --mx-top-bg: rgba(21,18,14,.90);
+  --mx-active-bg: rgba(200,154,86,.18);
+  --mx-active-ink: #e2be84;
+  --mx-app-bg: radial-gradient(ellipse 55% 45% at 15% 10%, rgba(200,154,86,.10), transparent 62%), radial-gradient(ellipse 45% 40% at 88% 85%, rgba(120,86,40,.09), transparent 58%), #110f0c;
+}
+
+/* --- 3. EMERALD OPS (emerald) — Deep Forest / Mint / Clean 12px --- */
+html[data-palette="emerald"] {
+  --bg: #f1f7f4;
+  --bg-mesh-1: rgba(16,185,129,.06);
+  --bg-mesh-2: rgba(6,78,59,.03);
+  --bg-mesh-3: rgba(5,150,105,.04);
+  --card: #ffffff;
+  --card-alt: #e8f3ee;
+  --soft: #dcedE5;
+  --ink: #072219;
+  --muted: #3d6355;
+  --line: #c7dfd4;
+  --line-strong: #9cc6b3;
+  --pri: #059669;
+  --pri2: #047857;
+  --pri-dark: #065f46;
+  --pri-soft: #d1fae5;
+  --accent: #059669;
+  --accent-soft: #d1fae5;
+  --mx-r-card: 12px;
+  --mx-r-btn: 10px;
+  --mx-r-in: 10px;
+  --mx-blur: 8px;
+  --mx-shadow-card: 0 3px 12px rgba(6,78,59,.06);
+  --mx-btn-bg: linear-gradient(135deg, #059669, #047857);
+  --mx-btn-hover: linear-gradient(135deg, #10b981, #059669);
+  --mx-btn-border: #047857;
+  --mx-btn-ink: #ffffff;
+  --mx-side-bg: #e7f3ed;
+  --mx-top-bg: rgba(255,255,255,.92);
+  --mx-active-bg: rgba(5,150,105,.15);
+  --mx-active-ink: #065f46;
+  --mx-app-bg: radial-gradient(ellipse 60% 45% at 10% 10%, rgba(16,185,129,.09), transparent 60%), #f1f7f4;
+}
+html[data-palette="emerald"][data-theme="dark"] {
+  --bg: #06130f;
+  --card: #0b1f19;
+  --card-alt: #102a22;
+  --soft: #16362c;
+  --ink: #ecfdf5;
+  --muted: #86b8a6;
+  --line: #1a4034;
+  --line-strong: #275c4b;
+  --pri: #10b981;
+  --pri2: #34d399;
+  --pri-dark: #059669;
+  --pri-soft: rgba(16,185,129,.16);
+  --accent: #10b981;
+  --accent-soft: rgba(16,185,129,.18);
+  --mx-shadow-card: 0 10px 26px rgba(0,0,0,.38);
+  --mx-btn-bg: linear-gradient(135deg, #10b981, #059669);
+  --mx-btn-hover: linear-gradient(135deg, #34d399, #10b981);
+  --mx-btn-border: #10b981;
+  --mx-btn-ink: #03150e;
+  --mx-side-bg: #081914;
+  --mx-top-bg: rgba(8,25,20,.90);
+  --mx-active-bg: rgba(16,185,129,.18);
+  --mx-active-ink: #34d399;
+  --mx-app-bg: radial-gradient(ellipse 55% 45% at 14% 8%, rgba(16,185,129,.14), transparent 60%), radial-gradient(ellipse 50% 45% at 88% 88%, rgba(6,78,59,.24), transparent 60%), #06130f;
+}
+
+/* --- 4. SAPPHIRE GLASS (sapphire) — Translucent Glass / Soft 18px --- */
+html[data-palette="sapphire"] {
+  --bg: #eef4fc;
+  --bg-mesh-1: rgba(56,189,248,.14);
+  --bg-mesh-2: rgba(37,99,235,.08);
+  --bg-mesh-3: rgba(14,165,233,.06);
+  --card: rgba(255,255,255,.82);
+  --card-alt: rgba(235,243,253,.88);
+  --soft: #dfeaf9;
+  --ink: #0a1628;
+  --muted: #465e7e;
+  --line: rgba(30,64,175,.14);
+  --line-strong: rgba(30,64,175,.28);
+  --pri: #0284c7;
+  --pri2: #1d4ed8;
+  --pri-dark: #1e3a8a;
+  --pri-soft: rgba(56,189,248,.18);
+  --accent: #0284c7;
+  --accent-soft: rgba(14,165,233,.16);
+  --mx-r-card: 18px;
+  --mx-r-btn: 999px;
+  --mx-r-in: 14px;
+  --mx-blur: 16px;
+  --mx-shadow-card: 0 12px 32px rgba(29,78,216,.10);
+  --mx-btn-bg: linear-gradient(135deg, #0284c7, #2563eb);
+  --mx-btn-hover: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+  --mx-btn-border: rgba(255,255,255,.35);
+  --mx-btn-ink: #ffffff;
+  --mx-side-bg: rgba(255,255,255,.68);
+  --mx-top-bg: rgba(255,255,255,.72);
+  --mx-active-bg: linear-gradient(135deg, rgba(2,132,199,.18), rgba(37,99,235,.14));
+  --mx-active-ink: #0c4a6e;
+  --mx-app-bg: radial-gradient(ellipse 65% 50% at 15% 10%, rgba(56,189,248,.22), transparent 60%), radial-gradient(ellipse 55% 45% at 85% 85%, rgba(37,99,235,.14), transparent 58%), #eef4fc;
+}
+html[data-palette="sapphire"][data-theme="dark"] {
+  --bg: #070d1a;
+  --card: rgba(14,27,50,.76);
+  --card-alt: rgba(20,37,68,.78);
+  --soft: rgba(26,48,88,.72);
+  --ink: #f0f7ff;
+  --muted: #8fb0d8;
+  --line: rgba(56,189,248,.18);
+  --line-strong: rgba(56,189,248,.36);
+  --pri: #38bdf8;
+  --pri2: #60a5fa;
+  --pri-dark: #0284c7;
+  --pri-soft: rgba(56,189,248,.18);
+  --accent: #38bdf8;
+  --accent-soft: rgba(56,189,248,.18);
+  --mx-shadow-card: 0 16px 40px rgba(2,8,23,.52), inset 0 1px 0 rgba(125,211,252,.14);
+  --mx-btn-bg: linear-gradient(135deg, #0ea5e9, #2563eb);
+  --mx-btn-hover: linear-gradient(135deg, #38bdf8, #3b82f6);
+  --mx-btn-border: rgba(125,211,252,.4);
+  --mx-btn-ink: #ffffff;
+  --mx-side-bg: rgba(10,20,38,.70);
+  --mx-top-bg: rgba(10,20,38,.72);
+  --mx-active-bg: linear-gradient(135deg, rgba(56,189,248,.22), rgba(37,99,235,.22));
+  --mx-active-ink: #7dd3fc;
+  --mx-app-bg: radial-gradient(ellipse 65% 50% at 15% 10%, rgba(56,189,248,.22), transparent 60%), radial-gradient(ellipse 55% 45% at 88% 86%, rgba(37,99,235,.24), transparent 58%), #070d1a;
+}
+
+/* --- 5. NORDIC SLATE (nordic) — Calm Matte Slate / Fjord Teal / 14px --- */
+html[data-palette="nordic"] {
+  --bg: #eef1f4;
+  --bg-mesh-1: transparent;
+  --bg-mesh-2: transparent;
+  --bg-mesh-3: transparent;
+  --card: #f9fafb;
+  --card-alt: #e9edf1;
+  --soft: #dfe5eb;
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #cfd7df;
+  --line-strong: #b0bcc8;
+  --pri: #2c6e7f;
+  --pri2: #235967;
+  --pri-dark: #19424c;
+  --pri-soft: #e0eef2;
+  --accent: #2c6e7f;
+  --accent-soft: #dcecef;
+  --mx-r-card: 14px;
+  --mx-r-btn: 10px;
+  --mx-r-in: 10px;
+  --mx-blur: 0px;
+  --mx-shadow-card: 0 2px 6px rgba(31,41,51,.05);
+  --mx-btn-bg: #2c6e7f;
+  --mx-btn-hover: #235967;
+  --mx-btn-border: #235967;
+  --mx-btn-ink: #ffffff;
+  --mx-side-bg: #e6eaee;
+  --mx-top-bg: #f4f6f8;
+  --mx-active-bg: #d7e7eb;
+  --mx-active-ink: #19424c;
+  --mx-app-bg: #eef1f4;
+}
+html[data-palette="nordic"][data-theme="dark"] {
+  --bg: #13161b;
+  --card: #1b2028;
+  --card-alt: #222832;
+  --soft: #2a313d;
+  --ink: #e8edf2;
+  --muted: #98a4b3;
+  --line: #2f3845;
+  --line-strong: #414c5d;
+  --pri: #64a5b5;
+  --pri2: #7fb9c7;
+  --pri-dark: #498392;
+  --pri-soft: rgba(100,165,181,.15);
+  --accent: #64a5b5;
+  --accent-soft: rgba(100,165,181,.16);
+  --mx-shadow-card: 0 4px 14px rgba(0,0,0,.22);
+  --mx-btn-bg: #498392;
+  --mx-btn-hover: #64a5b5;
+  --mx-btn-border: #64a5b5;
+  --mx-btn-ink: #f8fafc;
+  --mx-side-bg: #171b22;
+  --mx-top-bg: #171b22;
+  --mx-active-bg: rgba(100,165,181,.16);
+  --mx-active-ink: #8cc4d2;
+  --mx-app-bg: #13161b;
+}
+
+/* --- APPLY REAL SURFACE / GEOMETRY / BLUR CHANGES ACROSS ENTIRE APP --- */
+html[data-palette] body,
+html[data-palette] #app,
+html[data-palette] #authWrap {
+  background: var(--mx-app-bg, var(--bg)) !important;
+  color: var(--ink) !important;
+}
+html[data-palette] #side {
+  background: var(--mx-side-bg, var(--card)) !important;
+  border-color: var(--line) !important;
+  border-radius: var(--mx-r-card, 12px) !important;
+  backdrop-filter: blur(var(--mx-blur, 0px)) !important;
+  -webkit-backdrop-filter: blur(var(--mx-blur, 0px)) !important;
+  box-shadow: var(--mx-shadow-card, none) !important;
+}
+html[data-palette] #topbar {
+  background: var(--mx-top-bg, var(--card)) !important;
+  border-color: var(--line) !important;
+  border-radius: var(--mx-r-card, 12px) !important;
+  backdrop-filter: blur(var(--mx-blur, 0px)) !important;
+  -webkit-backdrop-filter: blur(var(--mx-blur, 0px)) !important;
+}
+html[data-palette] .card,
+html[data-palette] .panel,
+html[data-palette] .kpi,
+html[data-palette] .kpi-card,
+html[data-palette] .emp-card,
+html[data-palette] .apt-card,
+html[data-palette] .car-card,
+html[data-palette] .mdr-card,
+html[data-palette] .auth-shell,
+html[data-palette] .auth-card,
+html[data-palette] #mxPalettePop {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--mx-r-card, 12px) !important;
+  box-shadow: var(--mx-shadow-card, none) !important;
+  backdrop-filter: blur(var(--mx-blur, 0px)) !important;
+  -webkit-backdrop-filter: blur(var(--mx-blur, 0px)) !important;
+}
+html[data-palette] #sideNav .nav-btn {
+  border-radius: var(--mx-r-btn, 8px) !important;
+}
+html[data-palette] #sideNav .nav-btn.on {
+  background: var(--mx-active-bg, var(--pri-soft)) !important;
+  color: var(--mx-active-ink, var(--pri)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pri) 36%, transparent) !important;
+}
+html[data-palette] #sideNav .nav-btn.on::before {
+  background: var(--pri) !important;
+}
+html[data-palette] .btn.pri,
+html[data-palette] button.btn.pri,
+html[data-palette] #authSubmit,
+html[data-palette] .auth-submit,
+html[data-palette] #authForm button[type="submit"] {
+  background: var(--mx-btn-bg, var(--pri)) !important;
+  border-color: var(--mx-btn-border, var(--pri)) !important;
+  color: var(--mx-btn-ink, #fff) !important;
+  border-radius: var(--mx-r-btn, 8px) !important;
+}
+html[data-palette] .btn.pri:hover,
+html[data-palette] #authSubmit:hover,
+html[data-palette] #authForm button[type="submit"]:hover {
+  background: var(--mx-btn-hover, var(--pri2)) !important;
+}
+html[data-palette] .btn,
+html[data-palette] button.btn,
+html[data-palette] .tb-btn {
+  border-radius: var(--mx-r-btn, 8px) !important;
+}
+html[data-palette] .in,
+html[data-palette] .sel,
+html[data-palette] input:not([type="checkbox"]):not([type="radio"]),
+html[data-palette] select,
+html[data-palette] textarea {
+  border-radius: var(--mx-r-in, 8px) !important;
+  border-color: var(--line) !important;
+}
+html[data-palette] .mx-pal-opt {
+  border-radius: var(--mx-r-btn, 8px) !important;
+}
+html[data-palette] .mx-pal-opt.active {
+  background: var(--pri-soft) !important;
+  border-color: var(--pri) !important;
+}
+html[data-palette] .mx-pal-opt.active .mx-pal-check {
+  background: var(--pri) !important;
+  color: var(--mx-btn-ink, #fff) !important;
+}
+html[data-palette] #mxAuthPalette {
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  border-radius: var(--mx-r-btn, 10px) !important;
+}
+html[data-palette] .mx-auth-dot {
+  border-radius: calc(var(--mx-r-btn, 8px) - 2px) !important;
+}
+html[data-palette] .mx-auth-dot.active {
+  border-color: var(--pri) !important;
+  color: var(--ink) !important;
+  background: var(--card) !important;
+}
+/* Compact 5-theme popup layout */
+#mxPalettePop {
+  width: 288px !important;
+  max-height: 78vh;
+  overflow-y: auto;
+}
+.mx-pal-swatch {
+  width: 34px !important;
+  height: 24px !important;
+  flex: 0 0 34px !important;
+  border: 1.5px solid var(--line-strong) !important;
+}
+</style>
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -5695,7 +6136,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.52 · Unified SSOT & Edit</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.55 · Fleet Edit Fix</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -10385,33 +10826,53 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   const PALETTES = {
     titanium: {
       id: 'titanium',
-      ar: 'تيتانيوم وكربون',
-      en: 'Titanium & Carbon',
-      subAr: 'أسلوب Linear / Stripe',
-      subEn: 'Linear / Stripe style',
+      ar: 'كربون حاد',
+      en: 'Carbon Sharp',
+      subAr: 'أسود نقي × حواف حادة 6px',
+      subEn: 'Pure obsidian × sharp 6px',
       shortAr: 'كربون',
       shortEn: 'Carbon',
-      bg1: '#0a0a0c', bg2: '#18181b', accent: '#60a5fa', border: '#3b82f6'
+      bg1: '#09090b', bg2: '#141416', accent: '#3b82f6', border: '#3b82f6', radius: '5px', previewCard: '#141416'
     },
     swiss: {
       id: 'swiss',
-      ar: 'البنوك السويسرية',
-      en: 'Swiss Banking',
-      subAr: 'حجري دافئ × برونزي هادئ',
-      subEn: 'Warm stone × muted bronze',
-      shortAr: 'سويسري',
-      shortEn: 'Swiss',
-      bg1: '#141413', bg2: '#24211c', accent: '#d4a359', border: '#c89a56'
+      ar: 'برونزي سويسري',
+      en: 'Swiss Bronze',
+      subAr: 'حجري دافئ × برونز كلاسيكي',
+      subEn: 'Warm stone × classic bronze',
+      shortAr: 'برونز',
+      shortEn: 'Bronze',
+      bg1: '#110f0c', bg2: '#221d15', accent: '#c89a56', border: '#c89a56', radius: '10px', previewCard: '#1a1712'
+    },
+    emerald: {
+      id: 'emerald',
+      ar: 'زمردي تشغيلي',
+      en: 'Emerald Ops',
+      subAr: 'أخضر غابات عميق × زمردي مريح',
+      subEn: 'Deep forest × crisp emerald',
+      shortAr: 'زمردي',
+      shortEn: 'Emerald',
+      bg1: '#06130f', bg2: '#0f2b22', accent: '#10b981', border: '#10b981', radius: '12px', previewCard: '#0b1f19'
     },
     sapphire: {
       id: 'sapphire',
-      ar: 'كحلي ياقوتي',
-      en: 'Midnight Sapphire',
-      subAr: 'أسلوب Ramp المؤسسي',
-      subEn: 'Ramp institutional style',
+      ar: 'ياقوتي زجاجي',
+      en: 'Sapphire Glass',
+      subAr: 'زجاج ضبابي × حواف دائرية 18px',
+      subEn: 'Frosted glass × soft 18px',
       shortAr: 'ياقوتي',
       shortEn: 'Sapphire',
-      bg1: '#0b1220', bg2: '#172b52', accent: '#38bdf8', border: '#38bdf8'
+      bg1: '#070d1a', bg2: '#13274a', accent: '#38bdf8', border: '#38bdf8', radius: '16px', previewCard: '#0e1d38'
+    },
+    nordic: {
+      id: 'nordic',
+      ar: 'رمادي اسكندنافي',
+      en: 'Nordic Slate',
+      subAr: 'رمادي صخري هادئ × فيروزي مطفي',
+      subEn: 'Calm stone slate × muted teal',
+      shortAr: 'اسكندنافي',
+      shortEn: 'Nordic',
+      bg1: '#13161b', bg2: '#202630', accent: '#64a5b5', border: '#64a5b5', radius: '14px', previewCard: '#1b2028'
     }
   };
 
@@ -10593,7 +11054,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       bar.setAttribute('aria-label', 'Color Palette');
       bar.innerHTML = Object.values(PALETTES).map(p => `
         <button type="button" class="mx-auth-dot" data-pal="${p.id}" title="${p.en}">
-          <i style="background:linear-gradient(135deg,${p.bg1} 50%,${p.accent} 50%)"></i>
+          <i style="background:linear-gradient(135deg,${p.bg1} 46%,${p.accent} 46%);border-radius:${p.id==='titanium'?'2px':p.id==='swiss'?'4px':'999px'}"></i>
           <span>${p.shortAr}</span>
         </button>
       `).join('');
@@ -13791,7 +14252,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.52';
+  const CURRENT_VERSION = '4.55';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -15151,66 +15612,131 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   }
 
   // ---------- 5. FLEET VEHICLES (HRMgr direct update) ----------
-  function openFleetEditor(){
+  function openFleetEditor(preselectId){
     const vehs = Array.isArray(db().fleet_vehicles) ? db().fleet_vehicles : [];
+    const emps = Array.isArray(db().employees) ? db().employees : [];
     const ov = ensureModal();
-    ov.querySelector('#mxNeTitle').innerHTML = `🚗 ${tr('Fleet Vehicle Editor','إدارة مركبة')} <span class="mx-ne-tag">fleet_vehicles</span>`;
-    ov.querySelector('#mxNeHint').textContent = tr('Updates fleet_vehicles & logs to activity_log.','يحدّث fleet_vehicles ويسجّل في activity_log.');
+    ov.querySelector('#mxNeTitle').innerHTML = `🚗 ${tr('Edit Vehicle','تعديل بيانات مركبة')} <span class="mx-ne-tag">fleet_vehicles</span>`;
+    ov.querySelector('#mxNeHint').textContent = tr('Uses exact HRMgr fleet_vehicles columns + logs to activity_log.','يستخدم نفس أعمدة HRMgr الفعلية في fleet_vehicles ويسجّل في activity_log.');
     const body = ov.querySelector('#mxNeBody');
     const saveBtn = ov.querySelector('#mxNeSave');
     saveBtn.textContent = '💾 ' + tr('Save Vehicle','حفظ المركبة');
 
+    const vLabel = v => {
+      const kt = v.kt_no ? `KT ${v.kt_no}` : (v.plate || v.id);
+      const tp = [v.vehicle_type || v.model || '', v.vehicle_year || ''].filter(Boolean).join(' ');
+      const dr = v.emp_no ? `#${v.emp_no}` : (v.assigned_to || '');
+      return [kt, tp, dr].filter(Boolean).join(' · ');
+    };
+
+    const empNoOpts = emps
+      .slice()
+      .sort((a,b)=> (parseInt(String(a.no||'').replace(/\D/g,''),10)||9e9) - (parseInt(String(b.no||'').replace(/\D/g,''),10)||9e9))
+      .map(e => `<option value="${esc(e.no||'')}">${esc(`#${e.no||''} — ${e.en||e.ar||''}`)}</option>`).join('');
+
     body.innerHTML = `
       <div class="mx-ne-fld"><label>${tr('Select Vehicle','اختر المركبة')}</label>
         <select id="nf_sel"><option value="">${tr('— Choose vehicle —','— اختر مركبة —')}</option>
-          ${vehs.map(v=>`<option value="${esc(v.id)}">${esc([v.plate,v.model,v.kind].filter(Boolean).join(' · ') || v.id)}</option>`).join('')}
+          ${vehs.map(v=>`<option value="${esc(v.id)}">${esc(vLabel(v))}</option>`).join('')}
         </select>
       </div>
       <div class="mx-ne-row">
-        <div class="mx-ne-fld"><label>${tr('Plate','رقم اللوحة')}</label><input id="nf_plate"></div>
-        <div class="mx-ne-fld"><label>${tr('Model','الموديل')}</label><input id="nf_model"></div>
-        <div class="mx-ne-fld"><label>${tr('Driver','السائق')}</label>
-          <select id="nf_drv"><option value="">—</option>${empOptions().map(o=>`<option value="${esc(o.id)}">${esc(o.label)}</option>`).join('')}</select>
+        <div class="mx-ne-fld"><label>${tr('KT / Plate #','رقم اللوحة / KT#')}</label><input id="nf_kt"></div>
+        <div class="mx-ne-fld"><label>${tr('Vehicle Type','نوع المركبة')}</label><input id="nf_type"></div>
+        <div class="mx-ne-fld"><label>${tr('Year','سنة الصنع')}</label><input id="nf_year" type="number" min="1990" max="2035"></div>
+      </div>
+      <div class="mx-ne-row">
+        <div class="mx-ne-fld"><label>${tr('Driver (Emp #)','السائق (الرقم الوظيفي)')}</label>
+          <select id="nf_emp"><option value="">— ${tr('Unassigned','غير مخصّص')} —</option>${empNoOpts}</select>
+        </div>
+        <div class="mx-ne-fld"><label>${tr('Company','الشركة')}</label><input id="nf_comp"></div>
+        <div class="mx-ne-fld"><label>${tr('Project / Dept','المشروع / القسم')}</label><input id="nf_proj"></div>
+      </div>
+      <div class="mx-ne-row">
+        <div class="mx-ne-fld"><label>${tr('Registration Expiry','انتهاء الاستمارة')}</label><input type="date" id="nf_reg"></div>
+        <div class="mx-ne-fld"><label>${tr('Contract Expiry','انتهاء العقد')}</label><input type="date" id="nf_con"></div>
+        <div class="mx-ne-fld"><label>${tr('IVMS Status','حالة IVMS')}</label>
+          <select id="nf_ivms">
+            <option value="Installed">Installed</option>
+            <option value="Pending">Pending</option>
+            <option value="Not Installed">Not Installed</option>
+            <option value="N/A">N/A</option>
+          </select>
         </div>
       </div>
       <div class="mx-ne-row">
-        <div class="mx-ne-fld"><label>${tr('Registration Expiry','انتهاء الاستمارة')}</label><input type="date" id="nf_exp"></div>
-        <div class="mx-ne-fld"><label>${tr('Status','الحالة')}</label>
-          <select id="nf_st"><option value="Active">Active</option><option value="Maintenance">Maintenance</option><option value="Inactive">Inactive</option></select>
-        </div>
+        <div class="mx-ne-fld"><label>${tr('Sticker #','رقم الملصق')}</label><input id="nf_sticker"></div>
+        <div class="mx-ne-fld"><label>${tr('Fuel Card (Ltr.)','بطاقة الوقود (لتر)')}</label><input id="nf_fuel"></div>
+        <div class="mx-ne-fld"><label>${tr('Monthly Rental','الإيجار الشهري')}</label><input id="nf_rent" type="number" step="0.01"></div>
       </div>`;
 
     let cur = null;
-    body.querySelector('#nf_sel').onchange = function(){
-      cur = vehs.find(x => String(x.id) === String(this.value)) || null;
+    function fillForm(v){
+      cur = v || null;
       if (!cur) return;
-      body.querySelector('#nf_plate').value = cur.plate || '';
-      body.querySelector('#nf_model').value = cur.model || '';
-      body.querySelector('#nf_drv').value = cur.driver_id || cur.emp_id || '';
-      body.querySelector('#nf_exp').value = String(cur.istimara_exp || cur.exp_date || '').slice(0,10);
-      body.querySelector('#nf_st').value = cur.status || 'Active';
+      body.querySelector('#nf_kt').value = cur.kt_no ?? cur.plate ?? '';
+      body.querySelector('#nf_type').value = cur.vehicle_type ?? cur.model ?? '';
+      body.querySelector('#nf_year').value = cur.vehicle_year ?? '';
+      body.querySelector('#nf_emp').value = String(cur.emp_no ?? '');
+      body.querySelector('#nf_comp').value = cur.company ?? '';
+      body.querySelector('#nf_proj').value = cur.project ?? '';
+      body.querySelector('#nf_reg').value = String(cur.reg_expiry || '').slice(0,10);
+      body.querySelector('#nf_con').value = String(cur.contract_expiry || '').slice(0,10);
+      body.querySelector('#nf_ivms').value = cur.ivms_status || 'Pending';
+      body.querySelector('#nf_sticker').value = cur.sticker_no ?? '';
+      body.querySelector('#nf_fuel').value = cur.fuel_card ?? '';
+      body.querySelector('#nf_rent').value = cur.monthly_rental ?? '';
+    }
+
+    body.querySelector('#nf_sel').onchange = function(){
+      const found = vehs.find(x => String(x.id) === String(this.value) || String(x.kt_no||'') === String(this.value));
+      fillForm(found);
     };
+
+    if (preselectId != null && String(preselectId).trim() !== '') {
+      const target = String(preselectId).trim();
+      const found = vehs.find(x => String(x.id) === target || String(x.kt_no||'') === target);
+      if (found) {
+        body.querySelector('#nf_sel').value = String(found.id);
+        fillForm(found);
+      }
+    }
 
     saveBtn.onclick = async () => {
       if (!cur) { toast(tr('Select a vehicle first.','اختر مركبة أولاً.'), 'warn'); return; }
+      const yrVal = body.querySelector('#nf_year').value.trim();
+      const rentVal = body.querySelector('#nf_rent').value.trim();
       const payload = {
-        plate: body.querySelector('#nf_plate').value.trim() || null,
-        model: body.querySelector('#nf_model').value.trim() || null,
-        driver_id: body.querySelector('#nf_drv').value || null,
-        istimara_exp: body.querySelector('#nf_exp').value || null,
-        status: body.querySelector('#nf_st').value
+        kt_no: body.querySelector('#nf_kt').value.trim() || null,
+        vehicle_type: body.querySelector('#nf_type').value.trim() || null,
+        vehicle_year: yrVal ? Number(yrVal) : null,
+        emp_no: body.querySelector('#nf_emp').value.trim() || null,
+        company: body.querySelector('#nf_comp').value.trim() || null,
+        project: body.querySelector('#nf_proj').value.trim() || null,
+        reg_expiry: body.querySelector('#nf_reg').value || null,
+        contract_expiry: body.querySelector('#nf_con').value || null,
+        ivms_status: body.querySelector('#nf_ivms').value || null,
+        sticker_no: body.querySelector('#nf_sticker').value.trim() || null,
+        fuel_card: body.querySelector('#nf_fuel').value.trim() || null,
+        monthly_rental: rentVal ? Number(rentVal) : null
       };
       saveBtn.disabled = true;
       try {
         await sbWrite('fleet_vehicles', 'PATCH', payload, `id=eq.${encodeURIComponent(cur.id)}`);
-        await logAct('edit', 'fleet', payload.plate || payload.model, `Status: ${payload.status}`);
-        toast(tr('Vehicle updated!','تم تحديث المركبة!'), 'ok');
-        ov.classList.remove('open'); await refreshAll();
-      } catch(e){ toast(tr('Update failed: ','فشل التحديث: ') + e.message, 'err'); }
-      finally { saveBtn.disabled = false; }
+        await logAct('edit', 'fleet', payload.kt_no || payload.vehicle_type, `Driver: ${payload.emp_no||'—'} | IVMS: ${payload.ivms_status||'—'}`);
+        toast(tr('Vehicle updated!','تم تحديث المركبة بنجاح!'), 'ok');
+        ov.classList.remove('open');
+        await refreshAll();
+      } catch(e){
+        toast(tr('Update failed: ','فشل التحديث: ') + e.message, 'err');
+      } finally {
+        saveBtn.disabled = false;
+      }
     };
     ov.classList.add('open');
   }
+  window.__MX_OPEN_FLEET_EDIT__ = openFleetEditor;
+
 
   // ---------- 6. CUSTODIES (RPC: custody_request_settlement) ----------
   function openCustodyEditor(){
@@ -15308,7 +15834,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
       }
     }, 50);
   }
-  window.MaxHRMNativeEdit = { handlers: Object.keys(HANDLERS), open:(s)=> HANDLERS[s]?.open(), openEmp: openEmpQuick };
+  window.MaxHRMNativeEdit = { handlers: Object.keys(HANDLERS), open:(s)=> HANDLERS[s]?.open(), openEmp: openEmpQuick, openFleet: openFleetEditor };
 })();
 </script>
 
@@ -16907,6 +17433,45 @@ html[data-theme="dark"] .mx47-st-term {
   }
   setTimeout(enhanceContextualEdit, 650);
   setTimeout(enhanceContextualEdit, 1800);
+})();
+</script>
+
+
+
+<script id="maxhrmFleetCardEditV454JS">
+(function(){
+  if (window.__MAXHRM_FLEET_EDIT_V454__) return;
+  window.__MAXHRM_FLEET_EDIT_V454__ = true;
+  const isEn = () => (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const tr = (en, ar) => isEn() ? en : ar;
+
+  function attachFleetBtns(){
+    const vehs = (window.__MAXHRM_LIVE_DB__ && Array.isArray(window.__MAXHRM_LIVE_DB__.fleet_vehicles))
+      ? window.__MAXHRM_LIVE_DB__.fleet_vehicles : [];
+    document.querySelectorAll('#content .car-card').forEach(card => {
+      if (card.dataset.mxFleetEdit) return;
+      card.dataset.mxFleetEdit = '1';
+      const txt = card.textContent || '';
+      const matched = vehs.find(v => {
+        const kt = String(v.kt_no || '').trim();
+        return kt && kt.length >= 2 && txt.includes(kt);
+      });
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn sm soft mx-car-edit-btn';
+      btn.textContent = '✎ ' + tr('Edit Vehicle','تعديل السيارة');
+      btn.style.cssText = 'margin-top:8px;width:100%;font-weight:700';
+      btn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        if (window.MaxHRMNativeEdit && window.MaxHRMNativeEdit.openFleet) {
+          window.MaxHRMNativeEdit.openFleet(matched ? matched.id : '');
+        }
+      });
+      card.appendChild(btn);
+    });
+  }
+  if (window.MaxHRMUI && window.MaxHRMUI.onRender) window.MaxHRMUI.onRender(attachFleetBtns);
+  setTimeout(attachFleetBtns, 700);
 })();
 </script>
 

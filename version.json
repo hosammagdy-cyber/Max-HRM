@@ -1,5 +1,5 @@
 {
-  "version": "4.52",
-  "build": "2026-12-26T15:15:00+03:00",
-  "notes": "Unified Design System contrast & anti-overflow layer, Single Source of Truth API (MaxHRMEmpSSOT), and event-driven Contextual Quick Edit buttons on Employee Cards, clickable status badges, and Focus Inbox rows."
+  "version": "4.55",
+  "build": "v4.55",
+  "notes": "5 genuinely distinct architectural themes (Carbon Sharp, Swiss Bronze, Emerald Ops, Sapphire Glass, Nordic Slate) in Light & Dark modes"
 }
