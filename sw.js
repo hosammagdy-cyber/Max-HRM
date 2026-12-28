@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maxhrm-shell-v4.60';
+const CACHE_NAME = 'maxhrm-shell-v4.61';
 const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './config.js', './hxm-bridge.jpg', './xlsx.full.min.js', './acc-template.xlsx'];
 
 self.addEventListener('install', event => {
