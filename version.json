@@ -1,5 +1,5 @@
 {
-  "version": "4.59",
-  "build": "v4.59",
-  "notes": "Fix employee card header overlaps (#emp_no hidden behind photo, On leave overlapping department pill) and instant initials fallback for broken photos"
+  "version": "4.60",
+  "build": "v4.60",
+  "notes": "Enterprise SaaS upgrade: event-driven MutationObserver (11->3 setInterval), Breadcrumbs, Accessibility aria-label & focus-visible, and additive Supabase SQL+adapter for time_permissions & approver_substitutes"
 }
