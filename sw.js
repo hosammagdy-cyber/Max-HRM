@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maxhrm-shell-v4.76';
+const CACHE_NAME = 'maxhrm-shell-v4.77';
 const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './hxm-icon.svg', './config.js', './hxm-bridge.jpg', './xlsx.full.min.js', './acc-template.xlsx',
   './manpower-leaves.xlsx',
   './timesheet.xlsx',
@@ -36,12 +36,14 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Network-first for HTML navigations
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+  // Always bypass HTTP cache for HTML navigations & index.html
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
     event.respondWith(
-      fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+      fetch(new Request(req.url, { cache: 'no-store', credentials: 'same-origin' })).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put('./index.html', copy)).catch(() => {});
+        }
         return res;
       }).catch(() => caches.match('./index.html'))
     );

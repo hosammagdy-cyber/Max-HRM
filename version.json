@@ -1,5 +1,5 @@
 {
-  "version": "4.76",
-  "build": "v4.76",
-  "notes": "Reordered Home Quick Actions by daily priority (removed duplicate Quick Search) + dedicated role-gated Owner Console"
+  "version": "4.77",
+  "build": "v4.77",
+  "notes": "Bulletproof installed-app updater: sw.js cache:no-store HTML fetch + full SW unregister in applyUpdate + UPLOAD_ONLY folder"
 }
