@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.72] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.73] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.72] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.73] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.72 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.73 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.72 contrast & native control alignment --- */
+/* --- v4.73 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.72: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.73: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.72 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.73 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.72 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.73 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.72 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.73 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.72 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.73 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.72 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.73 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.72 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.73 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6989,7 +6989,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.72 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.73 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7102,6 +7102,63 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 }
 </style>
 
+
+<style id="maxhrmTopbarPolishV473CSS">
+/* v4.73: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+#topbar{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+  overflow:hidden !important;
+  min-height:58px !important;
+}
+#topbar .tb-title{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  min-width:0 !important;
+  flex:0 1 auto !important;
+  overflow:hidden !important;
+}
+#topbar .tb-actions{
+  display:inline-flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:6px !important;
+  flex:0 0 auto !important;
+  max-width:100% !important;
+  overflow-x:auto !important;
+  scrollbar-width:none !important;
+}
+#topbar .tb-actions::-webkit-scrollbar{display:none}
+#topbar .tb-actions > *,
+#topbar .tb-actions button{
+  white-space:nowrap !important;
+  flex:0 0 auto !important;
+}
+/* Compact duplicate Quick Search in topbar since it already lives in Sidebar + Quick Actions */
+#topbar #cmdBtnTxt{display:none !important}
+#topbar #cmdOpen{padding-inline:9px !important;min-width:34px !important}
+/* Hide any empty/blank button rendered inside topbar actions */
+#topbar .tb-actions button:empty{display:none !important}
+/* Keep breadcrumbs clean: never float/clip on the far right */
+#mxBreadcrumbs{
+  flex:0 1 auto !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  max-width:220px !important;
+}
+@media (max-width: 1440px){
+  #topbar #psBtnTxt{display:none !important}
+  #topbar #psOpen{padding-inline:9px !important;min-width:34px !important}
+}
+@media (max-width: 1200px){
+  #mxBreadcrumbs{display:none !important}
+}
+</style>
+
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -7191,7 +7248,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.72</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.73</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -9025,7 +9082,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.72] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.73] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -11413,7 +11470,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.72V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.72V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.73V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.73V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -12177,7 +12234,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.72] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.73] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -15364,7 +15421,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.72';
+  const CURRENT_VERSION = '4.73';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -17117,7 +17174,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.72] handled by MutationObserver directly below */
+  /* [v4.73] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -20027,7 +20084,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '4.72',
+      version: '4.73',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -20231,6 +20288,35 @@ html[data-theme="dark"] .mx47-st-term {
   if(!navigator.onLine){
     setTimeout(restoreSnapshotToUI, 800);
   }
+})();
+</script>
+
+<script id="maxhrmTopbarPolishV473JS">
+(function(){
+  'use strict';
+  function polishTopbar(){
+    var act = document.querySelector('#topbar .tb-actions');
+    if(act){
+      Array.prototype.forEach.call(act.querySelectorAll('button'), function(b){
+        var txt = (b.textContent || '').replace(/[\s\u200B-\u200D\uFEFF]/g, '');
+        var hasSvg = !!b.querySelector('svg, img, i, .si-top-dot, .mx-swatch-dot');
+        if(!txt && !hasSvg) b.style.display = 'none';
+      });
+    }
+    var bc = document.getElementById('mxBreadcrumbs');
+    var pt = document.getElementById('pageTitle');
+    if(bc && pt){
+      var t = (bc.textContent || '').trim().toLowerCase();
+      var p = (pt.textContent || '').trim().toLowerCase();
+      if(!t || t === p || t === 'home' || t === 'الرئيسية') bc.style.display = 'none';
+      else bc.style.display = '';
+    }
+  }
+  if(window.MaxHRMUI && typeof window.MaxHRMUI.onRender === 'function'){
+    window.MaxHRMUI.onRender(polishTopbar);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(polishTopbar, 150); });
+  else setTimeout(polishTopbar, 150);
 })();
 </script>
 </body>

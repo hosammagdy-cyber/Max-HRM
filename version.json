@@ -1,5 +1,5 @@
 {
-  "version": "4.72",
-  "build": "v4.72",
-  "notes": "Standalone PWA upgrade: IndexedDB offline snapshot, JSON backup/restore, Install App icon, error boundary & mobile ergonomics"
+  "version": "4.73",
+  "build": "v4.73",
+  "notes": "Topbar single-row alignment fix, removed window-controls-overlay overlap, hidden empty button & duplicate Home/Quick Search clutter"
 }
