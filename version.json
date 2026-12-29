@@ -1,5 +1,5 @@
 {
-  "version": "4.64",
-  "build": "v4.64",
-  "notes": "Exclude Inactive/Terminated employees from ALL expiry alerts, Today Focus Inbox, KPI counters, and sidebar badge count"
+  "version": "4.65",
+  "build": "v4.65",
+  "notes": "Add Pixel-Perfect Excel Hub (4 real bundled templates: Fleet, Accommodation, Timesheet, Manpower & Leave Tracker) with auto-detect import preview & safe merge"
 }

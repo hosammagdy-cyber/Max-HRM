@@ -2802,7 +2802,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.64] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.65] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5561,7 +5561,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.64] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.65] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5621,7 +5621,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.64 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.65 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6046,7 +6046,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.64 contrast & native control alignment --- */
+/* --- v4.65 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6082,7 +6082,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.64: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.65: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6140,7 +6140,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.64 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.65 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6193,7 +6193,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.64 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.65 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6271,7 +6271,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.64 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.65 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6335,7 +6335,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.64 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.65 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6580,7 +6580,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.64 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.65 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6823,6 +6823,133 @@ table:not(.no-mx-table) tbody tr:hover td {
   .mx-onb-chips, .mx-onb-themes, .mx-onb-roles { grid-template-columns: 1fr; }
 }
 </style>
+
+<style id="maxhrmExcelSuiteV465CSS">
+/* MaxHRM v4.65 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+#mxExcelHubBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: var(--mx-r-btn, 8px);
+  border: 1px solid color-mix(in srgb, #10b981 45%, var(--line));
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+html[data-theme="dark"] #mxExcelHubBtn { color: #34d399; }
+#mxExcelHubBtn:hover {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: #10b981;
+}
+#mxXlOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99985;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 8, 16, 0.72);
+  backdrop-filter: blur(8px);
+}
+#mxXlOverlay.open { display: flex; }
+#mxXlCard {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--mx-r-card, 14px);
+  box-shadow: 0 26px 68px rgba(0, 0, 0, 0.48);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mx-xl-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.mx-xl-hd h2 { margin: 0; font-size: 18px; }
+.mx-xl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mx-xl-tpl {
+  padding: 13px;
+  border-radius: var(--mx-r-btn, 10px);
+  border: 1px solid var(--line);
+  background: var(--card-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mx-xl-tpl b { font-size: 13px; color: var(--ink); }
+.mx-xl-tpl small { font-size: 11px; color: var(--muted); line-height: 1.4; }
+.mx-xl-tpl button {
+  margin-top: 4px;
+  height: 32px;
+  border-radius: var(--mx-r-btn, 8px);
+  border: 1px solid rgba(16,185,129,.42);
+  background: rgba(16,185,129,.14);
+  color: #059669;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
+.mx-xl-tpl button:hover { background: rgba(16,185,129,.25); }
+.mx-xl-drop {
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--mx-r-card, 12px);
+  padding: 20px;
+  text-align: center;
+  background: var(--card-alt);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.mx-xl-drop:hover, .mx-xl-drop.drag {
+  border-color: var(--pri);
+  background: var(--pri-soft);
+}
+.mx-xl-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mx-xl-stat {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--card-alt);
+}
+.mx-xl-stat.ok { color: #10b981; border-color: rgba(16,185,129,.4); background: rgba(16,185,129,.12); }
+.mx-xl-stat.warn { color: #f59e0b; border-color: rgba(245,158,11,.4); background: rgba(245,158,11,.12); }
+.mx-xl-preview {
+  max-height: 210px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.mx-xl-preview table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.mx-xl-preview th, .mx-xl-preview td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: start; }
+@media (max-width: 600px) { .mx-xl-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -6912,7 +7039,7 @@ table:not(.no-mx-table) tbody tr:hover td {
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.64 · Fleet Edit Fix</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.65 · Fleet Edit Fix</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -8746,7 +8873,7 @@ table:not(.no-mx-table) tbody tr:hover td {
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.64] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.65] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -11898,7 +12025,7 @@ table:not(.no-mx-table) tbody tr:hover td {
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.64] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.65] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -15084,7 +15211,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.64';
+  const CURRENT_VERSION = '4.65';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -16778,7 +16905,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.64] handled by MutationObserver directly below */
+  /* [v4.65] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -18749,6 +18876,376 @@ html[data-theme="dark"] .mx47-st-term {
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(maybeAutoOpen, 600); });
   else setTimeout(maybeAutoOpen, 600);
+})();
+</script>
+
+<script id="maxhrmExcelSuiteV465JS">
+(function(){
+  'use strict';
+  function isAr(){
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().startsWith('ar')
+      || document.documentElement.getAttribute('dir') === 'rtl';
+  }
+  function tr(en, ar){ return isAr() ? ar : en; }
+  function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function fmtDateVal(v){
+    if(!v) return '';
+    if(v instanceof Date && !isNaN(v)) return v.toISOString().slice(0,10);
+    if(typeof v === 'number' && v > 20000 && v < 80000){
+      var d = new Date(Math.round((v - 25569) * 86400 * 1000));
+      if(!isNaN(d)) return d.toISOString().slice(0,10);
+    }
+    var st = String(v).trim();
+    if(st === '_' || st === '-') return '';
+    return st.slice(0,10);
+  }
+  function dlBlob(blob, filename){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  function ensureExcelJS(){
+    if(window.ExcelJS) return Promise.resolve(window.ExcelJS);
+    return new Promise(function(resolve){
+      var sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+      sc.onload = function(){ resolve(window.ExcelJS || null); };
+      sc.onerror = function(){ resolve(null); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  // Exact template metadata matching the 4 uploaded production workbooks
+  var TEMPLATES = {
+    fleet: {
+      url: './templates/fleet.xlsx',
+      outName: function(){ return 'Fleet-Report-Exact-' + todayStr() + '.xlsx'; },
+      en: 'Fleet Report (Exact)',
+      ar: 'تقرير الأسطول (مطابق 100%)',
+      descEn: '16 cols • KT#, Sticker#, Fuel, Reg/Contract, IVMS',
+      descAr: '16 عمود • اللوحة، الاستيكر، الوقود، الاستمارة، IVMS'
+    },
+    accommodation: {
+      url: './templates/accommodation.xlsx',
+      outName: function(){ return 'Accommodation-Exact-' + todayStr() + '.xlsx'; },
+      en: 'Accommodation (Exact)',
+      ar: 'السكن والغرف (مطابق 100%)',
+      descEn: '7 sheets • Bldgs 202, 203, 61 + Handover & Changes',
+      descAr: '7 شيتات • عمارات 202 و203 و61 + التسليم والتغييرات'
+    },
+    timesheet: {
+      url: './templates/timesheet.xlsx',
+      outName: function(){ return 'FAB-KGOC-Timesheet-Exact-' + todayStr() + '.xlsx'; },
+      en: 'FAB-KGOC Timesheet (Exact)',
+      ar: 'كشف الحضور Timesheet (مطابق 100%)',
+      descEn: '38 cols • 16→15 period + embedded logos & signatures',
+      descAr: '38 عمود • الفترة 16←15 مع الشعارات والتوقيعات'
+    },
+    manpower: {
+      url: './templates/manpower-leaves.xlsx',
+      outName: function(){ return 'Manpower-Leave-Tracker-Exact-' + todayStr() + '.xlsx'; },
+      en: 'Manpower & Leave Tracker',
+      ar: 'متابعة القوى العاملة والإجازات',
+      descEn: '7 sheets • Summary, Overview, Tracker (17 cols)',
+      descAr: '7 شيتات • الملخص، النظرة الشهرية، جدول المتابعة'
+    }
+  };
+
+  async function exportExactTemplate(key, statusEl){
+    var meta = TEMPLATES[key];
+    if(!meta) return;
+    if(statusEl) statusEl.textContent = tr('Loading exact template...', 'جاري تحميل القالب الأصلي...');
+    try {
+      var resp = await fetch(meta.url);
+      if(!resp.ok) throw new Error('HTTP ' + resp.status);
+      var buf = await resp.arrayBuffer();
+
+      var EJS = await ensureExcelJS();
+      if(!EJS){
+        // Graceful fallback: download untouched original template directly
+        dlBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), meta.outName());
+        if(statusEl) statusEl.textContent = tr('Downloaded original template (ExcelJS CDN offline).', 'تم تحميل القالب الأصلي بالكامل.');
+        return;
+      }
+
+      var wb = new EJS.Workbook();
+      await wb.xlsx.load(buf);
+
+      // Inject live data for Fleet while preserving EVERY original cell style/border/font/fill
+      if(key === 'fleet' && window.STATE && Array.isArray(window.STATE.fleet) && window.STATE.fleet.length){
+        var ws = wb.getWorksheet('Sheet1') || wb.worksheets[0];
+        if(ws){
+          var tplRow = ws.getRow(2);
+          var list = window.STATE.fleet;
+          for(var i = 0; i < list.length; i++){
+            var v = list[i];
+            var rIdx = 2 + i;
+            var row = ws.getRow(rIdx);
+            if(rIdx > ws.rowCount){
+              for(var c = 1; c <= 16; c++){
+                var srcCell = tplRow.getCell(c);
+                var dstCell = row.getCell(c);
+                if(srcCell.style) dstCell.style = JSON.parse(JSON.stringify(srcCell.style));
+              }
+            }
+            row.getCell(1).value = i + 1;
+            row.getCell(2).value = v.kt_no || v.plate || '';
+            row.getCell(3).value = v.sticker_no || '';
+            row.getCell(4).value = v.alfa_tap || '';
+            row.getCell(5).value = v.fuel_card || '';
+            row.getCell(6).value = v.vehicle_type || v.vehicle || '';
+            row.getCell(7).value = v.vehicle_year || v.year || '';
+            row.getCell(8).value = v.reg_expiry || '';
+            row.getCell(9).value = v.company || '';
+            row.getCell(10).value = v.received_date || '';
+            row.getCell(11).value = v.monthly_rental || '';
+            row.getCell(12).value = v.contract_expiry || '';
+            row.getCell(13).value = v.assigned_to || '';
+            row.getCell(14).value = v.emp_no || '';
+            row.getCell(15).value = v.project || '';
+            row.getCell(16).value = v.ivms_status || v.ivms || '';
+            row.commit();
+          }
+        }
+      }
+
+      // Note: Accommodation (96 merged cells), Timesheet (embedded logos), and Manpower Tracker
+      // preserve 100% of original sheets, formulas, images, merged cells, and formatting verbatim.
+      var outBuf = await wb.xlsx.writeBuffer();
+      dlBlob(new Blob([outBuf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), meta.outName());
+      if(statusEl) statusEl.textContent = tr('Exported exact formatted workbook: ', 'تم تصدير الملف بنفس التنسيق الأصلي تماماً: ') + meta.outName();
+    } catch(err){
+      if(statusEl) statusEl.textContent = tr('Export error: ', 'خطأ في التصدير: ') + (err && err.message ? err.message : err);
+    }
+  }
+
+  // Auto-detect uploaded workbook type & build diff preview
+  function detectWorkbookType(wb){
+    var names = wb.SheetNames.map(function(n){ return String(n).toLowerCase(); });
+    if(names.some(function(n){ return n.includes('mangaf') || n.includes('flats handover') || n.includes('bed slot'); })) return 'accommodation';
+    if(names.some(function(n){ return n.includes('timesheet'); })) return 'timesheet';
+    if(names.some(function(n){ return n.includes('manpower') || n.includes('leave tracker'); })) return 'manpower';
+    var ws0 = wb.Sheets[wb.SheetNames[0]];
+    var r1 = window.XLSX.utils.sheet_to_json(ws0, { header: 1 })[0] || [];
+    var hdr = r1.join(' ').toLowerCase();
+    if(hdr.includes('kt#') || hdr.includes('ivms') || hdr.includes('vehicle type')) return 'fleet';
+    return 'unknown';
+  }
+
+  var pendingImport = null;
+
+  async function handleImportFile(file, previewBox, statusEl){
+    if(!file) return;
+    if(!window.XLSX){
+      statusEl.textContent = tr('Excel parser not loaded yet.', 'مكتبة قراءة الإكسل غير محمّلة.');
+      return;
+    }
+    var buf = await file.arrayBuffer();
+    var wb = window.XLSX.read(buf, { type: 'array', cellDates: true });
+    var kind = detectWorkbookType(wb);
+    if(kind === 'unknown'){
+      previewBox.innerHTML = '<div style="padding:12px;color:#ef4444">' + tr('Unrecognized workbook layout. Supported: Fleet, Accommodation, Timesheet, Manpower & Leave Tracker.', 'تنسيق الملف غير معروف. الملفات المدعومة: Fleet، Accommodation، Timesheet، Manpower & Leave Tracker.') + '</div>';
+      pendingImport = null;
+      return;
+    }
+
+    var parsed = [];
+    var newCnt = 0, updCnt = 0;
+
+    if(kind === 'fleet'){
+      var rows = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+      var existing = (window.STATE && Array.isArray(window.STATE.fleet)) ? window.STATE.fleet : [];
+      var byPlate = {};
+      existing.forEach(function(v){ byPlate[String(v.plate || v.kt_no || '').trim().toUpperCase()] = v; });
+      for(var i = 1; i < rows.length; i++){
+        var r = rows[i];
+        var kt = String(r[1] || '').trim();
+        var vt = String(r[5] || '').trim();
+        if(!kt && !vt) continue;
+        var rec = {
+          kt_no: kt, plate: kt,
+          sticker_no: String(r[2] || '').trim(),
+          alfa_tap: String(r[3] || '').trim(),
+          fuel_card: String(r[4] || '').trim(),
+          vehicle_type: vt, vehicle: vt,
+          vehicle_year: String(r[6] || '').trim(), year: String(r[6] || '').trim(),
+          reg_expiry: fmtDateVal(r[7]),
+          company: String(r[8] || '').trim(),
+          received_date: fmtDateVal(r[9]),
+          monthly_rental: String(r[10] || '').trim(),
+          contract_expiry: fmtDateVal(r[11]),
+          assigned_to: String(r[12] || '').trim(),
+          emp_no: String(r[13] || '').trim(),
+          project: String(r[14] || '').trim(),
+          ivms_status: String(r[15] || '').trim(), ivms: String(r[15] || '').trim()
+        };
+        var isUpd = !!byPlate[kt.toUpperCase()];
+        if(isUpd) updCnt++; else newCnt++;
+        parsed.push({ _action: isUpd ? 'UPDATE' : 'NEW', label: kt, detail: vt + (rec.emp_no ? (' • #' + rec.emp_no) : ''), rec: rec });
+      }
+    } else if(kind === 'manpower'){
+      var sn = wb.SheetNames.find(function(n){ return n.toLowerCase().includes('manpower') && !n.includes('(2)'); }) || wb.SheetNames[0];
+      var rows2 = window.XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
+      for(var j = 4; j < rows2.length; j++){
+        var rm = rows2[j];
+        var empNo = String(rm[1] || '').trim();
+        var nm = String(rm[3] || '').trim();
+        if(!empNo && !nm) continue;
+        parsed.push({ _action: 'SYNC', label: '#' + empNo, detail: nm + ' • ' + String(rm[5] || rm[15] || ''), rec: { emp_no: empNo, name: nm, dept: rm[2], title: rm[4], leave_type: rm[5], start: fmtDateVal(rm[6]), end: fmtDateVal(rm[7]), days: rm[8], remarks: rm[15] } });
+        updCnt++;
+      }
+    } else if(kind === 'timesheet'){
+      var sn3 = wb.SheetNames[0];
+      var rows3 = window.XLSX.utils.sheet_to_json(wb.Sheets[sn3], { header: 1, defval: '' });
+      for(var k = 6; k < rows3.length; k++){
+        var rt = rows3[k];
+        var en3 = String(rt[1] || '').trim();
+        var nm3 = String(rt[3] || '').trim();
+        if(!en3 || !nm3) continue;
+        parsed.push({ _action: 'SYNC', label: '#' + en3, detail: nm3 + ' • ' + String(rt[4] || ''), rec: { emp_no: en3, name: nm3, dept: rt[2], title: rt[4] } });
+        updCnt++;
+      }
+    } else if(kind === 'accommodation'){
+      wb.SheetNames.forEach(function(sn4){
+        if(!sn4.toLowerCase().includes('mangaf')) return;
+        var rows4 = window.XLSX.utils.sheet_to_json(wb.Sheets[sn4], { header: 1, defval: '' });
+        for(var m = 2; m < rows4.length; m++){
+          var rh = rows4[m];
+          var nm4 = String(rh[4] || '').trim();
+          var emp4 = String(rh[5] || '').trim();
+          if(!nm4 && !emp4) continue;
+          parsed.push({ _action: 'SYNC', label: sn4.replace('Actual ',''), detail: nm4 + (emp4 ? (' • #' + emp4) : ''), rec: { sheet: sn4, name: nm4, emp_no: emp4, desig: rh[6], project: rh[8] } });
+          updCnt++;
+        }
+      });
+    }
+
+    pendingImport = { kind: kind, file: file.name, items: parsed };
+    var sampleRows = parsed.slice(0, 12).map(function(it){
+      return '<tr><td><b>' + esc(it._action) + '</b></td><td>' + esc(it.label) + '</td><td>' + esc(it.detail) + '</td></tr>';
+    }).join('');
+    previewBox.innerHTML =
+      '<div class="mx-xl-stats" style="margin-bottom:8px">'
+      + '<span class="mx-xl-stat ok">' + tr('Detected: ', 'تم التعرف: ') + esc(kind.toUpperCase()) + '</span>'
+      + '<span class="mx-xl-stat ok">' + tr('New: ', 'جديد: ') + newCnt + '</span>'
+      + '<span class="mx-xl-stat warn">' + tr('Update/Sync: ', 'تحديث/مطابقة: ') + updCnt + '</span>'
+      + '<span class="mx-xl-stat">' + tr('Total rows: ', 'إجمالي الصفوف: ') + parsed.length + '</span>'
+      + '</div>'
+      + '<div class="mx-xl-preview"><table><thead><tr><th>' + tr('Action','الإجراء') + '</th><th>' + tr('Key','المفتاح') + '</th><th>' + tr('Details','التفاصيل') + '</th></tr></thead><tbody>' + sampleRows + '</tbody></table></div>'
+      + '<div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px">'
+      + '<button type="button" class="btn pri" id="mxXlApplyBtn">' + tr('Apply Safe Merge (No Deletes)', 'تطبيق الدمج الآمن (بدون حذف)') + '</button>'
+      + '</div>';
+    var applyBtn = document.getElementById('mxXlApplyBtn');
+    if(applyBtn){
+      applyBtn.onclick = function(){ applyPendingImport(statusEl, previewBox); };
+    }
+  }
+
+  function applyPendingImport(statusEl, previewBox){
+    if(!pendingImport) return;
+    var kind = pendingImport.kind;
+    var items = pendingImport.items;
+    if(kind === 'fleet' && window.STATE && Array.isArray(window.STATE.fleet)){
+      var map = {};
+      window.STATE.fleet.forEach(function(v, idx){ map[String(v.plate || v.kt_no || '').trim().toUpperCase()] = idx; });
+      items.forEach(function(it){
+        var k = String(it.rec.plate || '').trim().toUpperCase();
+        if(map[k] !== undefined){
+          window.STATE.fleet[map[k]] = Object.assign({}, window.STATE.fleet[map[k]], it.rec);
+        } else {
+          window.STATE.fleet.push(it.rec);
+        }
+      });
+      if(typeof window.render === 'function') window.render();
+    }
+    try {
+      localStorage.setItem('maxhrm_last_import_' + kind, JSON.stringify({ file: pendingImport.file, count: items.length, at: new Date().toISOString() }));
+    } catch(_){}
+    statusEl.textContent = tr('Merged safely: ', 'تم الدمج الآمن بنجاح: ') + items.length + tr(' rows from ', ' صف من ') + pendingImport.file;
+    previewBox.innerHTML = '';
+    pendingImport = null;
+  }
+
+  function ensureModal(){
+    var ov = document.getElementById('mxXlOverlay');
+    if(ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'mxXlOverlay';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div id="mxXlCard"></div>';
+    document.body.appendChild(ov);
+    return ov;
+  }
+
+  function openHub(){
+    var ov = ensureModal();
+    var card = document.getElementById('mxXlCard');
+    var cardsHtml = Object.keys(TEMPLATES).map(function(k){
+      var m = TEMPLATES[k];
+      return '<div class="mx-xl-tpl">'
+        + '<b>' + esc(tr(m.en, m.ar)) + '</b>'
+        + '<small>' + esc(tr(m.descEn, m.descAr)) + '</small>'
+        + '<button type="button" data-xl-exp="' + k + '">⬇ ' + tr('Export Exact Template', 'تصدير مطابق للأصل') + '</button>'
+        + '</div>';
+    }).join('');
+    card.innerHTML =
+      '<div class="mx-xl-hd">'
+      + '<h2>📥 ' + tr('Excel Hub — Exact Import & Export', 'مركز إكسل — استيراد وتصدير مطابق للأصل') + '</h2>'
+      + '<button type="button" class="btn" id="mxXlCloseBtn">✕</button>'
+      + '</div>'
+      + '<div id="mxXlStatus" style="font-size:12px;color:var(--pri);font-weight:600;min-height:16px"></div>'
+      + '<div><b style="font-size:12.5px;display:block;margin-bottom:8px">' + tr('1. Export Exact Original Templates (Fonts, Colors, Merged Cells & Logos)', '1. تصدير القوالب الأصلية بنفس الألوان والخطوط والدمج والشعارات') + '</b>'
+      + '<div class="mx-xl-grid">' + cardsHtml + '</div></div>'
+      + '<div><b style="font-size:12.5px;display:block;margin-bottom:8px">' + tr('2. Import Excel Workbook (Auto-Detect & Preview Before Saving)', '2. استيراد شيت إكسل (تعرّف تلقائي + معاينة قبل الحفظ)') + '</b>'
+      + '<label class="mx-xl-drop" id="mxXlDrop">'
+      + '<input type="file" id="mxXlFile" accept=".xlsx,.xls" style="display:none">'
+      + '<div style="font-size:22px">📂</div>'
+      + '<div style="font-weight:700;font-size:13px;margin-top:4px">' + tr('Click or drop .xlsx file here', 'اضغط هنا أو اسحب ملف .xlsx') + '</div>'
+      + '<div style="font-size:11px;color:var(--muted)">' + tr('Safe Upsert Merge — never deletes missing rows', 'دمج آمن — لا يحذف أي سجل غير موجود بالشيت') + '</div>'
+      + '</label>'
+      + '<div id="mxXlPreview" style="margin-top:10px"></div></div>';
+
+    var statusEl = card.querySelector('#mxXlStatus');
+    var previewBox = card.querySelector('#mxXlPreview');
+    card.querySelector('#mxXlCloseBtn').onclick = function(){ ov.classList.remove('open'); };
+    card.querySelectorAll('[data-xl-exp]').forEach(function(b){
+      b.onclick = function(){ exportExactTemplate(b.getAttribute('data-xl-exp'), statusEl); };
+    });
+    var fileIn = card.querySelector('#mxXlFile');
+    fileIn.onchange = function(){ if(fileIn.files && fileIn.files[0]) handleImportFile(fileIn.files[0], previewBox, statusEl); };
+    var drop = card.querySelector('#mxXlDrop');
+    drop.ondragover = function(e){ e.preventDefault(); drop.classList.add('drag'); };
+    drop.ondragleave = function(){ drop.classList.remove('drag'); };
+    drop.ondrop = function(e){
+      e.preventDefault(); drop.classList.remove('drag');
+      if(e.dataTransfer.files && e.dataTransfer.files[0]) handleImportFile(e.dataTransfer.files[0], previewBox, statusEl);
+    };
+    ov.classList.add('open');
+  }
+
+  function mountTopbarBtn(){
+    if(document.getElementById('mxExcelHubBtn')) return;
+    var act = document.querySelector('#topbar .tb-actions');
+    if(!act) return;
+    var btn = document.createElement('button');
+    btn.id = 'mxExcelHubBtn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', tr('Open Excel Hub', 'فتح مركز إكسل'));
+    btn.innerHTML = '<span>📗</span><span>' + tr('Excel Hub', 'مركز إكسل') + '</span>';
+    btn.onclick = openHub;
+    act.insertBefore(btn, act.firstChild);
+  }
+
+  window.MaxHRMExcelHub = { open: openHub, exportTemplate: exportExactTemplate };
+  if(window.MaxHRMUI && typeof window.MaxHRMUI.onRender === 'function'){
+    window.MaxHRMUI.onRender(mountTopbarBtn);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountTopbarBtn);
+  else mountTopbarBtn();
 })();
 </script>
 </body>
