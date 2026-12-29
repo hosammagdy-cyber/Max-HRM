@@ -1,5 +1,5 @@
 {
-  "version": "4.78",
-  "build": "v4.78",
-  "notes": "Approved redesign polish: English LTR default, zero duplicate Search/Excel Hub buttons, strict HRMgr owner-only gate + 12 real HRMgr roles"
+  "version": "4.79",
+  "build": "v4.79",
+  "notes": "Quiet Precision visual overhaul: unified accent, soft elevated cards, fixed active Home icon, compact sidebar foot & cleaner topbar"
 }

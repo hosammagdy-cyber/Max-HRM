@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.78] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.79] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.78] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.79] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.78 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.79 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.78 contrast & native control alignment --- */
+/* --- v4.79 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.78: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.79: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.78 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.79 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.78 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.79 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.78 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.79 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.78 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.79 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.78 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.79 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.78 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.79 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6989,7 +6989,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.78 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.79 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7104,7 +7104,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v4.78: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v4.79: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7217,7 +7217,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmRedesignPolishV478CSS">
-/* v4.78: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
+/* v4.79: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
 @media (min-width: 901px){
   #topbar #cmdOpen{display:none !important}
 }
@@ -7225,6 +7225,188 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 #sideNav .nav-btn{border-radius:10px;padding-block:8px}
 #mxQuickActionsBar{border-radius:14px !important;padding:9px 12px !important}
 #mxQuickActionsBar .mx-qa-btn{border-radius:10px !important}
+</style>
+
+
+<style id="maxhrmQuietPrecisionV479CSS">
+/* v4.79: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
+:root{
+  --qp-bg:#f4f6f8;
+  --qp-card:#ffffff;
+  --qp-card-bd:rgba(15,23,42,.065);
+  --qp-shadow:0 1px 2px rgba(15,23,42,.04), 0 6px 18px rgba(15,23,42,.03);
+  --qp-accent:#059669;
+  --qp-accent-soft:rgba(5,150,105,.10);
+  --qp-accent-bd:rgba(5,150,105,.24);
+  --qp-muted:#64748b;
+  --qp-ink:#0f172a;
+}
+[data-theme="dark"]{
+  --qp-bg:#0a0f14;
+  --qp-card:#111820;
+  --qp-card-bd:rgba(255,255,255,.075);
+  --qp-shadow:0 2px 10px rgba(0,0,0,.32);
+  --qp-accent:#10b981;
+  --qp-accent-soft:rgba(16,185,129,.14);
+  --qp-accent-bd:rgba(16,185,129,.28);
+  --qp-muted:#94a3b8;
+  --qp-ink:#f1f5f9;
+}
+
+/* Soft executive canvas */
+body, #app, #mainCol, #content{
+  background-color:var(--qp-bg) !important;
+}
+
+/* Fix active sidebar item (kills harsh black pill + broken white square Home icon) */
+#sideNav .nav-btn.on,
+#sideNav button.nav-btn.on,
+.nav-btn.on{
+  background:var(--qp-accent-soft) !important;
+  color:var(--qp-accent) !important;
+  border:1px solid var(--qp-accent-bd) !important;
+  box-shadow:inset 3px 0 0 var(--qp-accent) !important;
+  font-weight:700 !important;
+}
+[dir="rtl"] #sideNav .nav-btn.on,
+[dir="rtl"] .nav-btn.on{
+  box-shadow:inset -3px 0 0 var(--qp-accent) !important;
+}
+#sideNav .nav-btn.on .nav-ico,
+#sideNav .nav-btn.on > span:first-child,
+#sideNav .nav-btn.on svg{
+  background:transparent !important;
+  color:var(--qp-accent) !important;
+  stroke:var(--qp-accent) !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+#sideNav .nav-btn{
+  border:1px solid transparent !important;
+  box-shadow:none !important;
+  transition:background .15s ease, color .15s ease !important;
+}
+#sideNav .nav-btn:not(.on):hover{
+  background:rgba(15,23,42,.04) !important;
+}
+[data-theme="dark"] #sideNav .nav-btn:not(.on):hover{
+  background:rgba(255,255,255,.05) !important;
+}
+
+/* Sleek, border-light Topbar with ONE crisp primary action (Excel Hub) */
+#topbar{
+  background:var(--qp-card) !important;
+  border-bottom:1px solid var(--qp-card-bd) !important;
+  box-shadow:0 1px 2px rgba(15,23,42,.03) !important;
+}
+#topbar .tb-actions .btn,
+#topbar .tb-actions button:not(#mxExcelHubBtn){
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  color:var(--qp-ink) !important;
+}
+#topbar .tb-actions .btn:hover,
+#topbar .tb-actions button:not(#mxExcelHubBtn):hover{
+  background:rgba(15,23,42,.05) !important;
+  border-color:var(--qp-card-bd) !important;
+}
+[data-theme="dark"] #topbar .tb-actions .btn:hover,
+[data-theme="dark"] #topbar .tb-actions button:not(#mxExcelHubBtn):hover{
+  background:rgba(255,255,255,.07) !important;
+}
+#mxExcelHubBtn{
+  background:var(--qp-accent) !important;
+  color:#ffffff !important;
+  border:1px solid var(--qp-accent) !important;
+  border-radius:9px !important;
+  padding:0 13px !important;
+  height:34px !important;
+  font-weight:700 !important;
+  box-shadow:0 2px 6px rgba(5,150,105,.22) !important;
+}
+#mxExcelHubBtn:hover{filter:brightness(1.06) !important}
+
+/* Quiet elevated cards (kill box-in-a-box wireframe look) */
+#mxQuickActionsBar,
+.card, .panel, .kpi-card, .focus-card, .dash-card{
+  background:var(--qp-card) !important;
+  border:1px solid var(--qp-card-bd) !important;
+  border-radius:14px !important;
+  box-shadow:var(--qp-shadow) !important;
+}
+#mxQuickActionsBar .mx-qa-btn{
+  background:transparent !important;
+  border:1px solid var(--qp-card-bd) !important;
+  box-shadow:none !important;
+  color:var(--qp-ink) !important;
+}
+#mxQuickActionsBar .mx-qa-btn.pri{
+  background:var(--qp-accent-soft) !important;
+  border-color:var(--qp-accent-bd) !important;
+  color:var(--qp-accent) !important;
+  font-weight:700 !important;
+}
+#mxQuickActionsBar .mx-qa-btn:hover{
+  border-color:var(--qp-accent-bd) !important;
+  background:var(--qp-accent-soft) !important;
+  color:var(--qp-accent) !important;
+}
+
+/* Tabular executive numerals + slim progress bars */
+.kpi-val, [class*="kpi"] b, [class*="score"], .comp-score{
+  font-variant-numeric:tabular-nums !important;
+  letter-spacing:-0.02em !important;
+}
+[class*="prog"] > i, [class*="prog"] > div, [class*="bar"] > i{
+  border-radius:999px !important;
+}
+
+/* Compact Sidebar Footer (gives more breathing room to nav list) */
+#mxOwnerNavBtn{
+  padding:7px 10px !important;
+  margin:6px auto 4px !important;
+  font-size:12px !important;
+  border-radius:9px !important;
+}
+#mxInstallAppBtn{
+  padding:6px 10px !important;
+  font-size:11.5px !important;
+  margin-top:4px !important;
+}
+#mxFootUtilRow button,
+#mxOpenOnbBtn,
+#mxManualUpdateBtn{
+  height:30px !important;
+  font-size:11.5px !important;
+}
+#side .side-foot button:last-of-type:not(#mxOpenOnbBtn):not(#mxManualUpdateBtn):not(#mxInstallAppBtn){
+  height:30px !important;
+  font-size:12px !important;
+}
+
+/* Tame floating bottom-right Actions pill so it never blocks Focus Inbox rows */
+#byFab, .fab-btn, #mxQuickFab, button[id*="Fab"], .actions-fab{
+  transform:scale(0.9) !important;
+  transform-origin:bottom right !important;
+  opacity:.92 !important;
+  box-shadow:0 6px 18px rgba(15,23,42,.18) !important;
+}
+#content{
+  padding-bottom:76px !important;
+}
+
+/* Softer collapse pill on sidebar edge */
+#byGlassToggle{
+  background:var(--qp-card) !important;
+  color:var(--qp-muted) !important;
+  border:1px solid var(--qp-card-bd) !important;
+  box-shadow:0 2px 8px rgba(15,23,42,.12) !important;
+}
+#byGlassToggle:hover{
+  color:var(--qp-accent) !important;
+  border-color:var(--qp-accent-bd) !important;
+}
 </style>
 
 </head>
@@ -7316,7 +7498,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.78</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.79</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -9150,7 +9332,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.78] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.79] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -11538,7 +11720,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.78V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.78V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.79V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.79V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -12302,7 +12484,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.78] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.79] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -15489,7 +15671,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.78';
+  const CURRENT_VERSION = '4.79';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -17246,7 +17428,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.78] handled by MutationObserver directly below */
+  /* [v4.79] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -20161,7 +20343,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '4.78',
+      version: '4.79',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -20534,7 +20716,7 @@ html[data-theme="dark"] .mx47-st-term {
         : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
       bodyHtml =
         '<div class="mx-own-grid">'
-        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.78</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.79</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
         + '</div>'
