@@ -1,5 +1,5 @@
 {
-  "version": "4.79",
-  "build": "v4.79",
-  "notes": "Quiet Precision visual overhaul: unified accent, soft elevated cards, fixed active Home icon, compact sidebar foot & cleaner topbar"
+  "version": "4.80",
+  "build": "v4.80",
+  "notes": "iOS/mobile drawer scroll fix (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap fix & hidden ⌘K on mobile"
 }
