@@ -1,5 +1,5 @@
 {
-  "version": "4.75",
-  "build": "v4.75",
-  "notes": "Bulletproof PWA auto-update: sw skipWaiting(), full SW unregister + cache-bust reload, shows Current vs Server version"
+  "version": "4.76",
+  "build": "v4.76",
+  "notes": "Reordered Home Quick Actions by daily priority (removed duplicate Quick Search) + dedicated role-gated Owner Console"
 }

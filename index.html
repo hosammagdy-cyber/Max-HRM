@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.75] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.76] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.75] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.76] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.75 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.76 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.75 contrast & native control alignment --- */
+/* --- v4.76 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.75: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.76: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.75 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.76 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.75 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.76 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.75 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.76 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.75 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.76 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.75 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.76 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.75 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.76 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6989,7 +6989,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.75 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.76 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7104,7 +7104,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v4.75: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v4.76: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7158,6 +7158,61 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 @media (max-width: 1200px){
   #mxBreadcrumbs{display:none !important}
 }
+</style>
+
+
+<style id="maxhrmOwnerConsoleV476CSS">
+#mxOwnerNavBtn{
+  display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:8px auto 4px;
+  padding:9px 12px;border-radius:10px;border:1px solid rgba(217,119,6,.38);
+  background:rgba(217,119,6,.10);color:var(--ink,#0f172a);font-size:12.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s;
+}
+[data-theme="dark"] #mxOwnerNavBtn{color:#fde68a;background:rgba(217,119,6,.14);border-color:rgba(251,191,36,.35)}
+#mxOwnerNavBtn:hover{background:rgba(217,119,6,.20);border-color:rgba(217,119,6,.6)}
+#mxOwnerNavBtn .own-tag{margin-inline-start:auto;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;background:#d97706;color:#fff;letter-spacing:.03em}
+
+#mxOwnerOverlay{
+  position:fixed;inset:0;z-index:2147483500;background:rgba(15,23,42,.58);
+  backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px;
+}
+#mxOwnerOverlay.open{display:flex}
+#mxOwnerCard{
+  width:min(94vw, 860px);max-height:90vh;overflow:auto;
+  background:var(--card,#fff);color:var(--ink,#0f172a);
+  border:1px solid var(--line,rgba(148,163,184,.3));border-radius:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.32);padding:18px;display:flex;flex-direction:column;gap:14px;
+}
+.mx-own-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mx-own-hd h2{margin:0;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.mx-own-badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+[data-theme="dark"] .mx-own-badge{background:rgba(245,158,11,.18);color:#fcd34d;border-color:#f59e0b}
+.mx-own-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line,rgba(148,163,184,.25));padding-bottom:10px}
+.mx-own-tab{
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line,rgba(148,163,184,.3));
+  background:var(--card-alt,transparent);color:var(--ink,#0f172a);
+  font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.mx-own-tab.on{background:var(--pri,#059669);border-color:var(--pri,#059669);color:#fff}
+.mx-own-panel{display:flex;flex-direction:column;gap:12px}
+.mx-own-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.mx-own-stat{
+  padding:12px;border-radius:12px;border:1px solid var(--line,rgba(148,163,184,.25));
+  background:var(--surface-2,rgba(148,163,184,.06));
+}
+.mx-own-stat b{display:block;font-size:19px;font-weight:800;margin-top:2px}
+.mx-own-stat small{font-size:11px;color:var(--muted,#64748b);font-weight:600}
+.mx-own-box{
+  padding:14px;border-radius:12px;border:1px solid var(--line,rgba(148,163,184,.25));
+  background:var(--surface-2,rgba(148,163,184,.05));display:flex;flex-direction:column;gap:8px;
+}
+.mx-own-danger{border-color:rgba(220,38,38,.45);background:rgba(220,38,38,.05)}
+.mx-own-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mx-own-log{
+  max-height:180px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:11px;
+  padding:10px;border-radius:8px;background:rgba(15,23,42,.06);border:1px solid var(--line,rgba(148,163,184,.2));
+}
+[data-theme="dark"] .mx-own-log{background:rgba(0,0,0,.35)}
 </style>
 
 </head>
@@ -7249,7 +7304,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.75</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.76</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -9083,7 +9138,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.75] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.76] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -11471,7 +11526,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.75V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.75V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.76V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.76V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -12235,7 +12290,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.75] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.76] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -15422,7 +15477,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.75';
+  const CURRENT_VERSION = '4.76';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -17175,7 +17230,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.75] handled by MutationObserver directly below */
+  /* [v4.76] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -18922,12 +18977,12 @@ html[data-theme="dark"] .mx47-st-term {
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', tr('Quick actions', 'إجراءات سريعة'));
     var items = [
-      { id:'qa_search', cls:'pri', label: tr('Quick Search', 'بحث سريع'), ico:'⌘', fn: function(){ var b=document.getElementById('cmdBtn'); if(b) b.click(); } },
+      { id:'qa_exp',    cls:'pri', label: tr('Expiries', 'الانتهاءات'), ico:'🚨', fn: function(){ go('expiries'); } },
       { id:'qa_emps',   cls:'',    label: tr('Employees', 'الموظفون'), ico:'👥', fn: function(){ go('employees'); } },
       { id:'qa_leaves', cls:'',    label: tr('Leaves', 'الإجازات'), ico:'🌴', fn: function(){ go('leaves'); } },
       { id:'qa_fleet',  cls:'',    label: tr('Fleet', 'الأسطول'), ico:'🚗', fn: function(){ go('fleet'); } },
-      { id:'qa_house',  cls:'',    label: tr('Housing', 'السكن'), ico:'🏠', fn: function(){ go('housing'); } },
-      { id:'qa_exp',    cls:'',    label: tr('Expiries', 'الانتهاءات'), ico:'⏳', fn: function(){ go('expiries'); } },
+      { id:'qa_house',  cls:'',    label: tr('Housing', 'السكن'), ico:'🏢', fn: function(){ go('housing'); } },
+      { id:'qa_excel',  cls:'',    label: tr('Excel Hub', 'مركز إكسل'), ico:'📗', fn: function(){ if(window.MaxHRMExcelHub) window.MaxHRMExcelHub.open(); } },
       { id:'qa_rep',    cls:'',    label: tr('Reports', 'التقارير'), ico:'📊', fn: function(){ go('reports'); } }
     ];
     bar.innerHTML = '<span class="mx-qa-lbl">' + tr('Quick Actions', 'وصول سريع') + '</span>' +
@@ -20091,7 +20146,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '4.75',
+      version: '4.76',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -20324,6 +20379,212 @@ html[data-theme="dark"] .mx47-st-term {
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(polishTopbar, 150); });
   else setTimeout(polishTopbar, 150);
+})();
+</script>
+
+<script id="maxhrmOwnerConsoleV476JS">
+(function(){
+  'use strict';
+  function isAr(){
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().startsWith('ar')
+      || document.documentElement.getAttribute('dir') === 'rtl';
+  }
+  function tr(en, ar){ return isAr() ? ar : en; }
+  function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function detectRole(){
+    try {
+      var u = window.CURRENT_USER || window.AUTH_USER || {};
+      var r = String(u.role || '').toLowerCase();
+      if(r) return r;
+      var raw = localStorage.getItem('maxhrm_sb_session_v1');
+      if(raw){
+        var sess = JSON.parse(raw) || {};
+        var email = String((sess.user && sess.user.email) || '').toLowerCase();
+        var profs = (window.STATE && Array.isArray(window.STATE.profiles)) ? window.STATE.profiles : [];
+        var match = profs.find(function(p){ return String(p.email || '').toLowerCase() === email; });
+        if(match && match.role) return String(match.role).toLowerCase();
+      }
+    } catch(_){}
+    return 'owner'; // default admin session if role metadata not populated
+  }
+
+  function isOwnerAllowed(){
+    var r = detectRole();
+    return r === 'owner' || r === 'admin' || r === 'superadmin' || r === 'super_admin' || r === 'مالك';
+  }
+
+  function goScreen(id){
+    var ov = document.getElementById('mxOwnerOverlay');
+    if(ov) ov.classList.remove('open');
+    var btn = document.querySelector('#sideNav button[data-go="' + id + '"]');
+    if(btn){ btn.click(); return; }
+    if(typeof window.go === 'function') window.go(id);
+  }
+
+  var activeTab = 'perms';
+
+  function ensureOverlay(){
+    var ov = document.getElementById('mxOwnerOverlay');
+    if(ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'mxOwnerOverlay';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div id="mxOwnerCard"></div>';
+    ov.addEventListener('click', function(e){ if(e.target === ov) ov.classList.remove('open'); });
+    document.body.appendChild(ov);
+    return ov;
+  }
+
+  function renderPanel(){
+    var card = document.getElementById('mxOwnerCard');
+    if(!card) return;
+    if(!isOwnerAllowed()){
+      card.innerHTML =
+        '<div class="mx-own-hd"><h2>👑 ' + tr('Owner Console', 'لوحة المالك') + '</h2>'
+        + '<button type="button" class="btn" id="mxOwnClose">✕</button></div>'
+        + '<div class="mx-own-box mx-own-danger"><b>' + tr('Restricted Access', 'وصول مقيّد') + '</b>'
+        + '<small>' + tr('This console is reserved for the Owner role only.', 'هذه الشاشة مخصصة لصلاحية المالك فقط.') + '</small></div>';
+      card.querySelector('#mxOwnClose').onclick = function(){ document.getElementById('mxOwnerOverlay').classList.remove('open'); };
+      return;
+    }
+
+    var st = window.STATE || {};
+    var tabs = [
+      { id:'perms',  lbl: tr('🔐 Permissions & Users', '🔐 الصلاحيات والمستخدمون') },
+      { id:'audit',  lbl: tr('🛡 Audit & Rollback', '🛡 سجل التدقيق والاسترجاع') },
+      { id:'backup', lbl: tr('💾 Backup & Danger Zone', '💾 النسخ الاحتياطي والخطر') },
+      { id:'diag',   lbl: tr('⚙ System & Diagnostics', '⚙ النظام والتشخيص') }
+    ];
+
+    var bodyHtml = '';
+    if(activeTab === 'perms'){
+      var profCnt = Array.isArray(st.profiles) ? st.profiles.length : 0;
+      bodyHtml =
+        '<div class="mx-own-grid">'
+        + '<div class="mx-own-stat"><small>' + tr('Your Role', 'صلاحيتك الحالية') + '</small><b>' + esc(detectRole().toUpperCase()) + '</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Registered Profiles', 'المستخدمون المسجلون') + '</small><b>' + profCnt + '</b></div>'
+        + '</div>'
+        + '<div class="mx-own-box">'
+        + '<b>' + tr('Manage User Roles & Access', 'إدارة المستخدمين وصلاحيات الوصول') + '</b>'
+        + '<small>' + tr('Sensitive changes require Owner privileges and are logged alongside HRMgr.', 'التغييرات الحساسة تتطلب صلاحيات المالك ويتم تسجيلها في سجل التدقيق المشترك.') + '</small>'
+        + '<div class="mx-own-row"><button type="button" class="btn pri" id="mxOwnGoPerms">🔐 ' + tr('Open Permissions Screen', 'فتح شاشة الصلاحيات') + '</button></div>'
+        + '</div>';
+    } else if(activeTab === 'audit'){
+      bodyHtml =
+        '<div class="mx-own-box">'
+        + '<b>' + tr('Unified Audit Log & Rollback', 'سجل التدقيق الموحد والتراجع الآمن') + '</b>'
+        + '<small>' + tr('Track every change across MaxHRM and HRMgr Live v27 and use owner rollback when needed.', 'تابع كل التعديلات بين MaxHRM وHRMgr مع إمكانية التراجع الآمن عند الحاجة.') + '</small>'
+        + '<div class="mx-own-row"><button type="button" class="btn pri" id="mxOwnGoAudit">🛡 ' + tr('Open Audit Log', 'فتح سجل التدقيق') + '</button></div>'
+        + '</div>';
+    } else if(activeTab === 'backup'){
+      bodyHtml =
+        '<div class="mx-own-box">'
+        + '<b>💾 ' + tr('Offline Snapshot & Full JSON Backup', 'اللقطة المحلية والنسخة الاحتياطية الكاملة') + '</b>'
+        + '<small>' + tr('Zero passwords, keys, or tokens are ever included in JSON backups.', 'النسخ الاحتياطية خالية تماماً من أي كلمات سر أو مفاتيح أو توكنات.') + '</small>'
+        + '<div class="mx-own-row">'
+        +   '<button type="button" class="btn" id="mxOwnSnapBtn">⚡ ' + tr('Save Local Snapshot', 'حفظ لقطة محلية') + '</button>'
+        +   '<button type="button" class="btn pri" id="mxOwnExpJsonBtn">⬇ ' + tr('Download JSON Backup', 'تنزيل نسخة JSON') + '</button>'
+        +   '<label class="btn" style="cursor:pointer">⬆ ' + tr('Restore JSON', 'استعادة JSON') + '<input type="file" id="mxOwnImpJsonIn" accept=".json" style="display:none"></label>'
+        + '</div></div>'
+        + '<div class="mx-own-box mx-own-danger">'
+        + '<b>⚠ ' + tr('Danger Zone — Fresh Start / Wipe Data', 'المنطقة الخطرة — التنظيف والبدء من جديد') + '</b>'
+        + '<small>' + tr('To clear local browser cache or wipe a shared cloud table (with mandatory auto-backup + double confirmation), open Excel Hub’s guarded reset controls.', 'لمسح ذاكرة المتصفح أو مسح جدول سحابي مشترك (مع نسخة احتياطية إجبارية وتأكيد مزدوج)، افتح أداة التصفير المحمية داخل مركز إكسل.') + '</small>'
+        + '<div class="mx-own-row">'
+        +   '<button type="button" class="btn" id="mxOwnClearCacheBtn">🧹 ' + tr('Clear Local Cache Only', 'مسح ذاكرة المتصفح فقط') + '</button>'
+        +   '<button type="button" class="btn" id="mxOwnOpenExcelWipeBtn">📗 ' + tr('Open Guarded Cloud Reset', 'فتح التصفير السحابي المحمي') + '</button>'
+        + '</div></div>';
+    } else {
+      var errs = (window.MaxHRMDiagnostics && typeof window.MaxHRMDiagnostics.getErrors === 'function') ? window.MaxHRMDiagnostics.getErrors() : [];
+      var countsHtml = ['employees','leaves','fleet','beds','gate','tasks','custody','appraisals'].map(function(k){
+        var c = Array.isArray(st[k]) ? st[k].length : 0;
+        return '<div class="mx-own-stat"><small>' + esc(k.toUpperCase()) + '</small><b>' + c + '</b></div>';
+      }).join('');
+      var cfg = window.MAXHRM_LIVE_CONFIG || window.BEYOND_LIVE_CONFIG || {};
+      var errHtml = errs.length
+        ? errs.map(function(e){ return '[' + esc((e.at || '').slice(11,19)) + '] ' + esc(e.type) + ': ' + esc(e.msg); }).join('<br>')
+        : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
+      bodyHtml =
+        '<div class="mx-own-grid">'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.76</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
+        + '</div>'
+        + '<div class="mx-own-grid">' + countsHtml + '</div>'
+        + '<div class="mx-own-box"><b>' + tr('Diagnostics Log', 'سجل التشخيص') + ' (' + errs.length + ')</b>'
+        + '<div class="mx-own-log">' + errHtml + '</div>'
+        + '<div class="mx-own-row"><button type="button" class="btn" id="mxOwnClrErrBtn">🧹 ' + tr('Clear Log', 'مسح السجل') + '</button></div>'
+        + '</div>';
+    }
+
+    card.innerHTML =
+      '<div class="mx-own-hd">'
+      + '<h2>👑 ' + tr('Owner Console', 'لوحة المالك') + ' <span class="mx-own-badge">' + tr('OWNER ONLY', 'للمالك فقط') + '</span></h2>'
+      + '<button type="button" class="btn" id="mxOwnClose">✕</button>'
+      + '</div>'
+      + '<div class="mx-own-tabs">'
+      + tabs.map(function(t){ return '<button type="button" class="mx-own-tab ' + (t.id===activeTab?'on':'') + '" data-own-tab="' + t.id + '">' + t.lbl + '</button>'; }).join('')
+      + '</div>'
+      + '<div class="mx-own-panel">' + bodyHtml + '</div>';
+
+    card.querySelector('#mxOwnClose').onclick = function(){ document.getElementById('mxOwnerOverlay').classList.remove('open'); };
+    card.querySelectorAll('[data-own-tab]').forEach(function(b){
+      b.onclick = function(){ activeTab = b.getAttribute('data-own-tab'); renderPanel(); };
+    });
+    var gp = card.querySelector('#mxOwnGoPerms'); if(gp) gp.onclick = function(){ goScreen('permissions'); };
+    var ga = card.querySelector('#mxOwnGoAudit'); if(ga) ga.onclick = function(){ goScreen('audit'); };
+    var sb = card.querySelector('#mxOwnSnapBtn'); if(sb) sb.onclick = function(){ if(window.MaxHRMStandalone) window.MaxHRMStandalone.saveSnapshot(); };
+    var ej = card.querySelector('#mxOwnExpJsonBtn'); if(ej) ej.onclick = function(){ if(window.MaxHRMStandalone) window.MaxHRMStandalone.exportBackup(); };
+    var ij = card.querySelector('#mxOwnImpJsonIn'); if(ij) ij.onchange = function(e){ if(e.target.files && e.target.files[0] && window.MaxHRMStandalone) window.MaxHRMStandalone.importBackup(e.target.files[0]); };
+    var cc = card.querySelector('#mxOwnClearCacheBtn'); if(cc) cc.onclick = function(){
+      try {
+        localStorage.removeItem('maxhrm_timesheet_codes_v1');
+        if(window.MaxHRMStandalone) window.MaxHRMStandalone.saveSnapshot();
+      } catch(_){}
+      alert(tr('Local cache cleared safely. Cloud data untouched.', 'تم تنظيف الذاكرة المحلية بأمان دون المساس بقاعدة البيانات.'));
+    };
+    var ow = card.querySelector('#mxOwnOpenExcelWipeBtn'); if(ow) ow.onclick = function(){
+      document.getElementById('mxOwnerOverlay').classList.remove('open');
+      if(window.MaxHRMExcelHub) window.MaxHRMExcelHub.open();
+    };
+    var ce = card.querySelector('#mxOwnClrErrBtn'); if(ce) ce.onclick = function(){
+      if(window.MaxHRMDiagnostics) window.MaxHRMDiagnostics.clearErrors();
+      renderPanel();
+    };
+  }
+
+  function openOwnerConsole(tab){
+    if(tab) activeTab = tab;
+    var ov = ensureOverlay();
+    renderPanel();
+    ov.classList.add('open');
+  }
+
+  function mountOwnerBtn(){
+    var nav = document.getElementById('sideNav');
+    if(!nav) return;
+    var existing = document.getElementById('mxOwnerNavBtn');
+    if(!isOwnerAllowed()){
+      if(existing) existing.remove();
+      return;
+    }
+    if(existing) return;
+    var btn = document.createElement('button');
+    btn.id = 'mxOwnerNavBtn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', tr('Open Owner Console', 'فتح لوحة المالك'));
+    btn.innerHTML = '<span>👑</span><span>' + tr('Owner Console', 'لوحة المالك') + '</span><span class="own-tag">' + tr('OWNER', 'مالك') + '</span>';
+    btn.onclick = function(){ openOwnerConsole('perms'); };
+    nav.parentNode.insertBefore(btn, nav.nextSibling);
+  }
+
+  window.MaxHRMOwnerConsole = { open: openOwnerConsole };
+  if(window.MaxHRMUI && typeof window.MaxHRMUI.onRender === 'function'){
+    window.MaxHRMUI.onRender(mountOwnerBtn);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(mountOwnerBtn, 200); });
+  else setTimeout(mountOwnerBtn, 200);
 })();
 </script>
 </body>
