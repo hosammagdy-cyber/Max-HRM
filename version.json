@@ -1,5 +1,5 @@
 {
-  "version": "4.74",
-  "build": "v4.74",
-  "notes": "Fixed invisible #hxmReplayBtn SVG play icon (added stroke=currentColor) in topbar"
+  "version": "4.75",
+  "build": "v4.75",
+  "notes": "Bulletproof PWA auto-update: sw skipWaiting(), full SW unregister + cache-bust reload, shows Current vs Server version"
 }

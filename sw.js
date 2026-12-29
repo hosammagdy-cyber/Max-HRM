@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maxhrm-shell-v4.74';
+const CACHE_NAME = 'maxhrm-shell-v4.75';
 const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './hxm-icon.svg', './config.js', './hxm-bridge.jpg', './xlsx.full.min.js', './acc-template.xlsx',
   './manpower-leaves.xlsx',
   './timesheet.xlsx',
@@ -6,6 +6,7 @@ const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './hxm-ico
   './fleet.xlsx'];
 
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_ASSETS))
   );
