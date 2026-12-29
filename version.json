@@ -1,5 +1,5 @@
 {
-  "version": "4.80",
-  "build": "v4.80",
-  "notes": "iOS/mobile drawer scroll fix (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap fix & hidden ⌘K on mobile"
+  "version": "4.81",
+  "build": "v4.81",
+  "notes": "Fixed late-cascade #side overflow:visible !important blocking iOS drawer scroll + final-cascade touch-action:pan-y lock"
 }
