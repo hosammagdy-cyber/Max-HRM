@@ -1,5 +1,5 @@
 {
-  "version": "4.61",
-  "build": "v4.61",
-  "notes": "Global HR SaaS Redesign Wave 1+2: 7-step type scale, 4px/8px spacing, sleek topbar, unified 4-color badges, Home Quick Actions bar, sticky enterprise tables, and skeleton/empty state utilities"
+  "version": "4.62",
+  "build": "v4.62",
+  "notes": "Add interactive 4-screen Onboarding flow (Welcome, Live Theme/Language Picker, Role Focus, Quick Shortcuts) with Welcome Guide button in sidebar"
 }

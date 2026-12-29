@@ -2802,7 +2802,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.61] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.62] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5561,7 +5561,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.61] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.62] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5621,7 +5621,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.61 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.62 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6046,7 +6046,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.61 contrast & native control alignment --- */
+/* --- v4.62 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6082,7 +6082,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.61: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.62: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6137,7 +6137,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.61 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.62 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6190,7 +6190,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.61 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.62 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6268,7 +6268,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.61 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.62 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6332,7 +6332,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.61 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.62 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6575,6 +6575,251 @@ table:not(.no-mx-table) tbody tr:hover td {
   font-size: var(--fs-md);
 }
 </style>
+
+<style id="maxhrmOnboardingV462CSS">
+/* MaxHRM v4.62 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+#mxOnbOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 8, 16, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: mxOnbFade .22s ease;
+}
+#mxOnbOverlay.open { display: flex; }
+@keyframes mxOnbFade { from { opacity: 0; } to { opacity: 1; } }
+
+#mxOnbCard {
+  width: min(640px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--mx-r-card, 16px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+.mx-onb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.mx-onb-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mx-onb-dot {
+  width: 24px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: width .22s ease, background-color .22s ease;
+}
+.mx-onb-dot.on {
+  width: 40px;
+  background: var(--pri);
+}
+.mx-onb-skip {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.mx-onb-skip:hover { color: var(--ink); background: var(--soft); }
+
+.mx-onb-body {
+  padding: 24px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mx-onb-hero-ico {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--pri-soft);
+  border: 1px solid color-mix(in srgb, var(--pri) 35%, transparent);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+}
+.mx-onb-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.mx-onb-sub {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.mx-onb-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.mx-onb-chip {
+  padding: 12px;
+  border-radius: var(--mx-r-btn, 10px);
+  border: 1px solid var(--line);
+  background: var(--card-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mx-onb-chip b { font-size: 12.5px; color: var(--ink); }
+.mx-onb-chip small { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+.mx-onb-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mx-onb-th {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--mx-r-btn, 10px);
+  border: 1.5px solid var(--line);
+  background: var(--card-alt);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: start;
+  font-family: inherit;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.mx-onb-th:hover { border-color: var(--pri); }
+.mx-onb-th.active {
+  border-color: var(--pri);
+  background: var(--pri-soft);
+}
+.mx-onb-th i {
+  width: 28px;
+  height: 22px;
+  flex: 0 0 28px;
+  border: 1px solid rgba(255,255,255,.25);
+  display: block;
+}
+.mx-onb-th b { font-size: 12.5px; display: block; }
+.mx-onb-th small { font-size: 10.5px; color: var(--muted); display: block; }
+
+.mx-onb-toggles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mx-onb-tbtn {
+  padding: 7px 14px;
+  border-radius: var(--mx-r-btn, 8px);
+  border: 1px solid var(--line-strong);
+  background: var(--card-alt);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mx-onb-tbtn:hover { border-color: var(--pri); color: var(--pri); }
+
+.mx-onb-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mx-onb-role {
+  padding: 13px;
+  border-radius: var(--mx-r-btn, 10px);
+  border: 1.5px solid var(--line);
+  background: var(--card-alt);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: start;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.mx-onb-role:hover { border-color: var(--pri); }
+.mx-onb-role.active {
+  border-color: var(--pri);
+  background: var(--pri-soft);
+}
+.mx-onb-role b { font-size: 13px; }
+.mx-onb-role small { font-size: 11px; color: var(--muted); }
+
+.mx-onb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+}
+.mx-onb-btn {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--mx-r-btn, 10px);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--line-strong);
+  background: var(--card-alt);
+  color: var(--ink);
+}
+.mx-onb-btn.pri {
+  background: var(--mx-btn-bg, var(--pri));
+  border-color: var(--mx-btn-border, var(--pri));
+  color: var(--mx-btn-ink, #fff);
+}
+.mx-onb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+#mxOpenOnbBtn {
+  width: calc(100% - 20px);
+  margin: 0 10px 6px;
+  padding: 7px 10px;
+  border-radius: var(--mx-r-btn, 8px);
+  border: 1px solid var(--line);
+  background: var(--card-alt);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#mxOpenOnbBtn:hover {
+  border-color: var(--pri);
+  background: var(--pri-soft);
+  color: var(--pri);
+}
+@media (max-width: 560px) {
+  .mx-onb-chips, .mx-onb-themes, .mx-onb-roles { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -6664,7 +6909,7 @@ table:not(.no-mx-table) tbody tr:hover td {
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.61 · Fleet Edit Fix</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.62 · Fleet Edit Fix</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -8491,7 +8736,7 @@ table:not(.no-mx-table) tbody tr:hover td {
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.61] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.62] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -14849,7 +15094,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.61';
+  const CURRENT_VERSION = '4.62';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -16543,7 +16788,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.61] handled by MutationObserver directly below */
+  /* [v4.62] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -18309,6 +18554,211 @@ html[data-theme="dark"] .mx47-st-term {
   });
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountQuickActions);
   else mountQuickActions();
+})();
+</script>
+
+<script id="maxhrmOnboardingV462JS">
+(function(){
+  'use strict';
+  var DONE_KEY = 'maxhrm_onboarding_done_v1';
+  var ROLE_KEY = 'maxhrm_onboarding_role_v1';
+  var step = 0;
+  var selectedRole = localStorage.getItem(ROLE_KEY) || 'home';
+
+  function isAr(){
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().startsWith('ar')
+      || document.documentElement.getAttribute('dir') === 'rtl';
+  }
+  function tr(en, ar){ return isAr() ? ar : en; }
+
+  var THEMES = [
+    { id:'titanium', en:'Carbon Sharp',   ar:'كربون حاد',      subEn:'Obsidian • 6px',  subAr:'أسود نقي • 6px',   bg:'#09090b', ac:'#3b82f6', r:'4px' },
+    { id:'swiss',    en:'Swiss Bronze',   ar:'برونزي سويسري',  subEn:'Warm stone',      subAr:'حجري دافئ',        bg:'#1a1712', ac:'#c89a56', r:'8px' },
+    { id:'emerald',  en:'Emerald Ops',    ar:'زمردي تشغيلي',   subEn:'Deep forest',     subAr:'أخضر غابات عميق',  bg:'#0b1f19', ac:'#10b981', r:'10px' },
+    { id:'sapphire', en:'Sapphire Glass', ar:'ياقوتي زجاجي',   subEn:'Frosted glass',   subAr:'زجاج ضبابي',       bg:'#0e1d38', ac:'#38bdf8', r:'12px' },
+    { id:'nordic',   en:'Nordic Slate',   ar:'رمادي اسكندنافي',subEn:'Calm matte slate',subAr:'رمادي صخري هادئ',  bg:'#1b2028', ac:'#64a5b5', r:'10px' }
+  ];
+
+  var ROLES = [
+    { id:'home',      ico:'⚡', en:'Daily Operations', ar:'العمليات اليومية',  subEn:'Focus Inbox & quick edits', subAr:'صندوق اليوم والإجراءات السريعة' },
+    { id:'employees', ico:'👥', en:'HR & Compliance',  ar:'الموارد البشرية',   subEn:'Profiles, IDs & expiries',  subAr:'ملفات الموظفين والإقامات' },
+    { id:'dash',      ico:'📊', en:'Executive View',   ar:'الإدارة التنفيذية', subEn:'KPIs & analytics overview', subAr:'المؤشرات والتحليلات' },
+    { id:'fleet',     ico:'🚗', en:'Fleet & Housing',  ar:'الأسطول والسكن',    subEn:'Vehicles, beds & contracts',subAr:'السيارات والمعدات والغرف' }
+  ];
+
+  function ensureModal(){
+    var ov = document.getElementById('mxOnbOverlay');
+    if(ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'mxOnbOverlay';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div id="mxOnbCard"></div>';
+    document.body.appendChild(ov);
+    return ov;
+  }
+
+  function render(){
+    var card = document.getElementById('mxOnbCard');
+    if(!card) return;
+    var curPal = document.documentElement.getAttribute('data-palette') || 'titanium';
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    var dots = [0,1,2,3].map(function(i){
+      return '<span class="mx-onb-dot ' + (i === step ? 'on' : '') + '"></span>';
+    }).join('');
+
+    var body = '';
+    if(step === 0){
+      body = '<div class="mx-onb-hero-ico" aria-hidden="true">🚀</div>'
+        + '<h2 class="mx-onb-title">' + tr('Welcome to MaxHRM', 'مرحباً بك في MaxHRM') + '</h2>'
+        + '<p class="mx-onb-sub">' + tr(
+            'Your unified HR, Operations, Fleet & Housing workspace — live-synced with Supabase and built for Kuwait & Gulf teams.',
+            'منصتك الموحدة لإدارة الموارد البشرية والعمليات والأسطول والسكن — متزامنة لحظياً مع قاعدة البيانات ومصممة لبيئة العمل في الكويت والخليج.'
+          ) + '</p>'
+        + '<div class="mx-onb-chips">'
+        +   '<div class="mx-onb-chip"><b>' + tr('Live Sync', 'مزامنة لحظية') + '</b><small>' + tr('Connected directly to HRMgr database', 'ربط مباشر بقاعدة بيانات HRMgr') + '</small></div>'
+        +   '<div class="mx-onb-chip"><b>' + tr('Bilingual RTL/LTR', 'عربي وإنجليزي') + '</b><small>' + tr('Switch language seamlessly anytime', 'تبديل فوري بين العربية والإنجليزية') + '</small></div>'
+        +   '<div class="mx-onb-chip"><b>' + tr('Official Excel', 'قوالب Excel رسمية') + '</b><small>' + tr('Export exact operational templates', 'تصدير مطابق لقوالب العمل الرسمية') + '</small></div>'
+        + '</div>';
+    } else if(step === 1){
+      body = '<h2 class="mx-onb-title">' + tr('Choose Your Look', 'اختر هويتك البصرية') + '</h2>'
+        + '<p class="mx-onb-sub">' + tr('Pick a theme and mode — changes apply live immediately.', 'اختر الثيم والوضع المفضل — التغيير يتطبق فوراً أمامك.') + '</p>'
+        + '<div class="mx-onb-themes">'
+        + THEMES.map(function(th){
+            return '<button type="button" class="mx-onb-th ' + (curPal === th.id ? 'active' : '') + '" data-onb-pal="' + th.id + '">'
+              + '<i style="background:linear-gradient(135deg,' + th.ac + ' 48%,' + th.bg + ' 48%);border-radius:' + th.r + '"></i>'
+              + '<span><b>' + tr(th.en, th.ar) + '</b><small>' + tr(th.subEn, th.subAr) + '</small></span>'
+              + '</button>';
+          }).join('')
+        + '</div>'
+        + '<div class="mx-onb-toggles">'
+        +   '<button type="button" class="mx-onb-tbtn" id="mxOnbModeBtn">' + (isDark ? tr('☀ Switch to Light Mode', '☀ التبديل للوضع النهاري') : tr('🌙 Switch to Dark Mode', '🌙 التبديل للوضع الليلي')) + '</button>'
+        +   '<button type="button" class="mx-onb-tbtn" id="mxOnbLangBtn">' + tr('عربي • Switch to Arabic', 'English • التبديل للإنجليزية') + '</button>'
+        + '</div>';
+    } else if(step === 2){
+      body = '<h2 class="mx-onb-title">' + tr('What’s Your Main Focus?', 'ما هو تركيزك الأساسي؟') + '</h2>'
+        + '<p class="mx-onb-sub">' + tr('We’ll open your preferred workspace when you finish this guide.', 'سنأخذك مباشرة إلى شاشتك المفضلة فور إنهاء الجولة.') + '</p>'
+        + '<div class="mx-onb-roles">'
+        + ROLES.map(function(r){
+            return '<button type="button" class="mx-onb-role ' + (selectedRole === r.id ? 'active' : '') + '" data-onb-role="' + r.id + '">'
+              + '<span style="font-size:20px" aria-hidden="true">' + r.ico + '</span>'
+              + '<b>' + tr(r.en, r.ar) + '</b><small>' + tr(r.subEn, r.subAr) + '</small>'
+              + '</button>';
+          }).join('')
+        + '</div>';
+    } else {
+      body = '<div class="mx-onb-hero-ico" aria-hidden="true">✅</div>'
+        + '<h2 class="mx-onb-title">' + tr('You’re All Set!', 'كل شيء جاهز للعمل!') + '</h2>'
+        + '<p class="mx-onb-sub">' + tr('Three quick shortcuts to save you time every day:', '3 اختصارات سريعة تختصر عليك وقتك يومياً:') + '</p>'
+        + '<div class="mx-onb-chips">'
+        +   '<div class="mx-onb-chip"><b>Ctrl + K</b><small>' + tr('Search employees, fleet & screens', 'بحث شامل عن موظف أو سيارة أو شاشة') + '</small></div>'
+        +   '<div class="mx-onb-chip"><b>✎ ' + tr('Quick Edit', 'تعديل فوري') + '</b><small>' + tr('Edit right from Action Center & cards', 'عدّل مباشرة من مركز الإجراءات والبطاقات') + '</small></div>'
+        +   '<div class="mx-onb-chip"><b>↻ ' + tr('Update', 'تحديث النظام') + '</b><small>' + tr('Pull latest version from sidebar footer', 'اسحب أحدث نسخة من أسفل القائمة') + '</small></div>'
+        + '</div>';
+    }
+
+    card.innerHTML =
+      '<div class="mx-onb-top">'
+      + '<div class="mx-onb-steps" aria-label="Step ' + (step+1) + ' of 4">' + dots + '</div>'
+      + '<button type="button" class="mx-onb-skip" id="mxOnbSkipBtn">' + tr('Skip', 'تخطّي') + '</button>'
+      + '</div>'
+      + '<div class="mx-onb-body">' + body + '</div>'
+      + '<div class="mx-onb-foot">'
+      + '<button type="button" class="mx-onb-btn" id="mxOnbBackBtn" ' + (step === 0 ? 'disabled' : '') + '>' + tr('Back', 'السابق') + '</button>'
+      + '<button type="button" class="mx-onb-btn pri" id="mxOnbNextBtn">' + (step === 3 ? tr('Start Working →', 'ابدأ العمل الآن') : tr('Next', 'التالي')) + '</button>'
+      + '</div>';
+
+    card.querySelector('#mxOnbSkipBtn').onclick = function(){ close(true); };
+    card.querySelector('#mxOnbBackBtn').onclick = function(){ if(step > 0){ step--; render(); } };
+    card.querySelector('#mxOnbNextBtn').onclick = function(){
+      if(step < 3){ step++; render(); }
+      else { close(true, true); }
+    };
+    card.querySelectorAll('[data-onb-pal]').forEach(function(b){
+      b.onclick = function(){
+        var p = b.getAttribute('data-onb-pal');
+        if(window.MaxHRMPalette && window.MaxHRMPalette.set) window.MaxHRMPalette.set(p, true);
+        else document.documentElement.setAttribute('data-palette', p);
+        render();
+      };
+    });
+    var mb = card.querySelector('#mxOnbModeBtn');
+    if(mb) mb.onclick = function(){
+      var tb = document.getElementById('themeBtn');
+      if(tb) tb.click();
+      setTimeout(render, 50);
+    };
+    var lb = card.querySelector('#mxOnbLangBtn');
+    if(lb) lb.onclick = function(){
+      var l = document.getElementById('langBtn');
+      if(l) l.click();
+      setTimeout(render, 80);
+    };
+    card.querySelectorAll('[data-onb-role]').forEach(function(b){
+      b.onclick = function(){
+        selectedRole = b.getAttribute('data-onb-role') || 'home';
+        try { localStorage.setItem(ROLE_KEY, selectedRole); } catch(_){}
+        render();
+      };
+    });
+  }
+
+  function open(startStep){
+    step = typeof startStep === 'number' ? startStep : 0;
+    var ov = ensureModal();
+    render();
+    ov.classList.add('open');
+  }
+  function close(markDone, navigate){
+    var ov = document.getElementById('mxOnbOverlay');
+    if(ov) ov.classList.remove('open');
+    if(markDone){ try { localStorage.setItem(DONE_KEY, '1'); } catch(_){} }
+    if(navigate && selectedRole){
+      var nav = document.querySelector('#sideNav .nav-btn[data-go="' + selectedRole + '"]');
+      if(nav) nav.click();
+    }
+  }
+
+  function mountSidebarBtn(){
+    if(document.getElementById('mxOpenOnbBtn')) return;
+    var anchor = document.getElementById('mxManualUpdateBtn') || document.querySelector('#side .side-foot');
+    if(!anchor || !anchor.parentNode) return;
+    var btn = document.createElement('button');
+    btn.id = 'mxOpenOnbBtn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', tr('Open onboarding guide', 'فتح جولة البداية'));
+    btn.innerHTML = '<span>✨</span><span>' + tr('Welcome Guide', 'جولة البداية') + '</span>';
+    btn.onclick = function(){ open(0); };
+    if(anchor.id === 'mxManualUpdateBtn') anchor.parentNode.insertBefore(btn, anchor);
+    else anchor.insertBefore(btn, anchor.firstChild);
+  }
+
+  document.addEventListener('keydown', function(e){
+    var ov = document.getElementById('mxOnbOverlay');
+    if(!ov || !ov.classList.contains('open')) return;
+    if(e.key === 'Escape') close(true);
+  });
+
+  function maybeAutoOpen(){
+    mountSidebarBtn();
+    try {
+      if(localStorage.getItem(DONE_KEY) === '1') return;
+    } catch(_){}
+    var app = document.getElementById('app');
+    var auth = document.getElementById('authWrap');
+    var appVisible = app && app.style.display !== 'none' && (!auth || auth.style.display === 'none');
+    if(appVisible){
+      open(0);
+    }
+  }
+
+  window.MaxHRMOnboarding = { open: open, close: close };
+  if(window.MaxHRMUI && typeof window.MaxHRMUI.onRender === 'function'){
+    window.MaxHRMUI.onRender(mountSidebarBtn);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(maybeAutoOpen, 600); });
+  else setTimeout(maybeAutoOpen, 600);
 })();
 </script>
 </body>
