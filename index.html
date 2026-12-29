@@ -2802,7 +2802,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.68] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.71] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5561,7 +5561,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.68] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.71] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5621,7 +5621,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.68 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.71 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6046,7 +6046,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.68 contrast & native control alignment --- */
+/* --- v4.71 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6082,7 +6082,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.68: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.71: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6140,7 +6140,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.68 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.71 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6193,7 +6193,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.68 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.71 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6271,7 +6271,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.68 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.71 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6335,7 +6335,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.68 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.71 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6580,7 +6580,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.68 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.71 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6825,7 +6825,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.68 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.71 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6988,7 +6988,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.68 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.71 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7143,7 +7143,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.68</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.71</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -8977,7 +8977,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.68] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.71] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -11365,7 +11365,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.68V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.68V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.71V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.71V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -12129,7 +12129,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.68] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.71] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -15315,7 +15315,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.68';
+  const CURRENT_VERSION = '4.71';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -17068,7 +17068,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.68] handled by MutationObserver directly below */
+  /* [v4.71] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -19088,32 +19088,32 @@ html[data-theme="dark"] .mx47-st-term {
       outName: function(){ return 'Fleet-Report-Exact-' + todayStr() + '.xlsx'; },
       en: 'Fleet Report (Exact)',
       ar: 'تقرير الأسطول (مطابق 100%)',
-      descEn: '16 cols • KT#, Sticker#, Fuel, Reg/Contract, IVMS',
-      descAr: '16 عمود • اللوحة، الاستيكر، الوقود، الاستمارة، IVMS'
+      descEn: 'Live Upsert (fleet_vehicles) • 16 cols exact format',
+      descAr: 'مزامنة حية (fleet_vehicles) • 16 عمود مطابق'
     },
     accommodation: {
       url: './templates/accommodation.xlsx',
       outName: function(){ return 'Accommodation-Exact-' + todayStr() + '.xlsx'; },
       en: 'Accommodation (Exact)',
       ar: 'السكن والغرف (مطابق 100%)',
-      descEn: '7 sheets • Bldgs 202, 203, 61 + Handover & Changes',
-      descAr: '7 شيتات • عمارات 202 و203 و61 + التسليم والتغييرات'
+      descEn: 'Live PATCH (housing_beds) • 7 sheets exact format',
+      descAr: 'مزامنة حية (housing_beds) • 7 شيتات مطابقة'
     },
     timesheet: {
       url: './templates/timesheet.xlsx',
       outName: function(){ return 'FAB-KGOC-Timesheet-Exact-' + todayStr() + '.xlsx'; },
       en: 'FAB-KGOC Timesheet (Exact)',
       ar: 'كشف الحضور Timesheet (مطابق 100%)',
-      descEn: '38 cols • 16→15 period + embedded logos & signatures',
-      descAr: '38 عمود • الفترة 16←15 مع الشعارات والتوقيعات'
+      descEn: 'Code Matrix + Roster Sync • 38 cols, logos & freeze A7',
+      descAr: 'مصفوفة رموز + مطابقة • 38 عمود مع الشعارات والتجميد'
     },
     manpower: {
       url: './templates/manpower-leaves.xlsx',
       outName: function(){ return 'Manpower-Leave-Tracker-Exact-' + todayStr() + '.xlsx'; },
       en: 'Manpower & Leave Tracker',
       ar: 'متابعة القوى العاملة والإجازات',
-      descEn: '7 sheets • Summary, Overview, Tracker (17 cols)',
-      descAr: '7 شيتات • الملخص، النظرة الشهرية، جدول المتابعة'
+      descEn: 'Live RPC (hrmgr_leave_commit) • 7 sheets exact format',
+      descAr: 'مزامنة حية (hrmgr_leave_commit) • 7 شيتات مطابقة'
     }
   };
 
@@ -19122,8 +19122,10 @@ html[data-theme="dark"] .mx47-st-term {
     if(!meta) return;
     if(statusEl) statusEl.textContent = tr('Loading exact template...', 'جاري تحميل القالب الأصلي...');
     try {
-      var resp = await fetch(meta.url);
-      if(!resp.ok) throw new Error('HTTP ' + resp.status);
+      var rootUrl = meta.url.replace('./templates/', './');
+      var resp = await fetch(rootUrl);
+      if(!resp.ok) resp = await fetch(meta.url);
+      if(!resp.ok) throw new Error('HTTP ' + resp.status + ' (tried ' + rootUrl + ' & ' + meta.url + ')');
       var buf = await resp.arrayBuffer();
 
       var EJS = await ensureExcelJS();
@@ -19175,8 +19177,150 @@ html[data-theme="dark"] .mx47-st-term {
         }
       }
 
-      // Note: Accommodation (96 merged cells), Timesheet (embedded logos), and Manpower Tracker
-      // preserve 100% of original sheets, formulas, images, merged cells, and formatting verbatim.
+      // Inject live Accommodation occupancy while preserving 100% of original styles, borders, merged cells & extra tabs
+      if(key === 'accommodation' && window.STATE && Array.isArray(window.STATE.beds) && window.STATE.beds.length){
+        var normNum = function(x){ var m = String(x || '').match(/\d+/); return m ? m[0] : String(x || '').trim().toUpperCase(); };
+        var normFlat = function(x){ return String(x || '').trim().toUpperCase(); };
+        var normRoom = function(x){ var m = String(x || '').match(/\d+/); return m ? m[0] : String(x || '').trim().toUpperCase(); };
+        var empMap = {};
+        if(Array.isArray(window.STATE.employees)){
+          window.STATE.employees.forEach(function(e){
+            var no = String(e.no || e.emp_no || '').trim();
+            if(no) empMap[no] = e;
+          });
+        }
+        var bedsByKey = {};
+        window.STATE.beds.forEach(function(b){
+          var k = normNum(b.bldg || b.building) + '|' + normFlat(b.flat) + '|' + normRoom(b.room);
+          if(!bedsByKey[k]) bedsByKey[k] = [];
+          bedsByKey[k].push(b);
+        });
+        wb.worksheets.forEach(function(ws){
+          var sname = String(ws.name || '');
+          if(!sname.toLowerCase().includes('mangaf') || sname.includes('(2)')) return;
+          var bldgNo = normNum(sname);
+          var curFlat = '', curRoom = '';
+          var slotIdx = {};
+          for(var r = 3; r <= ws.rowCount; r++){
+            var row = ws.getRow(r);
+            var fVal = row.getCell(2).value;
+            var rmVal = row.getCell(3).value;
+            if(fVal != null && String(fVal).trim() !== '') curFlat = normFlat(fVal);
+            if(rmVal != null && String(rmVal).trim() !== '') curRoom = normRoom(rmVal);
+            if(!curFlat || !curRoom) continue;
+            var keySlot = bldgNo + '|' + curFlat + '|' + curRoom;
+            var list = bedsByKey[keySlot];
+            if(!list || !list.length) continue;
+            var idx = slotIdx[keySlot] || 0;
+            if(idx >= list.length) continue;
+            slotIdx[keySlot] = idx + 1;
+            var bed = list[idx];
+            var remarks = String(bed.remarks || '').trim().toUpperCase();
+            var empNo = String(bed.emp_no || '').trim();
+            if(remarks === 'SINGLE'){
+              row.getCell(5).value = 'SINGLE';
+              row.getCell(6).value = '';
+            } else if(!empNo){
+              row.getCell(5).value = 'EMPTY';
+              row.getCell(6).value = '';
+            } else {
+              var eObj = empMap[empNo] || {};
+              row.getCell(5).value = eObj.name || row.getCell(5).value || '';
+              row.getCell(6).value = empNo;
+              if(eObj.title || eObj.designation) row.getCell(7).value = eObj.title || eObj.designation;
+              if(eObj.nationality) row.getCell(8).value = eObj.nationality;
+              if(eObj.project || eObj.dept) row.getCell(9).value = eObj.project || eObj.dept;
+            }
+            row.commit();
+          }
+        });
+      }
+
+      // Inject live Manpower & Leave Tracker rows (preserving all 7 sheets, styles, formulas)
+      if(key === 'manpower' && window.STATE && Array.isArray(window.STATE.leaves) && window.STATE.leaves.length){
+        var wsMp = wb.worksheets.find(function(w){ var n = String(w.name || '').toLowerCase(); return n.includes('manpower') && !n.includes('(2)'); });
+        if(wsMp){
+          var empByIdMp = {};
+          var empByNoMp = {};
+          (window.STATE.employees || []).forEach(function(e){
+            if(e.id != null) empByIdMp[String(e.id)] = e;
+            var no = String(e.no || e.emp_no || '').trim();
+            if(no) empByNoMp[no] = e;
+          });
+          var seenMp = {};
+          for(var rm = 5; rm <= wsMp.rowCount; rm++){
+            var exRow = wsMp.getRow(rm);
+            var eNoEx = String(exRow.getCell(2).value || '').trim();
+            var sdEx = fmtDateVal(exRow.getCell(7).value);
+            var edEx = fmtDateVal(exRow.getCell(8).value);
+            if(eNoEx && sdEx) seenMp[eNoEx + '|' + sdEx + '|' + edEx] = true;
+          }
+          var nextMpR = wsMp.rowCount + 1;
+          var tplMp = wsMp.getRow(5);
+          var slMp = 1;
+          for(var rs = 5; rs <= wsMp.rowCount; rs++){
+            var vSl = parseInt(wsMp.getRow(rs).getCell(1).value, 10);
+            if(vSl >= slMp) slMp = vSl + 1;
+          }
+          window.STATE.leaves.forEach(function(lv){
+            var emp = empByNoMp[String(lv.emp_no || '').trim()] || empByIdMp[String(lv.emp || '').trim()] || {};
+            var eno = String(emp.no || lv.emp_no || '').trim();
+            var sd = fmtDateVal(lv.from || lv.start_date);
+            var ed = fmtDateVal(lv.to || lv.end_date);
+            if(!eno || !sd) return;
+            var sig = eno + '|' + sd + '|' + ed;
+            if(seenMp[sig]) return;
+            seenMp[sig] = true;
+            var nr = wsMp.getRow(nextMpR++);
+            for(var cm = 1; cm <= 17; cm++){
+              var scM = tplMp.getCell(cm);
+              if(scM && scM.style) nr.getCell(cm).style = JSON.parse(JSON.stringify(scM.style));
+            }
+            nr.getCell(1).value = slMp++;
+            nr.getCell(2).value = eno;
+            nr.getCell(3).value = emp.dept || emp.project || '';
+            nr.getCell(4).value = emp.en || emp.name || '';
+            nr.getCell(5).value = emp.title || emp.designation || '';
+            nr.getCell(6).value = lv.type || 'Annual';
+            nr.getCell(7).value = sd;
+            nr.getCell(8).value = ed;
+            nr.getCell(9).value = lv.days || '';
+            nr.getCell(16).value = lv.status || '';
+            nr.commit();
+          });
+        }
+      }
+
+      // Inject live Timesheet attendance codes & employee info (preserving logos, signatures, freeze A7 & 38 cols)
+      if(key === 'timesheet'){
+        var wsTs = wb.worksheets[0];
+        if(wsTs){
+          var savedCodes = {};
+          try { savedCodes = JSON.parse(localStorage.getItem('maxhrm_timesheet_codes_v1') || '{}') || {}; } catch(_){}
+          var empByNoTs = {};
+          (window.STATE && window.STATE.employees || []).forEach(function(e){
+            var no = String(e.no || e.emp_no || '').trim();
+            if(no) empByNoTs[no] = e;
+          });
+          for(var rt = 7; rt <= Math.min(wsTs.rowCount, 400); rt++){
+            var trw = wsTs.getRow(rt);
+            var enoT = String(trw.getCell(2).value || '').trim();
+            if(!enoT) continue;
+            var eT = empByNoTs[enoT];
+            if(eT){
+              if(eT.en || eT.name) trw.getCell(4).value = eT.en || eT.name;
+              if(eT.title || eT.designation) trw.getCell(5).value = eT.title || eT.designation;
+            }
+            var cMap = savedCodes[enoT];
+            if(cMap && typeof cMap === 'object'){
+              for(var cc = 6; cc <= 36; cc++){
+                if(cMap[cc] !== undefined) trw.getCell(cc).value = cMap[cc];
+              }
+            }
+            trw.commit();
+          }
+        }
+      }
       var outBuf = await wb.xlsx.writeBuffer();
       dlBlob(new Blob([outBuf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), meta.outName());
       if(statusEl) statusEl.textContent = tr('Exported exact formatted workbook: ', 'تم تصدير الملف بنفس التنسيق الأصلي تماماً: ') + meta.outName();
@@ -19268,19 +19412,52 @@ html[data-theme="dark"] .mx47-st-term {
         var en3 = String(rt[1] || '').trim();
         var nm3 = String(rt[3] || '').trim();
         if(!en3 || !nm3) continue;
-        parsed.push({ _action: 'SYNC', label: '#' + en3, detail: nm3 + ' • ' + String(rt[4] || ''), rec: { emp_no: en3, name: nm3, dept: rt[2], title: rt[4] } });
+        var codes = {};
+        var codeCnt = 0;
+        for(var ci = 5; ci <= 35; ci++){
+          var cv = String(rt[ci] == null ? '' : rt[ci]).trim();
+          if(cv){ codes[ci + 1] = cv; codeCnt++; }
+        }
+        parsed.push({
+          _action: 'SYNC',
+          label: '#' + en3,
+          detail: nm3 + ' • ' + String(rt[4] || '') + (codeCnt ? (' (' + codeCnt + ' codes)') : ''),
+          rec: { emp_no: en3, name: nm3, dept: rt[2], title: rt[4], codes: codes, codeCnt: codeCnt }
+        });
         updCnt++;
       }
     } else if(kind === 'accommodation'){
+      var normNumI = function(x){ var m = String(x || '').match(/\d+/); return m ? m[0] : String(x || '').trim().toUpperCase(); };
+      var normFlatI = function(x){ return String(x || '').trim().toUpperCase(); };
+      var normRoomI = function(x){ var m = String(x || '').match(/\d+/); return m ? m[0] : String(x || '').trim().toUpperCase(); };
       wb.SheetNames.forEach(function(sn4){
-        if(!sn4.toLowerCase().includes('mangaf')) return;
+        if(!sn4.toLowerCase().includes('mangaf') || sn4.includes('(2)')) return;
+        var bldg4 = normNumI(sn4);
         var rows4 = window.XLSX.utils.sheet_to_json(wb.Sheets[sn4], { header: 1, defval: '' });
+        var curFloor = '', curFlat = '', curRoom = '';
+        var slotCounter = {};
         for(var m = 2; m < rows4.length; m++){
           var rh = rows4[m];
+          if(String(rh[0] || '').trim()) curFloor = String(rh[0]).trim();
+          if(String(rh[1] || '').trim()) curFlat = normFlatI(rh[1]);
+          if(String(rh[2] || '').trim()) curRoom = normRoomI(rh[2]);
           var nm4 = String(rh[4] || '').trim();
           var emp4 = String(rh[5] || '').trim();
-          if(!nm4 && !emp4) continue;
-          parsed.push({ _action: 'SYNC', label: sn4.replace('Actual ',''), detail: nm4 + (emp4 ? (' • #' + emp4) : ''), rec: { sheet: sn4, name: nm4, emp_no: emp4, desig: rh[6], project: rh[8] } });
+          if(!curFlat || !curRoom || (!nm4 && !emp4)) continue;
+          var sKey = bldg4 + '|' + curFlat + '|' + curRoom;
+          var sIdx = slotCounter[sKey] || 0;
+          slotCounter[sKey] = sIdx + 1;
+          var isSingle = nm4.toUpperCase() === 'SINGLE';
+          var isEmpty = nm4.toUpperCase() === 'EMPTY';
+          var cleanEmp = (isSingle || isEmpty) ? '' : emp4;
+          var cleanRem = isSingle ? 'SINGLE' : '';
+          var lbl = bldg4 + ' / F' + curFlat + ' / R' + curRoom + ' #' + (sIdx + 1);
+          parsed.push({
+            _action: 'SYNC',
+            label: lbl,
+            detail: isSingle ? 'SINGLE' : (isEmpty ? 'EMPTY' : (nm4 + (cleanEmp ? (' • #' + cleanEmp) : ''))),
+            rec: { sheet: sn4, building: bldg4, floor: curFloor, flat: curFlat, room: curRoom, slot: sIdx, name: nm4, emp_no: cleanEmp, remarks: cleanRem, desig: rh[6], project: rh[8] }
+          });
           updCnt++;
         }
       });
@@ -19411,11 +19588,195 @@ html[data-theme="dark"] .mx47-st-term {
       return;
     }
 
-    // Other multi-sheet workbooks stay safe preview-only until mapped to exact HRMgr RPCs
-    statusEl.textContent = tr(
-      'Preview verified (' + items.length + ' rows in ' + fileName + '). Direct Supabase write is active for Fleet first to avoid breaking HRMgr multi-sheet constraints.',
-      'تمت معاينة ' + items.length + ' صف من ' + fileName + '. الحفظ المباشر على Supabase مفعّل الآن لشيت الأسطول (Fleet) أولاً لحماية جداول HRMgr المترابطة.'
-    );
+    if(kind === 'accommodation'){
+      var authA = getSbAuth();
+      if(!authA.url || !authA.token){
+        statusEl.textContent = tr('Please sign in first to sync accommodation with Supabase.', 'يرجى تسجيل الدخول أولاً لمزامنة السكن مع قاعدة البيانات.');
+        if(applyBtn){ applyBtn.disabled = false; applyBtn.textContent = tr('Apply Safe Merge (Sync to Supabase)', 'تطبيق الدمج الآمن (حفظ مباشر على Supabase)'); }
+        return;
+      }
+      var headersA = {
+        apikey: authA.apikey,
+        Authorization: 'Bearer ' + authA.token,
+        'Content-Type': 'application/json'
+      };
+      var nNum = function(x){ var m = String(x || '').match(/\d+/); return m ? m[0] : String(x || '').trim().toUpperCase(); };
+      var nFlat = function(x){ return String(x || '').trim().toUpperCase(); };
+      var nRoom = function(x){ var m = String(x || '').match(/\d+/); return m ? m[0] : String(x || '').trim().toUpperCase(); };
+      var okUpdA = 0, skipUnchA = 0, unmatchedA = 0, failA = 0, lastErrA = '';
+      try {
+        var rBeds = await fetch(authA.url + '/rest/v1/housing_beds?select=id,building,floor,flat,room,emp_no,remarks&limit=2000', { headers: headersA });
+        if(!rBeds.ok) throw new Error('Read housing_beds HTTP ' + rBeds.status);
+        var dbBeds = await rBeds.json();
+        var grouped = {};
+        (dbBeds || []).forEach(function(b){
+          var k = nNum(b.building) + '|' + nFlat(b.flat) + '|' + nRoom(b.room);
+          if(!grouped[k]) grouped[k] = [];
+          grouped[k].push(b);
+        });
+        Object.keys(grouped).forEach(function(k){
+          grouped[k].sort(function(a, b){ return String(a.id).localeCompare(String(b.id)); });
+        });
+
+        for(var j = 0; j < items.length; j++){
+          var ra = items[j].rec;
+          var keyA = nNum(ra.building) + '|' + nFlat(ra.flat) + '|' + nRoom(ra.room);
+          var slots = grouped[keyA];
+          if(!slots || ra.slot >= slots.length){ unmatchedA++; continue; }
+          var target = slots[ra.slot];
+          var curEmp = String(target.emp_no || '').trim();
+          var curRem = String(target.remarks || '').trim();
+          var nextEmp = String(ra.emp_no || '').trim();
+          var nextRem = String(ra.remarks || '').trim();
+          if(curEmp === nextEmp && curRem === nextRem){ skipUnchA++; continue; }
+          var patchRes = await fetch(authA.url + '/rest/v1/housing_beds?id=eq.' + encodeURIComponent(target.id), {
+            method: 'PATCH',
+            headers: Object.assign({ Prefer: 'return=minimal' }, headersA),
+            body: JSON.stringify({ emp_no: nextEmp || null, remarks: nextRem || null })
+          });
+          if(patchRes.ok){
+            okUpdA++;
+            target.emp_no = nextEmp || null;
+            target.remarks = nextRem || null;
+          } else {
+            failA++;
+            lastErrA = 'PATCH ' + patchRes.status;
+          }
+        }
+        // Mirror updates locally in STATE.beds immediately
+        if(window.STATE && Array.isArray(window.STATE.beds)){
+          var byId = {};
+          (dbBeds || []).forEach(function(b){ byId[String(b.id)] = b; });
+          window.STATE.beds.forEach(function(lb){
+            var m = byId[String(lb.id)];
+            if(m){ lb.emp_no = m.emp_no || ''; lb.remarks = m.remarks || ''; }
+          });
+          if(typeof window.render === 'function') window.render();
+        }
+        statusEl.textContent = tr(
+          'Accommodation synced live: ' + okUpdA + ' updated, ' + skipUnchA + ' unchanged' + (unmatchedA ? (', ' + unmatchedA + ' unmatched slots') : '') + (failA ? (', ' + failA + ' failed (' + lastErrA + ')') : '') + ' — matches HRMgr.',
+          'تمت مزامنة السكن مباشرة: ' + okUpdA + ' تم تحديثها، ' + skipUnchA + ' بدون تغيير' + (unmatchedA ? ('، ' + unmatchedA + ' غير مطابقة') : '') + (failA ? ('، ' + failA + ' فشلت (' + lastErrA + ')') : '') + ' — متطابق مع HRMgr.'
+        );
+      } catch(e){
+        statusEl.textContent = tr('Accommodation sync failed: ', 'فشلت مزامنة السكن: ') + (e && e.message ? e.message : e);
+      }
+      previewBox.innerHTML = '';
+      pendingImport = null;
+      return;
+    }
+
+    if(kind === 'manpower'){
+      var authM = getSbAuth();
+      if(!authM.url || !authM.token){
+        statusEl.textContent = tr('Please sign in first to sync leaves via hrmgr_leave_commit.', 'يرجى تسجيل الدخول أولاً لمزامنة الإجازات مع قاعدة البيانات.');
+        if(applyBtn){ applyBtn.disabled = false; applyBtn.textContent = tr('Apply Safe Merge (Sync to Supabase)', 'تطبيق الدمج الآمن (حفظ مباشر على Supabase)'); }
+        return;
+      }
+      var headersM = {
+        apikey: authM.apikey,
+        Authorization: 'Bearer ' + authM.token,
+        'Content-Type': 'application/json'
+      };
+      var empsM = (window.STATE && Array.isArray(window.STATE.employees)) ? window.STATE.employees : [];
+      var empByNoM = {};
+      empsM.forEach(function(e){
+        var no = String(e.no || e.emp_no || '').trim();
+        if(no && e.id != null) empByNoM[no] = e;
+      });
+      var exLeaves = (window.STATE && Array.isArray(window.STATE.leaves)) ? window.STATE.leaves : [];
+      var exSig = {};
+      exLeaves.forEach(function(l){
+        var enoL = String(l.emp_no || '').trim();
+        var eidL = String(l.emp || '').trim();
+        var sL = fmtDateVal(l.from || l.start_date);
+        var eL = fmtDateVal(l.to || l.end_date);
+        if(enoL && sL) exSig[enoL + '|' + sL + '|' + eL] = true;
+        if(eidL && sL) exSig[eidL + '|' + sL + '|' + eL] = true;
+      });
+      var pItems = [];
+      var skippedDup = 0, skippedNoEmp = 0;
+      items.forEach(function(it){
+        var r = it.rec;
+        var eno = String(r.emp_no || '').trim();
+        var sd = fmtDateVal(r.start);
+        var ed = fmtDateVal(r.end) || sd;
+        if(!eno || !sd) return;
+        var empObj = empByNoM[eno];
+        if(!empObj){ skippedNoEmp++; return; }
+        if(exSig[eno + '|' + sd + '|' + ed] || exSig[String(empObj.id) + '|' + sd + '|' + ed]){
+          skippedDup++;
+          return;
+        }
+        var daysNum = parseInt(r.days, 10) || 1;
+        pItems.push({
+          emp_id: empObj.id,
+          type: String(r.leave_type || 'Annual').trim() || 'Annual',
+          start_date: sd,
+          end_date: ed,
+          days: daysNum,
+          status: 'Approved',
+          note: String(r.remarks || '').trim() || ('Imported from ' + fileName)
+        });
+        exSig[eno + '|' + sd + '|' + ed] = true;
+      });
+      if(!pItems.length){
+        statusEl.textContent = tr(
+          'All leaves already in sync (' + skippedDup + ' existing, ' + skippedNoEmp + ' unmatched emp#). Nothing duplicated.',
+          'جميع الإجازات متزامنة بالفعل (' + skippedDup + ' موجودة مسبقاً، ' + skippedNoEmp + ' رقم موظف غير مطابق). لم يتم التكرار.'
+        );
+        previewBox.innerHTML = '';
+        pendingImport = null;
+        return;
+      }
+      try {
+        var rCommit = await fetch(authM.url + '/rest/v1/rpc/hrmgr_leave_commit', {
+          method: 'POST',
+          headers: headersM,
+          body: JSON.stringify({ p_items: pItems, p_signed: true })
+        });
+        if(!rCommit.ok) throw new Error('hrmgr_leave_commit HTTP ' + rCommit.status);
+        statusEl.textContent = tr(
+          'Committed ' + pItems.length + ' new leave(s) via hrmgr_leave_commit (' + skippedDup + ' skipped as existing, ' + skippedNoEmp + ' unmatched emp#) — synced with HRMgr!',
+          'تم اعتماد ' + pItems.length + ' إجازة جديدة عبر hrmgr_leave_commit (' + skippedDup + ' متكررة تم تخطيها، ' + skippedNoEmp + ' رقم موظف غير مطابق) — متزامن مع HRMgr!'
+        );
+      } catch(e){
+        statusEl.textContent = tr('Leave commit failed: ', 'فشل حفظ الإجازات: ') + (e && e.message ? e.message : e);
+      }
+      previewBox.innerHTML = '';
+      pendingImport = null;
+      return;
+    }
+
+    if(kind === 'timesheet'){
+      var empsT = (window.STATE && Array.isArray(window.STATE.employees)) ? window.STATE.employees : [];
+      var setT = {};
+      empsT.forEach(function(e){
+        var no = String(e.no || e.emp_no || '').trim();
+        if(no) setT[no] = true;
+      });
+      var savedCodes = {};
+      var matchedT = 0, unmatchedT = 0, totalCodes = 0;
+      items.forEach(function(it){
+        var r = it.rec;
+        var eno = String(r.emp_no || '').trim();
+        if(!eno) return;
+        if(setT[eno]) matchedT++; else unmatchedT++;
+        if(r.codes && Object.keys(r.codes).length){
+          savedCodes[eno] = r.codes;
+          totalCodes += Object.keys(r.codes).length;
+        }
+      });
+      try { localStorage.setItem('maxhrm_timesheet_codes_v1', JSON.stringify(savedCodes)); } catch(_){}
+      statusEl.textContent = tr(
+        'Timesheet matrix saved (' + matchedT + ' matched employees, ' + unmatchedT + ' unmatched, ' + totalCodes + ' day codes). Ready for exact Excel export without altering raw punch_log timestamps.',
+        'تم حفظ مصفوفة كشف الحضور بنجاح (' + matchedT + ' موظف مطابق، ' + unmatchedT + ' غير مطابق، ' + totalCodes + ' رمز يومي). جاهز للتصدير المطابق 100% دون المساس بسجلات البصمة الخام في HRMgr.'
+      );
+      previewBox.innerHTML = '';
+      pendingImport = null;
+      return;
+    }
+
+    statusEl.textContent = tr('Unsupported import type.', 'نوع الملف غير مدعوم.');
     if(applyBtn){ applyBtn.disabled = false; }
   }
 

@@ -1,5 +1,5 @@
 {
-  "version": "4.68",
-  "build": "v4.68",
-  "notes": "Clean symmetrical sidebar footer: 2-column Guide + Update row above Sign Out, removed stale Fleet Edit Fix suffix"
+  "version": "4.71",
+  "build": "v4.71",
+  "notes": "Complete 4-workbook Excel Hub: Fleet + Accommodation + Manpower (hrmgr_leave_commit) + Timesheet (logos & code matrix)"
 }
