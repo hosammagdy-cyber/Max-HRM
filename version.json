@@ -1,5 +1,5 @@
 {
-  "version": "4.77",
-  "build": "v4.77",
-  "notes": "Bulletproof installed-app updater: sw.js cache:no-store HTML fetch + full SW unregister in applyUpdate + UPLOAD_ONLY folder"
+  "version": "4.78",
+  "build": "v4.78",
+  "notes": "Approved redesign polish: English LTR default, zero duplicate Search/Excel Hub buttons, strict HRMgr owner-only gate + 12 real HRMgr roles"
 }
