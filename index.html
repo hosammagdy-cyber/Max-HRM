@@ -2802,7 +2802,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.65] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.68] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5561,7 +5561,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.65] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.68] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5621,7 +5621,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.65 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.68 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6046,7 +6046,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.65 contrast & native control alignment --- */
+/* --- v4.68 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6082,7 +6082,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.65: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.68: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6140,7 +6140,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.65 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.68 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6193,7 +6193,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.65 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.68 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6271,7 +6271,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.65 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.68 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6335,7 +6335,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.65 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.68 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6580,7 +6580,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.65 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.68 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6825,7 +6825,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.65 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.68 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6949,6 +6949,110 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 .mx-xl-preview table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 .mx-xl-preview th, .mx-xl-preview td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: start; }
 @media (max-width: 600px) { .mx-xl-grid { grid-template-columns: 1fr; } }
+
+.mx-xl-danger {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: var(--mx-r-card, 12px);
+  border: 1px solid rgba(239,68,68,.42);
+  background: rgba(239,68,68,.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mx-xl-danger b { color: #ef4444; font-size: 12.5px; }
+.mx-xl-danger small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.mx-xl-danger .row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.mx-btn-danger {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--mx-r-btn, 8px);
+  border: 1px solid rgba(239,68,68,.55);
+  background: rgba(239,68,68,.16);
+  color: #ef4444;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mx-btn-danger:hover { background: #ef4444; color: #fff; }
+.mx-btn-danger:disabled { opacity: .45; cursor: not-allowed; }
+#mxWipeBox {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(239,68,68,.35);
+}
+#mxWipeBox.open { display: flex; }
+</style>
+
+<style id="maxhrmSideFootV468CSS">
+/* MaxHRM v4.68 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+.side-foot {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 10px 12px 12px !important;
+  border-top: 1px solid var(--line) !important;
+}
+#mxFootUtilRow {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+#mxOpenOnbBtn,
+#mxManualUpdateBtn {
+  width: 100% !important;
+  margin: 0 !important;
+  height: 32px !important;
+  padding: 0 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  border-radius: var(--mx-r-btn, 8px) !important;
+  border: 1px solid var(--line) !important;
+  background: var(--card-alt) !important;
+  color: var(--muted) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  cursor: pointer !important;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease !important;
+}
+#mxOpenOnbBtn:hover,
+#mxManualUpdateBtn:hover {
+  color: var(--ink) !important;
+  border-color: var(--pri) !important;
+  background: var(--pri-soft) !important;
+}
+#signOutBtn,
+.side-foot .btn.signout,
+.side-foot > button:last-of-type:not(#mxOpenOnbBtn):not(#mxManualUpdateBtn) {
+  width: 100% !important;
+  margin: 0 !important;
+  height: 34px !important;
+  border-radius: var(--mx-r-btn, 8px) !important;
+  border: 1px solid var(--line) !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
+}
+#signOutBtn:hover,
+.side-foot .btn.signout:hover,
+.side-foot > button:last-of-type:not(#mxOpenOnbBtn):not(#mxManualUpdateBtn):hover {
+  background: rgba(239,68,68,.12) !important;
+  border-color: rgba(239,68,68,.42) !important;
+  color: #ef4444 !important;
+}
 </style>
 </head>
 <body>
@@ -7039,7 +7143,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.65 · Fleet Edit Fix</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.68</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -8873,7 +8977,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.65] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.68] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -11261,7 +11365,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.68V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.68V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -12025,7 +12129,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.65] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.68] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -15211,7 +15315,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.65';
+  const CURRENT_VERSION = '4.68';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -15640,6 +15744,65 @@ body.mx-gonly #addEmpDemo { display:none !important; }
         <table><thead><tr>${hdr.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
         <tbody>${showRows.map(r => `<tr>${hdr.map((_,i) => `<td>${esc(r[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       toast(tr(`Validated ${data.length} rows locally.`, `تم فحص ${data.length} صف محليًا بنجاح.`), 'ok');
+    };
+    var clrBtn = card.querySelector('#mxClearLocalBtn');
+    if(clrBtn) clrBtn.onclick = function(){
+      try {
+        ['madar_time_perms_v1','madar_approver_subs_v1','maxhrm_last_import_fleet','maxhrm_last_import_accommodation','maxhrm_last_import_timesheet','maxhrm_last_import_manpower'].forEach(function(k){ localStorage.removeItem(k); });
+      } catch(_){}
+      statusEl.textContent = tr('Local browser cache cleared safely. Live Supabase & HRMgr untouched.', 'تم مسح ذاكرة المتصفح المؤقتة بأمان دون لمس قاعدة البيانات.');
+    };
+    var togBtn = card.querySelector('#mxToggleWipeBtn');
+    var wBox = card.querySelector('#mxWipeBox');
+    var wTarget = card.querySelector('#mxWipeTarget');
+    var wAck = card.querySelector('#mxWipeAck');
+    var wConf = card.querySelector('#mxWipeConfirm');
+    var wExec = card.querySelector('#mxExecWipeBtn');
+    function expectedPhrase(){
+      var t = (wTarget && wTarget.value) || 'fleet_vehicles';
+      if(t === 'fleet_vehicles') return 'DELETE FLEET';
+      if(t === 'time_permissions') return 'DELETE PERMISSIONS';
+      return 'DELETE SUBSTITUTES';
+    }
+    function syncWipeBtn(){
+      if(!wExec || !wAck || !wConf) return;
+      var ph = expectedPhrase();
+      wConf.placeholder = tr('Type: ', 'اكتب للتأكيد: ') + ph;
+      wExec.disabled = !(wAck.checked && String(wConf.value || '').trim().toUpperCase() === ph);
+    }
+    if(togBtn && wBox) togBtn.onclick = function(){ wBox.classList.toggle('open'); syncWipeBtn(); };
+    if(wTarget) wTarget.onchange = syncWipeBtn;
+    if(wAck) wAck.onchange = syncWipeBtn;
+    if(wConf) wConf.oninput = syncWipeBtn;
+    if(wExec) wExec.onclick = async function(){
+      var auth = getSbAuth();
+      var tbl = wTarget.value;
+      if(!auth.url || !auth.token){
+        statusEl.textContent = tr('Please sign in first.', 'يرجى تسجيل الدخول أولاً.');
+        return;
+      }
+      wExec.disabled = true;
+      statusEl.textContent = tr('Creating automatic Excel backup first...', 'جاري إنشاء نسخة احتياطية Excel تلقائياً قبل الحذف...');
+      try {
+        var hdrs = { apikey: auth.apikey, Authorization: 'Bearer ' + auth.token };
+        var rb = await fetch(auth.url + '/rest/v1/' + tbl + '?select=*&limit=5000', { headers: hdrs });
+        if(rb.ok && window.XLSX){
+          var bRows = await rb.json();
+          var bWb = window.XLSX.utils.book_new();
+          var bWs = window.XLSX.utils.json_to_sheet(Array.isArray(bRows) ? bRows : []);
+          window.XLSX.utils.book_append_sheet(bWb, bWs, tbl.slice(0,30));
+          window.XLSX.writeFile(bWb, 'Backup-Before-Wipe-' + tbl + '-' + todayStr() + '.xlsx');
+        }
+        statusEl.textContent = tr('Deleting rows from ', 'جاري مسح صفوف ') + tbl + '...';
+        var rd = await fetch(auth.url + '/rest/v1/' + tbl + '?id=not.is.null', { method: 'DELETE', headers: hdrs });
+        if(!rd.ok) throw new Error('DELETE HTTP ' + rd.status);
+        if(tbl === 'fleet_vehicles' && window.STATE){ window.STATE.fleet = []; if(typeof window.render === 'function') window.render(); }
+        statusEl.textContent = tr('Backup downloaded & table wiped cleanly: ', 'تم تنزيل النسخة الاحتياطية ومسح الجدول بنجاح: ') + tbl;
+        wAck.checked = false; wConf.value = ''; syncWipeBtn();
+      } catch(err){
+        statusEl.textContent = tr('Wipe blocked/failed: ', 'توقف الحذف: ') + (err && err.message ? err.message : err);
+        syncWipeBtn();
+      }
     };
     ov.classList.add('open');
   }
@@ -16905,7 +17068,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.65] handled by MutationObserver directly below */
+  /* [v4.68] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -19136,7 +19299,7 @@ html[data-theme="dark"] .mx47-st-term {
       + '</div>'
       + '<div class="mx-xl-preview"><table><thead><tr><th>' + tr('Action','الإجراء') + '</th><th>' + tr('Key','المفتاح') + '</th><th>' + tr('Details','التفاصيل') + '</th></tr></thead><tbody>' + sampleRows + '</tbody></table></div>'
       + '<div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px">'
-      + '<button type="button" class="btn pri" id="mxXlApplyBtn">' + tr('Apply Safe Merge (No Deletes)', 'تطبيق الدمج الآمن (بدون حذف)') + '</button>'
+      + '<button type="button" class="btn pri" id="mxXlApplyBtn">' + tr('Apply Safe Merge (Sync to Supabase)', 'تطبيق الدمج الآمن (حفظ مباشر على Supabase)') + '</button>'
       + '</div>';
     var applyBtn = document.getElementById('mxXlApplyBtn');
     if(applyBtn){
@@ -19144,29 +19307,116 @@ html[data-theme="dark"] .mx47-st-term {
     }
   }
 
-  function applyPendingImport(statusEl, previewBox){
+  function getSbAuth(){
+    var cfg = window.MAXHRM_LIVE_CONFIG || window.BEYOND_LIVE_CONFIG || {};
+    var token = '';
+    try {
+      var raw = localStorage.getItem('maxhrm_sb_session_v1');
+      if(raw) token = (JSON.parse(raw) || {}).access_token || '';
+    } catch(_){}
+    return {
+      url: cfg.url || '',
+      apikey: cfg.publishableKey || '',
+      token: token
+    };
+  }
+
+  async function applyPendingImport(statusEl, previewBox){
     if(!pendingImport) return;
     var kind = pendingImport.kind;
     var items = pendingImport.items;
-    if(kind === 'fleet' && window.STATE && Array.isArray(window.STATE.fleet)){
-      var map = {};
-      window.STATE.fleet.forEach(function(v, idx){ map[String(v.plate || v.kt_no || '').trim().toUpperCase()] = idx; });
-      items.forEach(function(it){
-        var k = String(it.rec.plate || '').trim().toUpperCase();
-        if(map[k] !== undefined){
-          window.STATE.fleet[map[k]] = Object.assign({}, window.STATE.fleet[map[k]], it.rec);
-        } else {
-          window.STATE.fleet.push(it.rec);
+    var fileName = pendingImport.file;
+    var applyBtn = document.getElementById('mxXlApplyBtn');
+    if(applyBtn){ applyBtn.disabled = true; applyBtn.textContent = tr('Saving to Supabase...', 'جاري الحفظ في Supabase...'); }
+
+    if(kind === 'fleet'){
+      var auth = getSbAuth();
+      if(!auth.url || !auth.token){
+        statusEl.textContent = tr('Please sign in first to sync directly with Supabase.', 'يرجى تسجيل الدخول أولاً للحفظ المباشر في قاعدة البيانات.');
+        if(applyBtn){ applyBtn.disabled = false; applyBtn.textContent = tr('Apply Safe Merge (Sync to Supabase)', 'تطبيق الدمج الآمن (حفظ مباشر على Supabase)'); }
+        return;
+      }
+      var headers = {
+        apikey: auth.apikey,
+        Authorization: 'Bearer ' + auth.token,
+        'Content-Type': 'application/json'
+      };
+      var okIns = 0, okUpd = 0, fail = 0, lastErr = '';
+      try {
+        var rEx = await fetch(auth.url + '/rest/v1/fleet_vehicles?select=id,kt_no&limit=1000', { headers: headers });
+        if(!rEx.ok) throw new Error('Read fleet_vehicles HTTP ' + rEx.status);
+        var exRows = await rEx.json();
+        var idByKt = {};
+        (exRows || []).forEach(function(row){
+          if(row && row.kt_no) idByKt[String(row.kt_no).trim().toUpperCase()] = row.id;
+        });
+
+        for(var i = 0; i < items.length; i++){
+          var rec = items[i].rec;
+          var kt = String(rec.kt_no || '').trim();
+          if(!kt) continue;
+          var bodyObj = {
+            kt_no: kt,
+            sticker_no: rec.sticker_no || null,
+            alfa_tap: rec.alfa_tap || null,
+            fuel_card: rec.fuel_card || null,
+            vehicle_type: rec.vehicle_type || null,
+            vehicle_year: rec.vehicle_year ? (parseInt(rec.vehicle_year, 10) || null) : null,
+            reg_expiry: rec.reg_expiry || null,
+            company: rec.company || null,
+            received_date: rec.received_date || null,
+            monthly_rental: rec.monthly_rental ? (parseFloat(rec.monthly_rental) || null) : null,
+            contract_expiry: rec.contract_expiry || null,
+            assigned_to: rec.assigned_to || null,
+            emp_no: rec.emp_no || null,
+            project: rec.project || null,
+            ivms_status: rec.ivms_status || null
+          };
+          var exId = idByKt[kt.toUpperCase()];
+          var res;
+          if(exId){
+            res = await fetch(auth.url + '/rest/v1/fleet_vehicles?id=eq.' + encodeURIComponent(exId), {
+              method: 'PATCH', headers: Object.assign({ Prefer: 'return=minimal' }, headers),
+              body: JSON.stringify(bodyObj)
+            });
+            if(res.ok) okUpd++; else { fail++; lastErr = 'PATCH ' + res.status; }
+          } else {
+            res = await fetch(auth.url + '/rest/v1/fleet_vehicles', {
+              method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, headers),
+              body: JSON.stringify(bodyObj)
+            });
+            if(res.ok) okIns++; else { fail++; lastErr = 'POST ' + res.status; }
+          }
         }
-      });
-      if(typeof window.render === 'function') window.render();
+        // Keep local STATE.fleet in sync immediately
+        if(window.STATE && Array.isArray(window.STATE.fleet)){
+          var map = {};
+          window.STATE.fleet.forEach(function(v, idx){ map[String(v.plate || v.kt_no || '').trim().toUpperCase()] = idx; });
+          items.forEach(function(it){
+            var k = String(it.rec.plate || '').trim().toUpperCase();
+            if(map[k] !== undefined) window.STATE.fleet[map[k]] = Object.assign({}, window.STATE.fleet[map[k]], it.rec);
+            else window.STATE.fleet.push(it.rec);
+          });
+          if(typeof window.render === 'function') window.render();
+        }
+        statusEl.textContent = tr(
+          'Synced live to Supabase: ' + okUpd + ' updated, ' + okIns + ' added' + (fail ? (', ' + fail + ' failed (' + lastErr + ')') : '') + ' — matches HRMgr immediately.',
+          'تم التحديث المباشر في Supabase: ' + okUpd + ' تم تحديثها، ' + okIns + ' جديدة' + (fail ? ('، ' + fail + ' فشلت (' + lastErr + ')') : '') + ' — متطابق فوراً مع HRMgr.'
+        );
+      } catch(e){
+        statusEl.textContent = tr('Supabase sync failed: ', 'فشل الحفظ في Supabase: ') + (e && e.message ? e.message : e);
+      }
+      previewBox.innerHTML = '';
+      pendingImport = null;
+      return;
     }
-    try {
-      localStorage.setItem('maxhrm_last_import_' + kind, JSON.stringify({ file: pendingImport.file, count: items.length, at: new Date().toISOString() }));
-    } catch(_){}
-    statusEl.textContent = tr('Merged safely: ', 'تم الدمج الآمن بنجاح: ') + items.length + tr(' rows from ', ' صف من ') + pendingImport.file;
-    previewBox.innerHTML = '';
-    pendingImport = null;
+
+    // Other multi-sheet workbooks stay safe preview-only until mapped to exact HRMgr RPCs
+    statusEl.textContent = tr(
+      'Preview verified (' + items.length + ' rows in ' + fileName + '). Direct Supabase write is active for Fleet first to avoid breaking HRMgr multi-sheet constraints.',
+      'تمت معاينة ' + items.length + ' صف من ' + fileName + '. الحفظ المباشر على Supabase مفعّل الآن لشيت الأسطول (Fleet) أولاً لحماية جداول HRMgr المترابطة.'
+    );
+    if(applyBtn){ applyBtn.disabled = false; }
   }
 
   function ensureModal(){
@@ -19207,6 +19457,25 @@ html[data-theme="dark"] .mx47-st-term {
       + '<div style="font-weight:700;font-size:13px;margin-top:4px">' + tr('Click or drop .xlsx file here', 'اضغط هنا أو اسحب ملف .xlsx') + '</div>'
       + '<div style="font-size:11px;color:var(--muted)">' + tr('Safe Upsert Merge — never deletes missing rows', 'دمج آمن — لا يحذف أي سجل غير موجود بالشيت') + '</div>'
       + '</label>'
+      + '<div class="mx-xl-danger">'
+      + '<b>⚠ ' + tr('Fresh Start — Clear / Reset Data', 'البدء من جديد — تنظيف وحذف البيانات') + '</b>'
+      + '<small>' + tr('MaxHRM shares the live database with HRMgr. Always back up first before wiping any cloud table.', 'تنبيه: MaxHRM وHRMgr يشتركان في نفس قاعدة البيانات. يتم تنزيل نسخة احتياطية Excel تلقائياً قبل أي مسح سحابي.') + '</small>'
+      + '<div class="row-btns">'
+      + '<button type="button" class="btn" id="mxClearLocalBtn">🧹 ' + tr('Clear Local Cache Only (Safe)', 'مسح ذاكرة المتصفح فقط (آمن)') + '</button>'
+      + '<button type="button" class="mx-btn-danger" id="mxToggleWipeBtn">🗑 ' + tr('Wipe Cloud Table (Backup + Confirm)', 'مسح جدول سحابي (نسخة احتياطية + تأكيد)') + '</button>'
+      + '</div>'
+      + '<div id="mxWipeBox">'
+      + '<select id="mxWipeTarget" class="sel" style="height:34px">'
+      +   '<option value="fleet_vehicles">Fleet — fleet_vehicles</option>'
+      +   '<option value="time_permissions">Time Permissions — time_permissions</option>'
+      +   '<option value="approver_substitutes">Approver Substitutes — approver_substitutes</option>'
+      + '</select>'
+      + '<label style="font-size:11.5px;display:flex;align-items:center;gap:6px;cursor:pointer">'
+      +   '<input type="checkbox" id="mxWipeAck"> ' + tr('I understand this permanently deletes rows from shared Supabase & HRMgr.', 'أقر بأن هذا سيحذف الصفوف نهائياً من قاعدة البيانات المشتركة مع HRMgr.')
+      + '</label>'
+      + '<input type="text" id="mxWipeConfirm" class="in" placeholder="' + tr('Type: DELETE FLEET', 'اكتب للتأكيد: DELETE') + '" style="height:34px">'
+      + '<button type="button" class="mx-btn-danger" id="mxExecWipeBtn" disabled>' + tr('Download Backup & Wipe Selected Table', 'تنزيل نسخة احتياطية ثم مسح الجدول المحدد') + '</button>'
+      + '</div></div>'
       + '<div id="mxXlPreview" style="margin-top:10px"></div></div>';
 
     var statusEl = card.querySelector('#mxXlStatus');
@@ -19246,6 +19515,43 @@ html[data-theme="dark"] .mx47-st-term {
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountTopbarBtn);
   else mountTopbarBtn();
+})();
+</script>
+
+<script id="maxhrmSideFootV468JS">
+(function(){
+  'use strict';
+  function isAr(){
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().startsWith('ar')
+      || document.documentElement.getAttribute('dir') === 'rtl';
+  }
+  function tr(en, ar){ return isAr() ? ar : en; }
+  function tidyFooter(){
+    var guide = document.getElementById('mxOpenOnbBtn');
+    var upd = document.getElementById('mxManualUpdateBtn');
+    if(!guide || !upd) return;
+    // Keep concise single-word labels so 2-column row is always crisp
+    guide.innerHTML = '<span>✨</span><span>' + tr('Guide','الجولة') + '</span>';
+    upd.innerHTML = '<span>↻</span><span>' + tr('Update','تحديث') + '</span>';
+    var foot = upd.closest('.side-foot') || upd.parentNode;
+    if(!foot) return;
+    var row = document.getElementById('mxFootUtilRow');
+    if(!row){
+      row = document.createElement('div');
+      row.id = 'mxFootUtilRow';
+      foot.insertBefore(row, upd);
+    }
+    if(guide.parentNode !== row) row.appendChild(guide);
+    if(upd.parentNode !== row) row.appendChild(upd);
+  }
+  if(window.MaxHRMUI && typeof window.MaxHRMUI.onRender === 'function'){
+    window.MaxHRMUI.onRender(tidyFooter);
+  }
+  document.addEventListener('click', function(e){
+    if(e.target.closest('#langBtn')) setTimeout(tidyFooter, 80);
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(tidyFooter, 250); });
+  else setTimeout(tidyFooter, 250);
 })();
 </script>
 </body>

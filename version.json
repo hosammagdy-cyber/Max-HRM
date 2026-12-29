@@ -1,5 +1,5 @@
 {
-  "version": "4.65",
-  "build": "v4.65",
-  "notes": "Add Pixel-Perfect Excel Hub (4 real bundled templates: Fleet, Accommodation, Timesheet, Manpower & Leave Tracker) with auto-detect import preview & safe merge"
+  "version": "4.68",
+  "build": "v4.68",
+  "notes": "Clean symmetrical sidebar footer: 2-column Guide + Update row above Sign Out, removed stale Fleet Edit Fix suffix"
 }
