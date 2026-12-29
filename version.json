@@ -1,5 +1,5 @@
 {
-  "version": "4.73",
-  "build": "v4.73",
-  "notes": "Topbar single-row alignment fix, removed window-controls-overlay overlap, hidden empty button & duplicate Home/Quick Search clutter"
+  "version": "4.74",
+  "build": "v4.74",
+  "notes": "Fixed invisible #hxmReplayBtn SVG play icon (added stroke=currentColor) in topbar"
 }
