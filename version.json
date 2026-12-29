@@ -1,5 +1,5 @@
 {
-  "version": "4.62",
-  "build": "v4.62",
-  "notes": "Add interactive 4-screen Onboarding flow (Welcome, Live Theme/Language Picker, Role Focus, Quick Shortcuts) with Welcome Guide button in sidebar"
+  "version": "4.64",
+  "build": "v4.64",
+  "notes": "Exclude Inactive/Terminated employees from ALL expiry alerts, Today Focus Inbox, KPI counters, and sidebar badge count"
 }
