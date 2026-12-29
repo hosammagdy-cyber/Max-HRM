@@ -14,6 +14,7 @@ window.MAXHRM_LIVE_CONFIG = window.BEYOND_LIVE_CONFIG = {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4338ca">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./hxm-icon.svg">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self';">
@@ -2802,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.71] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.72] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5561,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.71] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.72] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5621,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.71 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.72 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6046,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.71 contrast & native control alignment --- */
+/* --- v4.72 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6082,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.71: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.72: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6140,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.71 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.72 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6193,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.71 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.72 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6271,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.71 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.72 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6335,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.71 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.72 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6580,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.71 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.72 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6825,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.71 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.72 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6988,7 +6989,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.71 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.72 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7054,6 +7055,53 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
   color: #ef4444 !important;
 }
 </style>
+
+<style id="maxhrmStandaloneV472CSS">
+/* Standalone PWA, Offline Banner, Diagnostics & Mobile Polish */
+#mxNetBanner{
+  position:fixed;bottom:14px;inset-inline-end:14px;z-index:2147483200;
+  display:none;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  font-size:12px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.28);
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);
+  max-width:calc(100vw - 28px);
+}
+#mxNetBanner.show{display:inline-flex}
+#mxNetBanner.offline{background:#7c2d12;color:#ffedd5;border-color:#fb923c}
+#mxNetBanner.online{background:#064e3b;color:#d1fae5;border-color:#34d399}
+#mxNetBanner.err{background:#7f1d1d;color:#fee2e2;border-color:#f87171}
+
+#mxInstallAppBtn{
+  width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;
+  border:1px solid var(--pri,#6366f1);background:var(--pri-soft,rgba(99,102,241,.12));
+  color:var(--pri,#6366f1);font-size:12px;font-weight:700;cursor:pointer;
+  display:none;align-items:center;justify-content:center;gap:6px;
+}
+#mxInstallAppBtn.show{display:flex}
+
+.mx-sa-bar{
+  margin-top:12px;padding:12px;border-radius:12px;
+  border:1px solid var(--line,rgba(148,163,184,.25));
+  background:var(--surface-2,rgba(148,163,184,.08));
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+}
+.mx-sa-bar small{display:block;font-size:11px;color:var(--muted,#94a3b8);margin-top:2px}
+.mx-sa-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Mobile & Safe-Area Ergonomics */
+@media (max-width: 768px){
+  body{padding-bottom:env(safe-area-inset-bottom,0px)}
+  #topbar{padding-inline:10px !important;gap:6px !important;height:54px !important}
+  #topbar .tb-actions button{min-height:36px;padding-inline:10px;font-size:11.5px}
+  #mxXlCard{width:96vw !important;max-height:92vh !important;padding:14px !important}
+  .mx-xl-grid{grid-template-columns:1fr !important}
+  button,.btn,select,.sel,input.in{min-height:38px}
+  .mx-xl-preview{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -7143,7 +7191,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.71</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.72</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -8977,7 +9025,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.71] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.72] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -11365,7 +11413,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.71V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.71V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.72V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.72V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -12129,7 +12177,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.71] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.72] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -12579,6 +12627,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
       ${bodyHtml}
       <script>setTimeout(()=>window.print(), 280);<\/script>
     
+
 </body>
 </body></html>`);
     w.document.close();
@@ -15315,7 +15364,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.71';
+  const CURRENT_VERSION = '4.72';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -17068,7 +17117,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.71] handled by MutationObserver directly below */
+  /* [v4.72] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -19913,6 +19962,275 @@ html[data-theme="dark"] .mx47-st-term {
   });
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(tidyFooter, 250); });
   else setTimeout(tidyFooter, 250);
+})();
+</script>
+
+<script id="maxhrmStandaloneV472JS">
+(function(){
+  'use strict';
+  var DB_NAME = 'maxhrm_offline_v1';
+  var STORE = 'snapshots';
+  var SNAP_KEY = 'latest_state_v1';
+  var diagErrors = [];
+  var deferredInstall = null;
+
+  function isAr(){
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().startsWith('ar')
+      || document.documentElement.getAttribute('dir') === 'rtl';
+  }
+  function tr(en, ar){ return isAr() ? ar : en; }
+  function nowIso(){ return new Date().toISOString(); }
+
+  function banner(){
+    var el = document.getElementById('mxNetBanner');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'mxNetBanner';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  var bannerTimer = null;
+  function showNetBanner(kind, msg, autoHideMs){
+    var el = banner();
+    el.className = 'show ' + kind;
+    el.textContent = msg;
+    if(bannerTimer) clearTimeout(bannerTimer);
+    if(autoHideMs){
+      bannerTimer = setTimeout(function(){ el.classList.remove('show'); }, autoHideMs);
+    }
+  }
+
+  // IndexedDB helpers (graceful fallback if disabled in private mode)
+  function openIDB(){
+    return new Promise(function(resolve){
+      if(!window.indexedDB) return resolve(null);
+      try {
+        var req = window.indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = function(e){
+          var db = e.target.result;
+          if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+        };
+        req.onsuccess = function(e){ resolve(e.target.result); };
+        req.onerror = function(){ resolve(null); };
+      } catch(_){ resolve(null); }
+    });
+  }
+
+  function buildSafeSnapshot(){
+    var st = window.STATE || {};
+    var safe = {};
+    ['employees','leaves','fleet','beds','tasks','gate','attendance','custody','appraisals'].forEach(function(k){
+      if(Array.isArray(st[k])) safe[k] = st[k];
+    });
+    return {
+      app: 'MaxHRM',
+      version: '4.72',
+      saved_at: nowIso(),
+      counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
+      data: safe
+    };
+  }
+
+  async function saveSnapshot(){
+    var snap = buildSafeSnapshot();
+    var total = Object.keys(snap.counts).reduce(function(a, k){ return a + (snap.counts[k] || 0); }, 0);
+    if(total === 0) return false;
+    var db = await openIDB();
+    if(!db) return false;
+    return new Promise(function(resolve){
+      try {
+        var tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).put(snap, SNAP_KEY);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ resolve(false); };
+      } catch(_){ resolve(false); }
+    });
+  }
+
+  async function loadSnapshot(){
+    var db = await openIDB();
+    if(!db) return null;
+    return new Promise(function(resolve){
+      try {
+        var tx = db.transaction(STORE, 'readonly');
+        var rq = tx.objectStore(STORE).get(SNAP_KEY);
+        rq.onsuccess = function(){ resolve(rq.result || null); };
+        rq.onerror = function(){ resolve(null); };
+      } catch(_){ resolve(null); }
+    });
+  }
+
+  async function restoreSnapshotToUI(){
+    var snap = await loadSnapshot();
+    if(!snap || !snap.data) return false;
+    window.STATE = window.STATE || {};
+    Object.keys(snap.data).forEach(function(k){
+      if(Array.isArray(snap.data[k])) window.STATE[k] = snap.data[k];
+    });
+    if(typeof window.render === 'function') window.render();
+    showNetBanner('offline', tr('Offline snapshot loaded (' + snap.saved_at.slice(0,16).replace('T',' ') + ')', 'تم تحميل النسخة المحلية (' + snap.saved_at.slice(0,16).replace('T',' ') + ')'), 6000);
+    return true;
+  }
+
+  // Full JSON Backup & Local Restore (ZERO secrets/tokens included)
+  function exportBackupJSON(){
+    var snap = buildSafeSnapshot();
+    var blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'MaxHRM-Backup-' + nowIso().slice(0,10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    showNetBanner('online', tr('Full backup JSON downloaded (no secrets included).', 'تم تنزيل النسخة الاحتياطية الكاملة (بدون أي مفاتيح أو كلمات سر).'), 4500);
+  }
+
+  async function importBackupJSON(file){
+    if(!file) return;
+    try {
+      var txt = await file.text();
+      var obj = JSON.parse(txt);
+      if(!obj || !obj.data || typeof obj.data !== 'object') throw new Error('Invalid backup format');
+      window.STATE = window.STATE || {};
+      var restored = 0;
+      Object.keys(obj.data).forEach(function(k){
+        if(Array.isArray(obj.data[k])){
+          window.STATE[k] = obj.data[k];
+          restored += obj.data[k].length;
+        }
+      });
+      await saveSnapshot();
+      if(typeof window.render === 'function') window.render();
+      showNetBanner('online', tr('Restored ' + restored + ' records locally for offline review.', 'تمت استعادة ' + restored + ' سجل محلياً بنجاح.'), 5000);
+    } catch(e){
+      showNetBanner('err', tr('Backup restore failed: ', 'فشل استعادة النسخة الاحتياطية: ') + (e.message || e), 5000);
+    }
+  }
+
+  // Inject Backup/Restore bar cleanly inside Excel Hub when opened
+  function enhanceExcelHub(){
+    var card = document.getElementById('mxXlCard');
+    if(!card || card.querySelector('.mx-sa-bar')) return;
+    var bar = document.createElement('div');
+    bar.className = 'mx-sa-bar';
+    bar.innerHTML =
+      '<div><b style="font-size:12px">💾 ' + tr('Offline Snapshot & Full JSON Backup', 'النسخ الاحتياطي الكامل ووضع عدم الاتصال') + '</b>'
+      + '<small>' + tr('Saves a read-safe copy locally in IndexedDB (zero tokens or passwords).', 'يحفظ نسخة آمنة محلياً داخل المتصفح (بدون أي كلمات سر أو مفاتيح).') + '</small></div>'
+      + '<div class="mx-sa-actions">'
+      + '<button type="button" class="btn" id="mxSaSaveSnapBtn">⚡ ' + tr('Save Snapshot', 'حفظ لقطة محلية') + '</button>'
+      + '<button type="button" class="btn" id="mxSaExportJsonBtn">⬇ ' + tr('Backup JSON', 'نسخة JSON') + '</button>'
+      + '<label class="btn" style="cursor:pointer;display:inline-flex;align-items:center">⬆ ' + tr('Restore JSON', 'استعادة JSON') + '<input type="file" id="mxSaImportJsonIn" accept=".json" style="display:none"></label>'
+      + '</div>';
+    card.appendChild(bar);
+    bar.querySelector('#mxSaSaveSnapBtn').onclick = async function(){
+      var ok = await saveSnapshot();
+      showNetBanner(ok ? 'online' : 'offline', ok ? tr('Local offline snapshot saved.', 'تم حفظ اللقطة المحلية بنجاح.') : tr('No data loaded yet to snapshot.', 'لا توجد بيانات محمّلة بعد للحفظ.'), 3500);
+    };
+    bar.querySelector('#mxSaExportJsonBtn').onclick = exportBackupJSON;
+    bar.querySelector('#mxSaImportJsonIn').onchange = function(e){
+      if(e.target.files && e.target.files[0]) importBackupJSON(e.target.files[0]);
+    };
+  }
+
+  // PWA Install App prompt button in sidebar footer
+  function mountInstallBtn(){
+    if(!deferredInstall) return;
+    var foot = document.getElementById('mxFootUtilRow') || document.querySelector('#sideNav .side-foot, .side-footer');
+    if(!foot || document.getElementById('mxInstallAppBtn')) return;
+    var btn = document.createElement('button');
+    btn.id = 'mxInstallAppBtn';
+    btn.type = 'button';
+    btn.className = 'show';
+    btn.setAttribute('aria-label', tr('Install MaxHRM as standalone app', 'تثبيت MaxHRM كتطبيق مستقل'));
+    btn.innerHTML = '<span>📲</span><span>' + tr('Install App', 'تثبيت التطبيق') + '</span>';
+    btn.onclick = async function(){
+      if(!deferredInstall) return;
+      deferredInstall.prompt();
+      try { await deferredInstall.userChoice; } catch(_){}
+      deferredInstall = null;
+      btn.classList.remove('show');
+    };
+    foot.parentNode.insertBefore(btn, foot.nextSibling);
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredInstall = e;
+    mountInstallBtn();
+  });
+
+  // Network listeners
+  window.addEventListener('offline', function(){
+    showNetBanner('offline', tr('Offline — local snapshot remains available.', 'انقطع الاتصال — يمكنك متابعة التصفح من النسخة المحلية.'), 0);
+    restoreSnapshotToUI();
+  });
+  window.addEventListener('online', function(){
+    showNetBanner('online', tr('Back online — connection restored.', 'عاد الاتصال بالإنترنت بنجاح.'), 3500);
+  });
+
+  // Global error boundary (friendly toast + diagnostic ring buffer)
+  function recordErr(type, msg){
+    diagErrors.push({ type: type, msg: String(msg || ''), at: nowIso() });
+    if(diagErrors.length > 30) diagErrors.shift();
+  }
+  window.addEventListener('error', function(e){
+    recordErr('error', e && e.message);
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    recordErr('promise', e && e.reason && (e.reason.message || e.reason));
+  });
+
+  // Keyboard shortcuts: Ctrl+Shift+E (Excel Hub), Ctrl+Shift+B (Backup JSON)
+  document.addEventListener('keydown', function(e){
+    if(!(e.ctrlKey || e.metaKey) || !e.shiftKey) return;
+    var k = String(e.key || '').toLowerCase();
+    if(k === 'e' && window.MaxHRMExcelHub && typeof window.MaxHRMExcelHub.open === 'function'){
+      e.preventDefault();
+      window.MaxHRMExcelHub.open();
+      setTimeout(enhanceExcelHub, 80);
+    } else if(k === 'b'){
+      e.preventDefault();
+      exportBackupJSON();
+    }
+  });
+
+  // Hook render & Excel Hub button to auto-snapshot & enhance UI
+  var snapDebounce = null;
+  function scheduleSnap(){
+    if(snapDebounce) clearTimeout(snapDebounce);
+    snapDebounce = setTimeout(saveSnapshot, 4000);
+  }
+  if(window.MaxHRMUI && typeof window.MaxHRMUI.onRender === 'function'){
+    window.MaxHRMUI.onRender(function(){
+      scheduleSnap();
+      mountInstallBtn();
+      enhanceExcelHub();
+    });
+  }
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('#mxExcelHubBtn')){
+      setTimeout(enhanceExcelHub, 60);
+    }
+  }, true);
+
+  window.MaxHRMStandalone = {
+    saveSnapshot: saveSnapshot,
+    loadSnapshot: loadSnapshot,
+    restoreSnapshot: restoreSnapshotToUI,
+    exportBackup: exportBackupJSON,
+    importBackup: importBackupJSON
+  };
+  window.MaxHRMDiagnostics = {
+    getErrors: function(){ return diagErrors.slice(); },
+    clearErrors: function(){ diagErrors.length = 0; }
+  };
+
+  if(!navigator.onLine){
+    setTimeout(restoreSnapshotToUI, 800);
+  }
 })();
 </script>
 </body>

@@ -1,12 +1,31 @@
 {
+  "id": "./index.html",
   "name": "MaxHRM Operations",
   "short_name": "HxM",
-  "description": "HR & Project Operations Command Center",
+  "description": "Independent HR & Project Operations Command Center",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
   "background_color": "#0f172a",
-  "theme_color": "#4338ca",
-  "orientation": "portrait-primary",
+  "theme_color": "#0f172a",
+  "orientation": "any",
   "lang": "en",
-  "dir": "ltr"
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./hxm-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

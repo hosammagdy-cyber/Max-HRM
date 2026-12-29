@@ -1,5 +1,5 @@
 {
-  "version": "4.71",
-  "build": "v4.71",
-  "notes": "Complete 4-workbook Excel Hub: Fleet + Accommodation + Manpower (hrmgr_leave_commit) + Timesheet (logos & code matrix)"
+  "version": "4.72",
+  "build": "v4.72",
+  "notes": "Standalone PWA upgrade: IndexedDB offline snapshot, JSON backup/restore, Install App icon, error boundary & mobile ergonomics"
 }
