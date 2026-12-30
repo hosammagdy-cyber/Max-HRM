@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.87] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.88] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.87] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.88] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.87 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.88 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.87 contrast & native control alignment --- */
+/* --- v4.88 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.87: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.88: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.87 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.88 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.87 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.88 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.87 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.88 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.87 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.88 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.87 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.88 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.87 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.88 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6989,7 +6989,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.87 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.88 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7104,7 +7104,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v4.87: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v4.88: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7217,7 +7217,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmRedesignPolishV478CSS">
-/* v4.87: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
+/* v4.88: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
 @media (min-width: 901px){
   #topbar #cmdOpen{display:none !important}
 }
@@ -7229,7 +7229,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmQuietPrecisionV479CSS">
-/* v4.87: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
+/* v4.88: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
 :root{
   --qp-bg:#f4f6f8;
   --qp-card:#ffffff;
@@ -7411,7 +7411,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="maxhrmMobileScrollFixV480CSS">
-/* v4.87: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
+/* v4.88: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
 @media (max-width: 900px){
   #side{
     position:fixed !important;
@@ -7465,7 +7465,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="mxHousingFiltersV485CSS">
-/* Accommodation Search & Multi-Filters (v4.87) */
+/* Accommodation Search & Multi-Filters (v4.88) */
 .mx-hf-panel {
   background: var(--card);
   border: 1px solid var(--line);
@@ -7742,6 +7742,68 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
   .mx47-row-right { width: 100%; justify-content: flex-start; margin-top: 4px; }
 }
 </style>
+
+<style id="mxStatusRuleV488CSS">
+.emp-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 999px;
+  transition: transform .14s, filter .14s, box-shadow .14s;
+}
+.emp-status-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
+}
+.mx-sr-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.mx-sr-tab {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mx-sr-tab.on {
+  background: var(--mx-nav-accent, #2563eb);
+  border-color: transparent;
+  color: #fff;
+}
+.mx-sr-note {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  background: rgba(217, 119, 6, 0.10);
+  color: var(--text);
+  margin: 8px 0;
+}
+.mx-sr-note.ok {
+  border-color: rgba(22, 163, 74, 0.35);
+  background: rgba(22, 163, 74, 0.10);
+}
+.mx-sr-note.bad {
+  border-color: rgba(220, 38, 38, 0.38);
+  background: rgba(220, 38, 38, 0.10);
+}
+</style>
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -7831,7 +7893,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.87</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.88</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -9902,7 +9964,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.87] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.88] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -10279,6 +10341,15 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
       });
     }
     el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{chipFilter=b.dataset.ch;render();});
+    el.querySelectorAll('[data-emp-status]').forEach(btn => {
+      btn.onclick = (ev) => {
+        ev.stopPropagation();
+        const eid = btn.getAttribute('data-emp-status');
+        if (window.MaxHRMNativeEdit && window.MaxHRMNativeEdit.openStatus) {
+          window.MaxHRMNativeEdit.openStatus(eid);
+        }
+      };
+    });
     if (curScreen === 'housing') {
       const HF = window.__mxHouseF || (window.__mxHouseF = { q:'', bldg:'all', project:'all', occ:'all', empStatus:'all', floor:'all', aptState:'all' });
       const resetHouse = () => {
@@ -10464,7 +10535,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
               <span class="emp-status-ring ${ringCls}"></span>
             </div>
             <div class="emp-meta-top">
-              ${statusBadge(e.status)}
+              <button type="button" class="emp-status-btn" data-emp-status="${esc(e.id)}" title="${t('Change Status / Assignment (HRMgr rule)','تغيير الحالة أو التعيين (قاعدة HRMgr)')}">${statusBadge(e.status)}</button>
               <button class="btn sm soft" data-photo-up="${esc(e.id)}" title="${t('Update photo','تحديث الصورة')}" style="padding:3px 8px;font-size:10.5px">📷 ${t('Photo','صورة')}</button>
             </div>
           </div>
@@ -11800,7 +11871,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
   }
 
   function animateTicker(el){
-    // Disabled permanently in v4.87: KPI numbers always display exact live values immediately
+    // Disabled permanently in v4.88: KPI numbers always display exact live values immediately
     return;
     if(REDUCED) return;
     const current = (el.textContent || '').trim();
@@ -11861,7 +11932,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
     });
 
     // Number Tickers
-    // v4.87: plain exact KPI numbers (no ticker rewrite)
+    // v4.88: plain exact KPI numbers (no ticker rewrite)
   }
 
   // --- 3. Subtle Spotlight mouse tracking on KPI cards ---
@@ -12180,7 +12251,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
   // 1. NumberFlow-style Rolling Digit Reels
   // =========================================================
   function buildNumberFlow(el){
-    // Disabled permanently in v4.87: prevents 0123456789 strip race with animateTicker
+    // Disabled permanently in v4.88: prevents 0123456789 strip race with animateTicker
     return;
     if(el.dataset.nfDone) return;
     const raw = (el.textContent || '').trim();
@@ -12364,7 +12435,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
   function enhance(){
     const content = document.getElementById('content');
     if(!content) return;
-    // v4.87: plain exact KPI numbers (no rolling 0123456789 digit strips)
+    // v4.88: plain exact KPI numbers (no rolling 0123456789 digit strips)
     decorateTremorBars(content);
   }
 
@@ -12425,7 +12496,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.87V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.87V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.88V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.88V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -13189,7 +13260,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.87] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.88] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -16407,7 +16478,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.87';
+  const CURRENT_VERSION = '4.88';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -18052,7 +18123,249 @@ body.mx-gonly #addEmpDemo { display:none !important; }
       }
     }, 50);
   }
-  window.MaxHRMNativeEdit = { handlers: Object.keys(HANDLERS), open:(s)=> HANDLERS[s]?.open(), openEmp: openEmpQuick, openFleet: openFleetEditor };
+  
+  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v4.88) ----------
+  function addDays90(isoDate){
+    if (!isoDate) return '';
+    const d = new Date(isoDate + 'T00:00:00Z');
+    if (isNaN(d.getTime())) return '';
+    d.setUTCDate(d.getUTCDate() + 90);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function openStatusAssignModal(empIdOrNo, initTab){
+    const emps = Array.isArray(db().employees) ? db().employees : [];
+    const target = String(empIdOrNo || '').trim();
+    const cur = emps.find(e => String(e.id) === target || String(e.no) === target || String(e.emp_no) === target);
+    if (!cur) { toast(tr('Employee record not found.','تعذر العثور على الموظف.'), 'warn'); return; }
+
+    const P = window.MaxHRMRBAC ? window.MaxHRMRBAC.getPermissions() : { owner:false, admin:false };
+    const isAdmin = !!(P.owner || P.admin);
+    const depts = uniqSorted(emps.map(e => e.dept || e.project));
+    const teams = uniqSorted(emps.map(e => e.team));
+    const todayIso = new Date().toISOString().slice(0, 10);
+    let activeTab = initTab || 'status';
+
+    const ov = ensureModal();
+    const body = ov.querySelector('#mxNeBody');
+    const saveBtn = ov.querySelector('#mxNeSave');
+    ov.querySelector('#mxNeTitle').innerHTML = `🔄 ${esc(cur.en || cur.ar || ('#'+cur.no))} <span class="mx-ne-tag">#${esc(cur.no || '')}</span>`;
+    ov.querySelector('#mxNeHint').textContent = isAdmin
+      ? tr('Official HRMgr rule: applies directly as Owner/Admin & logs to activity_log.','قاعدة HRMgr الرسمية: تُطبّق مباشرة كمالك/مدير وتُسجّل في activity_log.')
+      : tr('Official HRMgr rule: sends Status Request to status_requests for Owner/Admin approval.','قاعدة HRMgr الرسمية: تُرسل كطلب اعتماد إلى status_requests لموافقة المالك/المدير.');
+
+    function renderModal(){
+      const tabs = `<div class="mx-sr-tabs">
+        <button type="button" class="mx-sr-tab${activeTab==='status'?' on':''}" data-srt="status">🔄 ${tr('Change Status','تغيير الحالة')}</button>
+        <button type="button" class="mx-sr-tab${activeTab==='assign'?' on':''}" data-srt="assign">📌 ${tr('Assignment & Hire','التعيين والنقل')}</button>
+      </div>`;
+
+      if (activeTab === 'status') {
+        const curSt = String(cur.status || 'Active');
+        saveBtn.style.display = '';
+        saveBtn.textContent = isAdmin ? ('💾 ' + tr('Apply Status','تطبيق الحالة')) : ('📤 ' + tr('Send Approval Request','إرسال طلب اعتماد'));
+        body.innerHTML = tabs + `
+          <div class="mx-ne-row">
+            <div class="mx-ne-fld">
+              <label>${tr('Current Status','الحالة الحالية')}</label>
+              <input value="${esc(curSt)}" disabled>
+            </div>
+            <div class="mx-ne-fld">
+              <label>${tr('New Status','الحالة الجديدة')}</label>
+              <select id="sr_new_st">
+                ${['Active','On leave','Resigned','Terminated'].map(s => `<option value="${s}"${curSt===s?' selected':''}>${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div id="sr_term_wrap" style="display:none">
+            <div class="mx-ne-row">
+              <div class="mx-ne-fld">
+                <label>${tr('Effective / Term Date','تاريخ الإنهاء / الاستقالة')}</label>
+                <input type="date" id="sr_term_dt" value="${esc(String(cur.term_date || cur.termDate || todayIso).slice(0,10))}">
+              </div>
+              <div class="mx-ne-fld">
+                <label>${tr('Auto Notice End (+90d HRMgr Rule)','نهاية الإشعار تلقائيًا (+90 يوم)')}</label>
+                <input type="date" id="sr_notice_end" readonly>
+              </div>
+            </div>
+          </div>
+          <div id="sr_rule_box"></div>
+          <div class="mx-ne-fld">
+            <label>${tr('Reason / Notes','السبب / ملاحظات')}</label>
+            <textarea id="sr_reason" placeholder="${tr('Example: Returned from annual leave / Resignation accepted','مثال: عاد من الإجازة السنوية / قبول الاستقالة')}"></textarea>
+          </div>`;
+
+        const sel = body.querySelector('#sr_new_st');
+        const termWrap = body.querySelector('#sr_term_wrap');
+        const termDt = body.querySelector('#sr_term_dt');
+        const noticeEl = body.querySelector('#sr_notice_end');
+        const ruleBox = body.querySelector('#sr_rule_box');
+
+        const syncRule = () => {
+          const st = sel.value;
+          const isExit = (st === 'Resigned' || st === 'Terminated');
+          termWrap.style.display = isExit ? '' : 'none';
+          if (isExit) {
+            noticeEl.value = addDays90(termDt.value);
+            ruleBox.innerHTML = `<div class="mx-sr-note bad">⚠️ ${tr('HRMgr rule: sets term_date, auto-calculates notice_end (+90 days), and clears early-release fields (er_state / er_date).','قاعدة HRMgr: يتم ضبط تاريخ الإنهاء، وحساب نهاية الإشعار تلقائيًا (+90 يوم)، ومسح حقول الإفراج المبكر.')}</div>`;
+            saveBtn.style.display = '';
+          } else if (st === 'Active') {
+            ruleBox.innerHTML = `<div class="mx-sr-note ok">✅ ${tr('HRMgr rule: clears term_date, notice_end, er_state & er_date and runs leave/term sync RPCs.','قاعدة HRMgr: يتم مسح تاريخ الإنهاء ونهاية الإشعار والإفراج المبكر وتشغيل مزامنة الإجازات/الإنهاء.')}</div>`;
+            saveBtn.style.display = '';
+          } else if (st === 'On leave') {
+            ruleBox.innerHTML = `<div class="mx-sr-note">🌴 ${tr('HRMgr rule: approved leave drives "On leave" automatically. Record it in Leave Requests for full sync.','قاعدة HRMgr: الإجازة المعتمدة تحدّث حالة "في إجازة" تلقائيًا — يُفضّل تسجيلها من شاشة الإجازات.')} <button type="button" class="mx47-act-btn edit" id="sr_go_leave" style="margin-inline-start:6px">+ ${tr('Submit Leave','تسجيل إجازة')}</button></div>`;
+            const gl = ruleBox.querySelector('#sr_go_leave');
+            if (gl) gl.onclick = () => { ov.classList.remove('open'); openLeaveEditor(); };
+            saveBtn.style.display = '';
+          } else {
+            ruleBox.innerHTML = '';
+          }
+        };
+        sel.onchange = syncRule;
+        termDt.oninput = syncRule;
+        syncRule();
+
+        saveBtn.onclick = async () => {
+          const st = sel.value;
+          const reason = body.querySelector('#sr_reason').value.trim();
+          const isExit = (st === 'Resigned' || st === 'Terminated');
+          const dt = isExit ? body.querySelector('#sr_term_dt').value : '';
+          if (isExit && !dt) { toast(tr('Effective date is required.','تاريخ الإنهاء/الاستقالة مطلوب.'), 'warn'); return; }
+          const ch = { status: st };
+          if (isExit) {
+            ch.term_date = dt;
+            ch.notice_end = addDays90(dt);
+            ch.er_state = '';
+            ch.er_date = '';
+          } else if (st === 'Active') {
+            ch.term_date = null;
+            ch.notice_end = null;
+            ch.er_state = null;
+            ch.er_date = null;
+          }
+          saveBtn.disabled = true;
+          try {
+            if (!isAdmin) {
+              const { user } = getAuth();
+              await sbWrite('status_requests', 'POST', {
+                emp_id: cur.id,
+                emp_label: `${cur.en || cur.ar || ''} (${cur.no || ''})`,
+                from_status: cur.status || '',
+                changes: ch,
+                requested_by_email: (user && user.email) || '',
+                status: 'Pending'
+              });
+              await logAct('edit', 'employee', `${cur.en || ''} (${cur.no || ''})`, `status change requested: ${cur.status || ''} → ${st}${reason ? ' | ' + reason : ''}`);
+              toast(tr('Status request sent for Owner/Admin approval.','تم إرسال طلب تغيير الحالة لاعتماد المالك/المدير.'), 'ok');
+            } else {
+              const patchPayload = { status: st };
+              if (isExit) {
+                if ('term_date' in cur) patchPayload.term_date = dt;
+                if ('notice_end' in cur) patchPayload.notice_end = addDays90(dt);
+                if ('er_state' in cur) patchPayload.er_state = '';
+                if ('er_date' in cur) patchPayload.er_date = null;
+              } else if (st === 'Active') {
+                if ('term_date' in cur) patchPayload.term_date = null;
+                if ('notice_end' in cur) patchPayload.notice_end = null;
+                if ('er_state' in cur) patchPayload.er_state = null;
+                if ('er_date' in cur) patchPayload.er_date = null;
+              }
+              await sbWrite('employees', 'PATCH', patchPayload, `id=eq.${encodeURIComponent(cur.id)}`);
+              try { if (st === 'Active') await sbRpc('apply_term_status', {}); } catch(_){}
+              await logAct('edit', 'employee', `${cur.en || ''} (${cur.no || ''})`, `status updated: ${cur.status || ''} → ${st}${reason ? ' | ' + reason : ''}`);
+              toast(tr('Employee status updated!','تم تحديث حالة الموظف بنجاح!'), 'ok');
+            }
+            ov.classList.remove('open');
+            await refreshAll();
+          } catch(err){
+            toast(tr('Could not update status: ','تعذّر تحديث الحالة: ') + (err && err.message || err), 'err');
+          } finally {
+            saveBtn.disabled = false;
+          }
+        };
+      } else {
+        // Assignment & Hire Rule (uses official HRMgr save_employee_revision_s RPC)
+        saveBtn.style.display = '';
+        saveBtn.textContent = '💾 ' + tr('Save Assignment','حفظ التعيين');
+        body.innerHTML = tabs + `
+          <div class="mx-sr-note ok">📌 ${tr('Uses official HRMgr save_employee_revision_s RPC to assign Employee No, Project/Dept, Team, and Hire Date.','يستخدم مسار HRMgr الرسمي save_employee_revision_s لتعيين الرقم الوظيفي، المشروع/القسم، الفريق، وتاريخ التعيين.')}</div>
+          <div class="mx-ne-row">
+            <div class="mx-ne-fld">
+              <label>${tr('Employee No (#ID)','الرقم الوظيفي')}</label>
+              <input id="sa_no" value="${esc(cur.no || cur.emp_no || '')}">
+            </div>
+            <div class="mx-ne-fld">
+              <label>${tr('Hire Date','تاريخ التعيين')}</label>
+              <input type="date" id="sa_hire" value="${esc(String(cur.hire_date || cur.hire || '').slice(0,10))}">
+            </div>
+          </div>
+          <div class="mx-ne-row">
+            <div class="mx-ne-fld">
+              <label>${tr('Project / Dept','المشروع / القسم')}</label>
+              <select id="sa_dept"><option value="">—</option>${depts.map(d => `<option value="${esc(d)}"${(cur.dept||cur.project)===d?' selected':''}>${esc(d)}</option>`).join('')}</select>
+            </div>
+            <div class="mx-ne-fld">
+              <label>${tr('Team','الفريق')}</label>
+              <select id="sa_team"><option value="">—</option>${teams.map(d => `<option value="${esc(d)}"${cur.team===d?' selected':''}>${esc(d)}</option>`).join('')}</select>
+            </div>
+          </div>
+          <div class="mx-ne-fld">
+            <label>${tr('Reason (Required)','سبب التعيين/النقل (مطلوب)')}</label>
+            <textarea id="sa_reason" placeholder="${tr('Example: Assigned to KGOC project / New hire onboarding','مثال: نقل إلى مشروع KGOC / تعيين جديد')}"></textarea>
+          </div>`;
+
+        saveBtn.onclick = async () => {
+          const newNo = body.querySelector('#sa_no').value.trim();
+          const newHire = body.querySelector('#sa_hire').value.trim();
+          const newDept = body.querySelector('#sa_dept').value;
+          const newTeam = body.querySelector('#sa_team').value;
+          const reason = body.querySelector('#sa_reason').value.trim();
+          if (!reason) { toast(tr('Reason is required for HRMgr audit log.','سبب التعديل مطلوب لسجل التدقيق الرسمي.'), 'warn'); return; }
+          if (newNo && newNo !== String(cur.no || '') && emps.some(e => e.id !== cur.id && String(e.no || '').trim() === newNo)) {
+            toast(tr('Employee No already exists!','الرقم الوظيفي مستخدم بالفعل!'), 'warn'); return;
+          }
+          const fields = {};
+          const curHire = String(cur.hire_date || cur.hire || '').slice(0,10);
+          if (newHire !== curHire) fields.hire_date = newHire || null;
+          const deptChanged = newDept !== String(cur.dept || cur.project || '');
+          const teamChanged = newTeam !== String(cur.team || '');
+          const noChanged = newNo && newNo !== String(cur.no || '');
+          if (!Object.keys(fields).length && !deptChanged && !teamChanged && !noChanged) {
+            toast(tr('No changes to save.','لا توجد تغييرات للحفظ.'), 'info'); return;
+          }
+          saveBtn.disabled = true;
+          try {
+            await sbRpc('save_employee_revision_s', {
+              p_emp: cur.id,
+              p_fields: fields,
+              p_new_no: noChanged ? newNo : null,
+              p_dept: deptChanged ? (newDept || null) : null,
+              p_team: teamChanged ? (newTeam || null) : null,
+              p_reason: reason,
+              p_expected_at: cur.updated_at || null
+            });
+            await logAct('edit', 'employee', `${cur.en || ''} (${newNo || cur.no || ''})`, `assignment updated: ${reason}`);
+            toast(tr('Assignment saved via HRMgr RPC!','تم حفظ التعيين عبر مسار HRMgr الرسمي!'), 'ok');
+            ov.classList.remove('open');
+            await refreshAll();
+          } catch(err){
+            toast(tr('Assignment failed: ','فشل حفظ التعيين: ') + (err && err.message || err), 'err');
+          } finally {
+            saveBtn.disabled = false;
+          }
+        };
+      }
+
+      body.querySelectorAll('[data-srt]').forEach(tb => {
+        tb.onclick = () => { activeTab = tb.getAttribute('data-srt'); renderModal(); };
+      });
+    }
+
+    renderModal();
+    ov.classList.add('open');
+  }
+
+  window.MaxHRMNativeEdit = { handlers: Object.keys(HANDLERS), open:(s)=> HANDLERS[s]?.open(), openEmp: openEmpQuick, openFleet: openFleetEditor, openStatus: openStatusAssignModal };
 })();
 </script>
 
@@ -18164,7 +18477,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.87] handled by MutationObserver directly below */
+  /* [v4.88] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -21079,7 +21392,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '4.87',
+      version: '4.88',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -21452,7 +21765,7 @@ html[data-theme="dark"] .mx47-st-term {
         : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
       bodyHtml =
         '<div class="mx-own-grid">'
-        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.87</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.88</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
         + '</div>'
@@ -21562,7 +21875,7 @@ html[data-theme="dark"] .mx47-st-term {
 </script>
 
 <style id="maxhrmFinalMobileScrollV481CSS">
-/* v4.87: Final-cascade lock for smooth iOS/Android drawer scrolling */
+/* v4.88: Final-cascade lock for smooth iOS/Android drawer scrolling */
 @media (max-width: 900px){
   html body #side{
     position:fixed !important;
