@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.90] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.92] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.90] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.92] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.90 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.92 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.90 contrast & native control alignment --- */
+/* --- v4.92 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.90: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.92: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.90 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.92 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.90 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.92 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.90 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.92 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.90 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.92 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.90 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.92 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.90 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.92 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6914,9 +6914,12 @@ html[data-theme="dark"] #mxExcelHubBtn { color: #34d399; }
 html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 .mx-xl-tpl button:hover { background: rgba(16,185,129,.25); }
 .mx-xl-drop {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   border: 2px dashed var(--line-strong);
   border-radius: var(--mx-r-card, 12px);
-  padding: 20px;
+  padding: 22px 16px;
   text-align: center;
   background: var(--card-alt);
   cursor: pointer;
@@ -6989,7 +6992,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.90 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.92 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7104,7 +7107,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v4.90: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v4.92: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7217,7 +7220,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmRedesignPolishV478CSS">
-/* v4.90: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
+/* v4.92: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
 @media (min-width: 901px){
   #topbar #cmdOpen{display:none !important}
 }
@@ -7229,7 +7232,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmQuietPrecisionV479CSS">
-/* v4.90: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
+/* v4.92: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
 :root{
   --qp-bg:#f4f6f8;
   --qp-card:#ffffff;
@@ -7411,7 +7414,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="maxhrmMobileScrollFixV480CSS">
-/* v4.90: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
+/* v4.92: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
 @media (max-width: 900px){
   #side{
     position:fixed !important;
@@ -7465,7 +7468,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="mxHousingFiltersV485CSS">
-/* Accommodation Search & Multi-Filters (v4.90) */
+/* Accommodation Search & Multi-Filters (v4.92) */
 .mx-hf-panel {
   background: var(--card);
   border: 1px solid var(--line);
@@ -7934,6 +7937,92 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   .mx-sx-lbl { width: 100%; }
 }
 </style>
+
+<style id="mxTeamBuilderV491CSS">
+.mx-tb-ov {
+  position: fixed; inset: 0; z-index: 99999;
+  background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(5px);
+  display: none; align-items: center; justify-content: center; padding: 12px;
+}
+.mx-tb-ov.open { display: flex; }
+.mx-tb-shell {
+  width: min(1180px, 100%); max-height: 92vh;
+  background: var(--bg, #0b1220); color: var(--text, #e2e8f0);
+  border: 1px solid var(--line); border-radius: 18px;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+}
+.mx-tb-hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.mx-tb-hd h2 { margin: 0; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.mx-tb-pill {
+  font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card-alt);
+}
+.mx-tb-pill.ok { color: #10b981; border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.12); }
+.mx-tb-pill.warn { color: #f59e0b; border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.12); }
+.mx-tb-pill.bad { color: #ef4444; border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.12); }
+.mx-tb-body {
+  display: grid; grid-template-columns: 1fr 330px; gap: 14px;
+  padding: 14px 16px; overflow: auto; flex: 1;
+}
+.mx-tb-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 14px; margin-bottom: 12px;
+}
+.mx-tb-card h3 { margin: 0 0 10px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mx-tb-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 9px; }
+.mx-tb-fld { display: flex; flex-direction: column; gap: 4px; }
+.mx-tb-fld label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.mx-tb-inp, .mx-tb-sel {
+  height: 36px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--card-alt); color: var(--text); font-family: inherit;
+  font-size: 12.6px; padding: 0 9px; box-sizing: border-box; outline: none;
+}
+.mx-tb-inp:focus, .mx-tb-sel:focus { border-color: var(--mx-nav-accent, #2563eb); }
+.mx-tb-roles { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.mx-tb-rchip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11.8px; font-weight: 700;
+  padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-alt);
+}
+.mx-tb-rchip.ok { border-color: rgba(16,185,129,.45); color: #10b981; }
+.mx-tb-rchip.warn { border-color: rgba(245,158,11,.45); color: #f59e0b; }
+.mx-tb-grp {
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  background: var(--card-alt); margin-bottom: 10px;
+}
+.mx-tb-mem {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 7px 9px; border-radius: 9px; background: var(--card); border: 1px solid var(--line);
+  margin-top: 6px; font-size: 12.2px;
+}
+.mx-tb-mem.conflict { border-color: rgba(239,68,68,.55); background: rgba(239,68,68,.06); }
+.mx-tb-btn {
+  height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card-alt); color: var(--text); font-family: inherit;
+  font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.mx-tb-btn:hover { filter: brightness(1.08); }
+.mx-tb-btn.pri { background: var(--mx-nav-accent, #2563eb); border-color: transparent; color: #fff; }
+.mx-tb-btn.ok { background: #10b981; border-color: transparent; color: #fff; }
+.mx-tb-btn.bad { color: #ef4444; border-color: rgba(239,68,68,.4); background: rgba(239,68,68,.08); }
+.mx-tb-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 10px 16px; background: var(--card); border-top: 1px solid var(--line);
+}
+.mx-tb-tree { font-size: 12.2px; line-height: 1.7; padding: 6px 0; }
+.mx-tb-tree-sub { padding-inline-start: 16px; border-inline-start: 2px solid var(--line); margin-inline-start: 6px; }
+.mx-tb-tbl { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+.mx-tb-tbl th, .mx-tb-tbl td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: start; }
+.mx-tb-launch-bar {
+  display: inline-flex; align-items: center; gap: 6px; margin-inline-start: 8px;
+}
+@media (max-width: 860px) {
+  .mx-tb-body { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -8023,7 +8112,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.90</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.92</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -10094,7 +10183,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.90] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.92] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -12001,7 +12090,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   }
 
   function animateTicker(el){
-    // Disabled permanently in v4.90: KPI numbers always display exact live values immediately
+    // Disabled permanently in v4.92: KPI numbers always display exact live values immediately
     return;
     if(REDUCED) return;
     const current = (el.textContent || '').trim();
@@ -12062,7 +12151,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
     });
 
     // Number Tickers
-    // v4.90: plain exact KPI numbers (no ticker rewrite)
+    // v4.92: plain exact KPI numbers (no ticker rewrite)
   }
 
   // --- 3. Subtle Spotlight mouse tracking on KPI cards ---
@@ -12381,7 +12470,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   // 1. NumberFlow-style Rolling Digit Reels
   // =========================================================
   function buildNumberFlow(el){
-    // Disabled permanently in v4.90: prevents 0123456789 strip race with animateTicker
+    // Disabled permanently in v4.92: prevents 0123456789 strip race with animateTicker
     return;
     if(el.dataset.nfDone) return;
     const raw = (el.textContent || '').trim();
@@ -12565,7 +12654,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   function enhance(){
     const content = document.getElementById('content');
     if(!content) return;
-    // v4.90: plain exact KPI numbers (no rolling 0123456789 digit strips)
+    // v4.92: plain exact KPI numbers (no rolling 0123456789 digit strips)
     decorateTremorBars(content);
   }
 
@@ -12626,7 +12715,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.90V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.90V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.92V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.92V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -13390,7 +13479,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.90] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.92] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -16608,7 +16697,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.90';
+  const CURRENT_VERSION = '4.92';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -18254,7 +18343,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
     }, 50);
   }
   
-  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v4.90) ----------
+  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v4.92) ----------
   function addDays90(isoDate){
     if (!isoDate) return '';
     const d = new Date(isoDate + 'T00:00:00Z');
@@ -18620,7 +18709,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.90] handled by MutationObserver directly below */
+  /* [v4.92] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -21540,7 +21629,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '4.90',
+      version: '4.92',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -21913,7 +22002,7 @@ html[data-theme="dark"] .mx47-st-term {
         : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
       bodyHtml =
         '<div class="mx-own-grid">'
-        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.90</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.92</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
         + '</div>'
@@ -22023,7 +22112,7 @@ html[data-theme="dark"] .mx47-st-term {
 </script>
 
 <style id="maxhrmFinalMobileScrollV481CSS">
-/* v4.90: Final-cascade lock for smooth iOS/Android drawer scrolling */
+/* v4.92: Final-cascade lock for smooth iOS/Android drawer scrolling */
 @media (max-width: 900px){
   html body #side{
     position:fixed !important;
@@ -22453,6 +22542,384 @@ html[data-theme="dark"] .mx47-st-term {
         setTimeout(injectBar, 80);
       }
     });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+<script id="mxTeamBuilderV491JS">
+(function(){
+  'use strict';
+  if (window.__mxTeamBuilderV491) return;
+  window.__mxTeamBuilderV491 = true;
+
+  const LS_KEY = 'maxhrm_team_assignments_v1';
+  const isAr = () => document.documentElement.getAttribute('dir') === 'rtl';
+  const tr = (en, ar) => isAr() ? ar : en;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toast = (m, t) => { try { if (window.MaxHRMToast) window.MaxHRMToast(m, t); else alert(m); } catch(_){ alert(m); } };
+  const getEmps = () => {
+    const db = window.__MAXHRM_LIVE_DB__ || {};
+    const st = window.__MAXHRM_STATE__ || {};
+    return (Array.isArray(st.employees) && st.employees.length) ? st.employees : (Array.isArray(db.employees) ? db.employees : []);
+  };
+  const getTasks = () => {
+    const db = window.__MAXHRM_LIVE_DB__ || {};
+    const st = window.__MAXHRM_STATE__ || {};
+    return (Array.isArray(st.tasks) && st.tasks.length) ? st.tasks : (Array.isArray(db.tasks) ? db.tasks : []);
+  };
+  const empLabel = e => e ? `${e.en || e.name || e.ar || ('#'+e.no)} (#${e.no || ''})` : '—';
+  const empStatusKey = e => {
+    const s = String((e && e.status) || 'Active').toLowerCase();
+    if (/leave/.test(s)) return 'leave';
+    if (/resign|termin|exit|inact/.test(s)) return 'exit';
+    return 'ok';
+  };
+  const loadSaved = () => { try { const a = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(_){ return []; } };
+  const writeSaved = arr => { try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch(_){} };
+
+  let draft = null;
+  let dirty = false;
+
+  function freshDraft(seed){
+    const today = new Date().toISOString().slice(0,10);
+    return Object.assign({
+      id: 'tm_' + Date.now(),
+      status: 'draft',
+      project: '',
+      taskName: '',
+      location: '',
+      startDate: today,
+      endDate: today,
+      primaryLeader: '',
+      driver: '',
+      roles: [
+        { name: 'Driver', required: 1 },
+        { name: 'Welder', required: 2 },
+        { name: 'Electrician', required: 1 },
+        { name: 'Helper', required: 2 }
+      ],
+      groups: [
+        { id: 'g1', name: 'Group A', leader: '', members: [] }
+      ]
+    }, seed || {});
+  }
+
+  function findEmp(idOrNo){
+    const t = String(idOrNo || '').trim();
+    if (!t) return null;
+    return getEmps().find(e => String(e.id) === t || String(e.no) === t) || null;
+  }
+
+  function empOptionsHtml(selectedId){
+    const emps = getEmps();
+    return `<option value="">${tr('— Select —','— اختر —')}</option>` + emps.map(e => {
+      const sk = empStatusKey(e);
+      const tag = sk === 'leave' ? tr(' [On leave]',' [إجازة]') : (sk === 'exit' ? tr(' [Inactive]',' [غير نشط]') : '');
+      const val = String(e.id || e.no);
+      return `<option value="${esc(val)}"${String(selectedId)===val?' selected':''}>${esc(empLabel(e) + tag)}</option>`;
+    }).join('');
+  }
+
+  function analyzeDraft(d){
+    const assignedCounts = {};
+    const seen = new Map();
+    const conflicts = [];
+    const warnings = [];
+    const register = (id, roleName, loc) => {
+      if (!id) return;
+      assignedCounts[roleName] = (assignedCounts[roleName] || 0) + 1;
+      if (seen.has(id)) {
+        const emp = findEmp(id);
+        conflicts.push(`${tr('Duplicate','تكرار')}: ${empLabel(emp)} (${seen.get(id)} & ${loc})`);
+      } else {
+        seen.set(id, loc);
+      }
+      const emp = findEmp(id);
+      if (emp) {
+        const sk = empStatusKey(emp);
+        if (sk === 'leave') warnings.push(`${tr('On leave','في إجازة')}: ${empLabel(emp)} (${loc})`);
+        if (sk === 'exit') conflicts.push(`${tr('Inactive/Exit','غير نشط')}: ${empLabel(emp)} (${loc})`);
+      }
+    };
+
+    if (!d.primaryLeader) warnings.push(tr('Primary Team Leader is not selected yet.','لم يتم تعيين قائد الفريق الأساسي بعد.'));
+    if (!d.driver) warnings.push(tr('No Driver assigned for this task yet.','لم يتم تعيين سائق للمهمة بعد.'));
+    register(d.driver, 'Driver', tr('Driver','السائق'));
+
+    d.groups.forEach(g => {
+      if (!g.leader) warnings.push(`${tr('Sub-group has no leader','مجموعة بدون قائد')}: ${g.name}`);
+      (g.members || []).forEach(m => {
+        register(m.empId, m.role || 'Helper', g.name);
+      });
+    });
+
+    const roleRows = d.roles.map(r => {
+      const asg = assignedCounts[r.name] || 0;
+      const rem = Math.max(0, Number(r.required || 0) - asg);
+      if (rem > 0) warnings.push(`${tr('Shortfall','نقص')}: ${rem} ${r.name}`);
+      return { name: r.name, required: Number(r.required || 0), assigned: asg, remaining: rem };
+    });
+
+    const ready = conflicts.length === 0 && warnings.length === 0;
+    return { roleRows, conflicts, warnings, seen, ready, totalAssigned: seen.size };
+  }
+
+  function ensureModal(){
+    let ov = document.getElementById('mxTbOv');
+    if (ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'mxTbOv';
+    ov.className = 'mx-tb-ov';
+    ov.innerHTML = `<div class="mx-tb-shell" id="mxTbShell"></div>`;
+    document.body.appendChild(ov);
+    return ov;
+  }
+
+  function renderModal(){
+    const ov = ensureModal();
+    const sh = ov.querySelector('#mxTbShell');
+    const analysis = analyzeDraft(draft);
+    const primEmp = findEmp(draft.primaryLeader);
+    const drvEmp = findEmp(draft.driver);
+    const statusCls = analysis.conflicts.length ? 'bad' : (analysis.ready ? 'ok' : 'warn');
+    const statusTxt = analysis.conflicts.length ? tr('Conflicts Found','يوجد تعارض') : (analysis.ready ? tr('Ready to Confirm','جاهز للتأكيد') : tr('Incomplete','غير مكتمل'));
+    const tasks = getTasks();
+    const savedList = loadSaved();
+
+    sh.innerHTML = `
+      <div class="mx-tb-hd">
+        <h2>👥 ${tr('Task Team Assignment','تعيين فريق المهمة')} <span class="mx-tb-pill ${statusCls}">${statusTxt}</span></h2>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${savedList.length ? `<select class="mx-tb-sel" id="tbLoadSaved" style="height:32px"><option value="">${tr(`Saved Teams (${savedList.length})`,`الفرق المحفوظة (${savedList.length})`)}</option>${savedList.map(x => `<option value="${esc(x.id)}">${esc(x.taskName || x.project || x.id)} [${esc(x.status)}]</option>`).join('')}</select>` : ''}
+          <button type="button" class="mx-tb-btn" id="tbCloseBtn">✕</button>
+        </div>
+      </div>
+
+      <div class="mx-tb-body">
+        <div>
+          <div class="mx-tb-card">
+            <h3>📋 ${tr('Project & Task Details','بيانات المشروع والمهمة')}</h3>
+            <div class="mx-tb-grid2">
+              <div class="mx-tb-fld"><label>${tr('Link Existing Task','ربط مهمة موجودة')}</label>
+                <select class="mx-tb-sel" id="tbTaskPick"><option value="">${tr('— Custom / New —','— مخصّص / جديد —')}</option>${tasks.map(tk => `<option value="${esc(tk.id||tk.title)}">${esc(tk.title || tk.name || tk.id)}</option>`).join('')}</select>
+              </div>
+              <div class="mx-tb-fld"><label>${tr('Project Name','اسم المشروع')}</label><input class="mx-tb-inp" id="tbProject" value="${esc(draft.project)}" placeholder="KGOC / FAB"></div>
+              <div class="mx-tb-fld"><label>${tr('Task Name','اسم المهمة')}</label><input class="mx-tb-inp" id="tbTaskName" value="${esc(draft.taskName)}" placeholder="${tr('Pipeline Welding','أعمال لحام')}"></div>
+              <div class="mx-tb-fld"><label>${tr('Location','الموقع')}</label><input class="mx-tb-inp" id="tbLoc" value="${esc(draft.location)}" placeholder="${tr('Shuaiba Site','موقع الشعيبة')}"></div>
+              <div class="mx-tb-fld"><label>${tr('Start Date','تاريخ البدء')}</label><input type="date" class="mx-tb-inp" id="tbStart" value="${esc(draft.startDate)}"></div>
+              <div class="mx-tb-fld"><label>${tr('End Date','تاريخ الانتهاء')}</label><input type="date" class="mx-tb-inp" id="tbEnd" value="${esc(draft.endDate)}"></div>
+            </div>
+            <div class="mx-tb-roles">
+              ${analysis.roleRows.map((r, ri) => `<span class="mx-tb-rchip ${r.remaining===0?'ok':'warn'}">${esc(r.name)}: ${r.assigned}/${r.required} <button type="button" data-tb-rinc="${ri}" style="border:0;background:none;color:inherit;cursor:pointer;font-weight:900">+</button><button type="button" data-tb-rdec="${ri}" style="border:0;background:none;color:inherit;cursor:pointer;font-weight:900">−</button></span>`).join('')}
+              <button type="button" class="mx-tb-btn" id="tbAddRole" style="height:26px;font-size:11px">+ ${tr('Role','وظيفة')}</button>
+            </div>
+          </div>
+
+          <div class="mx-tb-card">
+            <h3>🧭 ${tr('Core Leadership & Driver','القيادة والنقل الأساسي')}</h3>
+            <div class="mx-tb-grid2">
+              <div class="mx-tb-fld"><label>${tr('Primary Team Leader','قائد الفريق الأساسي')}</label><select class="mx-tb-sel" id="tbPrimLead">${empOptionsHtml(draft.primaryLeader)}</select></div>
+              <div class="mx-tb-fld"><label>${tr('Assigned Driver','السائق المعيّن')}</label><select class="mx-tb-sel" id="tbDriver">${empOptionsHtml(draft.driver)}</select></div>
+            </div>
+          </div>
+
+          <div class="mx-tb-card">
+            <h3>
+              <span>🧩 ${tr('Sub-Groups & Members','المجموعات الفرعية والأعضاء')} (${draft.groups.length})</span>
+              <button type="button" class="mx-tb-btn pri" id="tbAddGrp">+ ${tr('Add Sub-Group','إضافة مجموعة فرعية')}</button>
+            </h3>
+            ${draft.groups.map((g, gi) => `
+              <div class="mx-tb-grp">
+                <div class="mx-tb-grid2">
+                  <div class="mx-tb-fld"><label>${tr('Group Name','اسم المجموعة')}</label><input class="mx-tb-inp" data-tb-gname="${gi}" value="${esc(g.name)}"></div>
+                  <div class="mx-tb-fld"><label>${tr('Sub-Group Leader','قائد المجموعة')}</label><select class="mx-tb-sel" data-tb-glead="${gi}">${empOptionsHtml(g.leader)}</select></div>
+                  <div class="mx-tb-fld"><label>${tr('Reports To (Auto)','التبعية التنظيمية (تلقائي)')}</label><input class="mx-tb-inp" value="${esc(primEmp ? empLabel(primEmp) : tr('Select Primary Leader first','اختر القائد الأساسي أولًا'))}" readonly></div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+                  <select class="mx-tb-sel" data-tb-mrole="${gi}" style="height:32px">${draft.roles.filter(r => r.name !== 'Driver').map(r => `<option value="${esc(r.name)}">${esc(r.name)}</option>`).join('')}</select>
+                  <select class="mx-tb-sel" data-tb-memp="${gi}" style="height:32px;flex:1;min-width:180px">${empOptionsHtml('')}</select>
+                  <button type="button" class="mx-tb-btn ok" data-tb-madd="${gi}">+ ${tr('Add Member','إضافة عضو')}</button>
+                  ${draft.groups.length > 1 ? `<button type="button" class="mx-tb-btn bad" data-tb-gdel="${gi}">${tr('Remove Group','حذف المجموعة')}</button>` : ''}
+                </div>
+                <div>
+                  ${(g.members || []).map((m, mi) => {
+                    const e = findEmp(m.empId);
+                    const sk = e ? empStatusKey(e) : 'ok';
+                    const bad = sk === 'exit' || analysis.conflicts.some(c => e && c.includes(e.no));
+                    return `<div class="mx-tb-mem${bad?' conflict':''}">
+                      <span><b>${esc(empLabel(e))}</b> · <span class="mx-tb-pill">${esc(m.role)}</span> ${sk==='leave'?`<span class="mx-tb-pill warn">${tr('On leave','إجازة')}</span>`:sk==='exit'?`<span class="mx-tb-pill bad">${tr('Inactive','غير نشط')}</span>`:`<span class="mx-tb-pill ok">${tr('Available','متاح')}</span>`}</span>
+                      <button type="button" class="mx-tb-btn bad" style="height:26px;font-size:11px" data-tb-mdel="${gi}:${mi}">✕ ${tr('Remove','إزالة')}</button>
+                    </div>`;
+                  }).join('') || `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${tr('No members assigned yet.','لا يوجد أعضاء مضافون بعد.')}</div>`}
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="mx-tb-card">
+            <h3>🌳 ${tr('Team Hierarchy','هيكل الفريق')}</h3>
+            <div class="mx-tb-tree">
+              <div><b>👑 ${tr('Primary Leader','القائد الأساسي')}:</b> ${esc(primEmp ? empLabel(primEmp) : '—')}</div>
+              <div class="mx-tb-tree-sub">
+                <div><b>🚐 ${tr('Driver','السائق')}:</b> ${esc(drvEmp ? empLabel(drvEmp) : '—')}</div>
+                ${draft.groups.map(g => {
+                  const gl = findEmp(g.leader);
+                  return `<div><b>📁 ${esc(g.name)}</b> (${(g.members||[]).length})<div class="mx-tb-tree-sub"><b>👤 ${tr('Leader','قائد')}:</b> ${esc(gl ? empLabel(gl) : '—')}</div></div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="mx-tb-card">
+            <h3>📊 ${tr('Roles Assigned vs Required','الوظائف المعيّنة والمتبقية')}</h3>
+            <table class="mx-tb-tbl">
+              <thead><tr><th>${tr('Role','الوظيفة')}</th><th>${tr('Req','المطلوب')}</th><th>${tr('Asg','المعيّن')}</th><th>${tr('Rem','المتبقي')}</th></tr></thead>
+              <tbody>
+                ${analysis.roleRows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${r.required}</td><td>${r.assigned}</td><td style="color:${r.remaining?'#f59e0b':'#10b981'};font-weight:700">${r.remaining}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mx-tb-card">
+            <h3>⚠️ ${tr('Alerts & Conflicts','التنبيهات والتعارضات')} (${analysis.conflicts.length + analysis.warnings.length})</h3>
+            ${analysis.conflicts.map(c => `<div style="font-size:11.8px;color:#ef4444;margin-bottom:4px">⛔ ${esc(c)}</div>`).join('')}
+            ${analysis.warnings.map(w => `<div style="font-size:11.8px;color:#f59e0b;margin-bottom:4px">⚠️ ${esc(w)}</div>`).join('')}
+            ${(!analysis.conflicts.length && !analysis.warnings.length) ? `<div style="font-size:12px;color:#10b981">✅ ${tr('All checks passed. Team is ready to confirm!','جميع الفحوصات سليمة. الفريق جاهز للتأكيد!')}</div>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-tb-foot">
+        <span style="font-size:12px;color:var(--muted)">${tr(`Unique members assigned: ${analysis.totalAssigned}`,`إجمالي الأفراد المعيّنين: ${analysis.totalAssigned}`)}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="mx-tb-btn" id="tbCancelBtn">${tr('Cancel','إلغاء')}</button>
+          <button type="button" class="mx-tb-btn" id="tbDraftBtn">💾 ${tr('Save Draft','حفظ كمسودة')}</button>
+          <button type="button" class="mx-tb-btn ok" id="tbConfirmBtn">✅ ${tr('Save & Confirm','حفظ وتأكيد التعيين')}</button>
+        </div>
+      </div>`;
+
+    // Bindings
+    const bindInput = (id, key) => { const el = sh.querySelector(id); if (el) el.oninput = () => { draft[key] = el.value; dirty = true; }; };
+    bindInput('#tbProject', 'project');
+    bindInput('#tbTaskName', 'taskName');
+    bindInput('#tbLoc', 'location');
+    bindInput('#tbStart', 'startDate');
+    bindInput('#tbEnd', 'endDate');
+
+    const tp = sh.querySelector('#tbTaskPick');
+    if (tp) tp.onchange = () => {
+      const tk = tasks.find(x => String(x.id||x.title) === tp.value);
+      if (tk) { draft.taskName = tk.title || tk.name || ''; draft.project = tk.project || draft.project; dirty = true; renderModal(); }
+    };
+    const pl = sh.querySelector('#tbPrimLead');
+    if (pl) pl.onchange = () => { draft.primaryLeader = pl.value; dirty = true; renderModal(); };
+    const dr = sh.querySelector('#tbDriver');
+    if (dr) dr.onchange = () => { draft.driver = dr.value; dirty = true; renderModal(); };
+
+    sh.querySelectorAll('[data-tb-rinc]').forEach(b => b.onclick = () => { draft.roles[Number(b.dataset.tbRinc)].required++; dirty = true; renderModal(); });
+    sh.querySelectorAll('[data-tb-rdec]').forEach(b => b.onclick = () => { const r = draft.roles[Number(b.dataset.tbRdec)]; r.required = Math.max(0, r.required - 1); dirty = true; renderModal(); });
+    const ar = sh.querySelector('#tbAddRole');
+    if (ar) ar.onclick = () => {
+      const nm = prompt(tr('New role name:','اسم الوظيفة الجديدة:'));
+      if (nm && nm.trim()) { draft.roles.push({ name: nm.trim(), required: 1 }); dirty = true; renderModal(); }
+    };
+
+    const ag = sh.querySelector('#tbAddGrp');
+    if (ag) ag.onclick = () => {
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      draft.groups.push({ id: 'g_' + Date.now(), name: `Group ${letters[draft.groups.length % 26]}`, leader: '', members: [] });
+      dirty = true; renderModal();
+    };
+    sh.querySelectorAll('[data-tb-gname]').forEach(inp => inp.onchange = () => { draft.groups[Number(inp.dataset.tbGname)].name = inp.value; dirty = true; renderModal(); });
+    sh.querySelectorAll('[data-tb-glead]').forEach(sel => sel.onchange = () => { draft.groups[Number(sel.dataset.tbGlead)].leader = sel.value; dirty = true; renderModal(); });
+    sh.querySelectorAll('[data-tb-gdel]').forEach(b => b.onclick = () => { draft.groups.splice(Number(b.dataset.tbGdel), 1); dirty = true; renderModal(); });
+    sh.querySelectorAll('[data-tb-madd]').forEach(b => b.onclick = () => {
+      const gi = Number(b.dataset.tbMadd);
+      const roleSel = sh.querySelector(`[data-tb-mrole="${gi}"]`);
+      const empSel = sh.querySelector(`[data-tb-memp="${gi}"]`);
+      const empId = empSel ? empSel.value : '';
+      if (!empId) { toast(tr('Select an employee first.','اختر موظفًا أولًا.'), 'warn'); return; }
+      if (analysis.seen.has(empId)) { toast(tr('This employee is already assigned in this team.','هذا الموظف مضاف بالفعل في هذا الفريق.'), 'warn'); return; }
+      draft.groups[gi].members.push({ empId, role: roleSel ? roleSel.value : 'Helper' });
+      dirty = true; renderModal();
+    });
+    sh.querySelectorAll('[data-tb-mdel]').forEach(b => b.onclick = () => {
+      const [gi, mi] = b.dataset.tbMdel.split(':').map(Number);
+      draft.groups[gi].members.splice(mi, 1); dirty = true; renderModal();
+    });
+
+    const ls = sh.querySelector('#tbLoadSaved');
+    if (ls) ls.onchange = () => {
+      const found = loadSaved().find(x => x.id === ls.value);
+      if (found) { draft = JSON.parse(JSON.stringify(found)); dirty = false; renderModal(); }
+    };
+
+    const closeSafe = () => {
+      if (dirty && !confirm(tr('Discard unsaved team changes?','هل تريد تجاهل التغييرات غير المحفوظة؟'))) return;
+      ov.classList.remove('open');
+    };
+    sh.querySelector('#tbCloseBtn').onclick = closeSafe;
+    sh.querySelector('#tbCancelBtn').onclick = closeSafe;
+
+    const persist = (newStatus) => {
+      draft.status = newStatus;
+      draft.updatedAt = new Date().toISOString();
+      const all = loadSaved().filter(x => x.id !== draft.id);
+      all.unshift(JSON.parse(JSON.stringify(draft)));
+      writeSaved(all);
+      dirty = false;
+    };
+
+    sh.querySelector('#tbDraftBtn').onclick = () => {
+      persist('draft');
+      toast(tr('Team draft saved!','تم حفظ مسودة الفريق!'), 'ok');
+      renderModal();
+    };
+    sh.querySelector('#tbConfirmBtn').onclick = () => {
+      if (!analysis.ready) {
+        if (!confirm(tr(`Team has ${analysis.conflicts.length} conflict(s) and ${analysis.warnings.length} alert(s). Confirm anyway?`,`يوجد ${analysis.conflicts.length} تعارض و ${analysis.warnings.length} تنبيه. هل تريد التأكيد رغم ذلك؟`))) return;
+      }
+      persist('confirmed');
+      toast(tr('Task team assignment confirmed!','تم حفظ وتأكيد تشكيل الفريق للمهمة!'), 'ok');
+      ov.classList.remove('open');
+    };
+  }
+
+  window.MaxHRMOpenTeamBuilder = function(seed){
+    draft = freshDraft(seed);
+    dirty = false;
+    renderModal();
+    ensureModal().classList.add('open');
+  };
+
+  function injectLauncher(){
+    const bar = document.getElementById('mxSxBar');
+    if (!bar) return;
+    if (bar.querySelector('#mxTbOpenBtn')) return;
+    const scr = bar.dataset.scr || '';
+    if (scr !== 'tasks' && scr !== 'org') return;
+    const btnWrap = bar.querySelector('.mx-sx-btns');
+    if (!btnWrap) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'mxTbOpenBtn';
+    btn.className = 'mx-sx-btn';
+    btn.style.borderColor = 'rgba(37,99,235,0.45)';
+    btn.style.background = 'rgba(37,99,235,0.14)';
+    btn.style.color = '#60a5fa';
+    btn.innerHTML = '👥 ' + tr('Assign Team','تعيين فريق');
+    btn.onclick = () => window.MaxHRMOpenTeamBuilder();
+    btnWrap.insertBefore(btn, btnWrap.firstChild);
+  }
+
+  function boot(){
+    injectLauncher();
+    const content = document.getElementById('content');
+    if (content) new MutationObserver(() => setTimeout(injectLauncher, 60)).observe(content, { childList: true, subtree: false });
+    document.addEventListener('click', ev => { if (ev.target && ev.target.closest && ev.target.closest('[data-go]')) setTimeout(injectLauncher, 120); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
