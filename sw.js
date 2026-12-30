@@ -1,5 +1,5 @@
-const CACHE_NAME = 'maxhrm-shell-v4.81';
-const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './hxm-icon.svg', './config.js', './hxm-bridge.jpg', './xlsx.full.min.js', './acc-template.xlsx',
+const CACHE_NAME = 'maxhrm-shell-v4.82';
+const SHELL_ASSETS = ['./', './manifest.webmanifest', './hxm-icon.svg', './config.js', './hxm-bridge.jpg', './xlsx.full.min.js', './acc-template.xlsx',
   './manpower-leaves.xlsx',
   './timesheet.xlsx',
   './accommodation.xlsx',
@@ -36,16 +36,29 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Always bypass HTTP cache for HTML navigations & index.html
+  // Safe navigation fetch: avoids ERR_FAILED on Cloudflare Pages /index.html -> / redirects
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
+    const cleanUrl = url.pathname.endsWith('/index.html')
+      ? (url.origin + url.pathname.replace(/\/index\.html$/, '/') + url.search)
+      : req.url;
     event.respondWith(
-      fetch(new Request(req.url, { cache: 'no-store', credentials: 'same-origin' })).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put('./index.html', copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => caches.match('./index.html'))
+      fetch(cleanUrl, { cache: 'no-store', redirect: 'follow', credentials: 'same-origin' })
+        .then(res => {
+          if (res && res.ok && !res.redirected) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put('./', copy)).catch(() => {});
+          }
+          // Chromium rejects redirected responses for navigate requests unless reconstructed cleanly
+          if (res && res.redirected) {
+            return res.blob().then(b => new Response(b, {
+              status: res.status,
+              statusText: res.statusText,
+              headers: res.headers
+            }));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./').then(c => c || caches.match('./index.html')))
     );
     return;
   }

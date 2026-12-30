@@ -1,5 +1,5 @@
 {
-  "version": "4.81",
-  "build": "v4.81",
-  "notes": "Fixed late-cascade #side overflow:visible !important blocking iOS drawer scroll + final-cascade touch-action:pan-y lock"
+  "version": "4.82",
+  "build": "v4.82",
+  "notes": "Hotfix ERR_FAILED on Edge/Chrome PWA: fixed Cloudflare Pages /index.html 308 redirect inside sw.js & changed manifest start_url to ./"
 }

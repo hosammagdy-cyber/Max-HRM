@@ -1,9 +1,9 @@
 {
-  "id": "./index.html",
+  "id": "./",
   "name": "MaxHRM Operations",
   "short_name": "HxM",
   "description": "Independent HR & Project Operations Command Center",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": [
