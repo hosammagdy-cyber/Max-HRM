@@ -1,5 +1,5 @@
 {
-  "version": "4.95",
-  "build": "v4.95",
-  "notes": "Task Team Assignment: added single-task and all-teams Excel export (.xlsx with Summary & Roster sheets) plus print-ready A4 PDF reports with signature lines"
+  "version": "4.97",
+  "build": "v4.97",
+  "notes": "Task Team Assignment employee picker: unchecked 'Available only' by default so all 182 employees appear in search immediately (Available sorted first)"
 }
