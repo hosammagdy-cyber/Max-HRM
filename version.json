@@ -1,5 +1,5 @@
 {
-  "version": "4.85",
-  "build": "v4.85",
-  "notes": "Accommodation screen: added live search (name/#ID/building/apartment), Project filter, Bed Status, Resident Status, Floor (when present), Apartment Status filters, real-time KPIs, empty state & Reset Filters"
+  "version": "4.87",
+  "build": "v4.87",
+  "notes": "Leave Requests & Overdue Leave Returns: added per-row Profile, Edit, WhatsApp action buttons and + Submit Leave toolbar button"
 }

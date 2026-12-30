@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.85] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.87] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.85] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.87] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.85 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.87 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.85 contrast & native control alignment --- */
+/* --- v4.87 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.85: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.87: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.85 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.87 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.85 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.87 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.85 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.87 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.85 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.87 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.85 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.87 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.85 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.87 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6989,7 +6989,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.85 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.87 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7104,7 +7104,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v4.85: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v4.87: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7217,7 +7217,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmRedesignPolishV478CSS">
-/* v4.85: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
+/* v4.87: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
 @media (min-width: 901px){
   #topbar #cmdOpen{display:none !important}
 }
@@ -7229,7 +7229,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmQuietPrecisionV479CSS">
-/* v4.85: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
+/* v4.87: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
 :root{
   --qp-bg:#f4f6f8;
   --qp-card:#ffffff;
@@ -7411,7 +7411,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="maxhrmMobileScrollFixV480CSS">
-/* v4.85: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
+/* v4.87: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
 @media (max-width: 900px){
   #side{
     position:fixed !important;
@@ -7465,7 +7465,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="mxHousingFiltersV485CSS">
-/* Accommodation Search & Multi-Filters (v4.85) */
+/* Accommodation Search & Multi-Filters (v4.87) */
 .mx-hf-panel {
   background: var(--card);
   border: 1px solid var(--line);
@@ -7671,6 +7671,77 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
   .mx-hf-grid { grid-template-columns: 1fr; }
 }
 </style>
+
+<style id="mxLeaveActionsV487CSS">
+.mx47-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mx47-act-btn {
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text, #e2e8f0);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: filter .14s, border-color .14s;
+}
+html:not([data-theme="dark"]) .mx47-act-btn {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+.mx47-act-btn:hover { filter: brightness(1.12); border-color: var(--mx-nav-accent, #38bdf8); }
+.mx47-act-btn.edit {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+}
+html:not([data-theme="dark"]) .mx47-act-btn.edit {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.08);
+}
+.mx47-act-btn.wa {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: rgba(22, 163, 74, 0.16);
+  color: #4ade80;
+}
+html:not([data-theme="dark"]) .mx47-act-btn.wa {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.10);
+}
+.mx-lv-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+.mx-lv-new-btn {
+  border: 0;
+  background: var(--mx-nav-accent, #2563eb);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.mx-lv-new-btn:hover { filter: brightness(1.08); }
+@media (max-width: 640px) {
+  .mx47-row-right { width: 100%; justify-content: flex-start; margin-top: 4px; }
+}
+</style>
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -7760,7 +7831,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.85</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.87</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -8717,17 +8788,20 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
 
       const matchAptQuery = (f) => {
         if (!qNorm) return false;
-        const aptHay = [
-          f.bldg,
-          `building ${f.bldg}`,
-          `مبنى ${f.bldg}`,
-          f.flat,
-          `apartment ${f.flat}`,
-          `apt ${f.flat}`,
-          `شقة ${f.flat}`,
-          f.floor
-        ].filter(Boolean).join(' ').toLowerCase();
-        return aptHay.includes(qNorm);
+        const bL = String(f.bldg || '').trim().toLowerCase();
+        const flL = String(f.flat || '').trim().toLowerCase();
+        if (qNorm === bL || qNorm === flL) return true;
+        const labeled = [
+          `building ${bL}`,
+          `bldg ${bL}`,
+          `مبنى ${bL}`,
+          `apartment ${flL}`,
+          `apt ${flL}`,
+          `flat ${flL}`,
+          `شقة ${flL}`
+        ];
+        if (labeled.some(x => x === qNorm || x.includes(qNorm) && qNorm.length >= 3 && !/^\d+$/.test(qNorm))) return true;
+        return false;
       };
 
       const matchBedFilters = (b) => {
@@ -8744,6 +8818,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
       let visBedsCount = 0;
       let visOccCount = 0;
       let visVacantCount = 0;
+      let visSingleCount = 0;
 
       Object.values(allFlatsMap).forEach(f => {
         if (HF.bldg !== 'all' && String(f.bldg) !== HF.bldg) return;
@@ -8780,7 +8855,8 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
           rooms[b.room].push(b);
           visBedsCount++;
           if (b.emp_no) visOccCount++;
-          else if (!isSingleBed(b)) visVacantCount++;
+          else if (isSingleBed(b)) visSingleCount++;
+          else visVacantCount++;
         });
         flats[f.key] = {
           bldg: f.bldg,
@@ -8795,7 +8871,8 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
 
       const totalApts = Object.keys(allFlatsMap).length;
       const visApts = Object.keys(flats).length;
-      const pctVis = visBedsCount ? Math.round(visOccCount / visBedsCount * 100) : 0;
+      const effVisBeds = Math.max(0, visBedsCount - visSingleCount);
+      const pctVis = effVisBeds ? Math.min(100, Math.round(visOccCount / effVisBeds * 100)) : 0;
 
       const activeLabels = [];
       if (qNorm) activeLabels.push(`${t('Search','بحث')}: "${HF.q.trim()}"`);
@@ -9138,17 +9215,19 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
       html = `
         <div class="fbar view-in">
           <div class="fbar-left"><b>${t('Leave Requests','طلبات الإجازة')} (${STATE.leaves.length})</b></div>
-          <div style="display:flex;gap:6px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="mx-lv-new-btn" id="mxLvNewBtn">+ ${t('Submit Leave','تسجيل إجازة')}</button>
             <button class="chip${!isTbl?' on':''}" data-vm="leaves:cards">🗂️ ${t('Cards','كروت')}</button>
             <button class="chip${isTbl?' on':''}" data-vm="leaves:table">📋 ${t('Table','جدول')}</button>
           </div>
         </div>` + (isTbl ? `
-        <div class="twrap view-in"><table><thead><tr><th>${t('Employee','الموظف')}</th><th>${t('Type','النوع')}</th><th>${t('From','من')}</th><th>${t('To','إلى')}</th><th>${t('Days','الأيام')}</th><th>${t('Status','الحالة')}</th></tr></thead><tbody>
-          ${STATE.leaves.map(l=>{const e=findEmpById(l.emp);const tp=TYPE_MAP[l.type]||{ar:l.type,en:l.type};return `<tr ${e?`data-emp="${e.id}"`:''}><td><b>${esc(empName(e))}</b></td><td>${esc(tp[lang])}</td><td class="num">${esc(l.from)}</td><td class="num">${esc(l.to)}</td><td class="num">${daysBetween(l.from,l.to)}</td><td>${statusBadge(l.status)}</td></tr>`;}).join('')}
+        <div class="twrap view-in"><table><thead><tr><th>${t('Employee','الموظف')}</th><th>${t('Type','النوع')}</th><th>${t('From','من')}</th><th>${t('To','إلى')}</th><th>${t('Days','الأيام')}</th><th>${t('Status','الحالة')}</th><th>${t('Actions','إجراءات')}</th></tr></thead><tbody>
+          ${STATE.leaves.map((l,i)=>{const e=findEmpById(l.emp);const tp=TYPE_MAP[l.type]||{ar:l.type,en:l.type};const eid=e?(e.id||e.no):'';return `<tr ${e?`data-emp="${e.id}"`:''}><td><b>${esc(empName(e))}</b></td><td>${esc(tp[lang])}</td><td class="num">${esc(l.from)}</td><td class="num">${esc(l.to)}</td><td class="num">${daysBetween(l.from,l.to)}</td><td>${statusBadge(l.status)}</td><td style="white-space:nowrap">${eid?`<button type="button" class="mx47-act-btn edit" data-lv-edit="${esc(eid)}">✎ ${t('Edit','تعديل')}</button> `:''}<button type="button" class="mx47-act-btn wa" data-lv-wa="${i}">WhatsApp</button></td></tr>`;}).join('')}
         </tbody></table></div>` : `
-        <div class="lv-grid view-in">${STATE.leaves.map(l=>{
+        <div class="lv-grid view-in">${STATE.leaves.map((l,i)=>{
           const e=findEmpById(l.emp), tp=TYPE_MAP[l.type]||{ar:l.type,en:l.type};
           const cls=l.type==='Emergency'?'emerg':l.status==='Pending'?'pending':'';
+          const eid=e?(e.id||e.no):'';
           return `<div class="lv-card ${cls}" ${e?`data-emp="${e.id}"`:''}>
             <div style="display:flex;align-items:center;gap:10px">
               <div class="bed-mini-av" style="width:42px;height:42px;border-radius:13px;background:${avatarGrad(e?.no||l.emp)}">${e?.photo?`<img src="${safeImgUrl(e.photo)}" alt="">`:esc(initials(e))}</div>
@@ -9159,6 +9238,11 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
               <b>${esc(l.from)}</b>
               <div class="lv-line"><span>${daysBetween(l.from,l.to)} ${t('d','ي')}</span></div>
               <b>${esc(l.to)}</b>
+            </div>
+            <div class="mx-lv-actions">
+              ${eid?`<button type="button" class="mx47-act-btn" data-lv-prof="${esc(e.id)}">👤 ${t('Profile','الملف')}</button>
+              <button type="button" class="mx47-act-btn edit" data-lv-edit="${esc(eid)}">✎ ${t('Edit','تعديل')}</button>`:''}
+              <button type="button" class="mx47-act-btn wa" data-lv-wa="${i}">WhatsApp</button>
             </div>
           </div>`;
         }).join('')}</div>`);
@@ -9818,7 +9902,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.85] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.87] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -10205,24 +10289,34 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
       const qInp = el.querySelector('#mxHfSearch');
       if (qInp) {
         if (window.__mxHouseQFocus) {
-          qInp.focus();
+          window.__mxHouseReRender = false;
+          qInp.focus({ preventScroll: true });
           const pos = Math.min(qInp.value.length, Number(window.__mxHouseQCaret ?? qInp.value.length));
           try { qInp.setSelectionRange(pos, pos); } catch(_){}
         }
-        let _ht;
         qInp.addEventListener('input', () => {
           HF.q = qInp.value;
           window.__mxHouseQFocus = true;
           window.__mxHouseQCaret = qInp.selectionStart ?? qInp.value.length;
-          clearTimeout(_ht);
-          _ht = setTimeout(() => render(), 130);
+          clearTimeout(window.__mxHouseTimer);
+          window.__mxHouseTimer = setTimeout(() => {
+            window.__mxHouseReRender = true;
+            render();
+            window.__mxHouseReRender = false;
+          }, 130);
         });
         qInp.addEventListener('blur', () => {
-          window.__mxHouseQFocus = false;
+          if (window.__mxHouseReRender) return;
+          // Delay briefly so clicking Clear (×) keeps focus intention intact
+          setTimeout(() => {
+            if (!window.__mxHouseReRender && document.activeElement !== document.getElementById('mxHfSearch')) {
+              window.__mxHouseQFocus = false;
+            }
+          }, 40);
         });
       }
       const cq = el.querySelector('#mxHfClearQ');
-      if (cq) cq.onclick = () => { HF.q = ''; window.__mxHouseQFocus = true; window.__mxHouseQCaret = 0; render(); };
+      if (cq) cq.onclick = () => { clearTimeout(window.__mxHouseTimer); HF.q = ''; window.__mxHouseQFocus = true; window.__mxHouseQCaret = 0; window.__mxHouseReRender = true; render(); window.__mxHouseReRender = false; };
       const bindSel = (selId, key) => {
         const sel = el.querySelector(selId);
         if (sel) sel.onchange = () => { HF[key] = sel.value; window.__mxHouseQFocus = false; render(); };
@@ -10241,6 +10335,36 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
       if (r2) r2.onclick = () => { window.__mxHouseQFocus = false; resetHouse(); };
     }
     el.querySelectorAll('[data-drole]').forEach(b=>b.onclick=()=>{dailyRole=b.dataset.drole;render();});
+    if (curScreen === 'leaves') {
+      const nb = el.querySelector('#mxLvNewBtn');
+      if (nb) nb.onclick = (ev) => {
+        ev.stopPropagation();
+        if (window.MaxHRMNativeEdit && window.MaxHRMNativeEdit.open) window.MaxHRMNativeEdit.open('leaves');
+      };
+      el.querySelectorAll('[data-lv-prof]').forEach(btn => {
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
+          openDrawer(btn.getAttribute('data-lv-prof'));
+        };
+      });
+      el.querySelectorAll('[data-lv-edit]').forEach(btn => {
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
+          if (window.MaxHRMNativeEdit && window.MaxHRMNativeEdit.openEmp) window.MaxHRMNativeEdit.openEmp(btn.getAttribute('data-lv-edit'));
+        };
+      });
+      el.querySelectorAll('[data-lv-wa]').forEach(btn => {
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
+          const l = STATE.leaves[Number(btn.getAttribute('data-lv-wa'))];
+          if (!l) return;
+          const e = findEmpById(l.emp);
+          const tp = TYPE_MAP[l.type] || { ar:l.type, en:l.type };
+          const msg = `MaxHRM - ${t('Leave Request','طلب إجازة')}\n• ${empName(e)} (#${e?.no||'—'})\n• ${tp[lang]} | ${l.status||''}\n• ${l.from} → ${l.to} (${daysBetween(l.from,l.to)} ${t('days','يوم')})`;
+          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        };
+      });
+    }
     el.querySelectorAll('[data-rtype]').forEach(b=>b.onclick=()=>{REP_CFG.type=b.dataset.rtype;render();});
     el.querySelectorAll('[data-rpreset]').forEach(b=>b.onclick=()=>{applyRepPreset(b.dataset.rpreset);render();});
     if(curScreen==='reports'){
@@ -11676,7 +11800,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
   }
 
   function animateTicker(el){
-    // Disabled permanently in v4.85: KPI numbers always display exact live values immediately
+    // Disabled permanently in v4.87: KPI numbers always display exact live values immediately
     return;
     if(REDUCED) return;
     const current = (el.textContent || '').trim();
@@ -11737,7 +11861,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
     });
 
     // Number Tickers
-    // v4.85: plain exact KPI numbers (no ticker rewrite)
+    // v4.87: plain exact KPI numbers (no ticker rewrite)
   }
 
   // --- 3. Subtle Spotlight mouse tracking on KPI cards ---
@@ -12056,7 +12180,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
   // 1. NumberFlow-style Rolling Digit Reels
   // =========================================================
   function buildNumberFlow(el){
-    // Disabled permanently in v4.85: prevents 0123456789 strip race with animateTicker
+    // Disabled permanently in v4.87: prevents 0123456789 strip race with animateTicker
     return;
     if(el.dataset.nfDone) return;
     const raw = (el.textContent || '').trim();
@@ -12240,7 +12364,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
   function enhance(){
     const content = document.getElementById('content');
     if(!content) return;
-    // v4.85: plain exact KPI numbers (no rolling 0123456789 digit strips)
+    // v4.87: plain exact KPI numbers (no rolling 0123456789 digit strips)
     decorateTremorBars(content);
   }
 
@@ -12301,7 +12425,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.85V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.85V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.87V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.87V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -13065,7 +13189,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.85] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.87] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -15161,14 +15285,45 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
           <span>⏰ ${tt(`Overdue Leave Returns (${late.length})`,`حالات التأخير عن العودة من الإجازة (${late.length})`)}</span>
           <button type="button" class="mx47-wa-btn" id="mx47LateWA">WhatsApp</button>
         </div>
-        <div class="mx47-alert-list">${late.slice(0,15).map(l => `<div class="mx47-alert-row">
+        <div class="mx47-alert-list">${late.slice(0,15).map((l, idx) => `<div class="mx47-alert-row">
           <span><b>${esc(empPrimaryName(l.emp))}</b> (#${esc(l.emp.no||'')}) <span class="mx47-pill ${statusClass(l.emp.status)}">${esc(l.emp.status||'On leave')}</span> · ${tt('Due','المفروض')}: ${esc(l.ret)}</span>
-          <span class="mx47-pill bad">${tt(`Overdue ${l.lateDays}d`,`متأخر ${l.lateDays} يوم`)}</span>
+          <div class="mx47-row-right">
+            <span class="mx47-pill bad">${tt(`Overdue ${l.lateDays}d`,`متأخر ${l.lateDays} يوم`)}</span>
+            <button type="button" class="mx47-act-btn" data-late-prof="${esc(l.emp.id||l.emp.no||'')}" title="${tt('Open Employee Profile','فتح ملف الموظف')}">👤 ${tt('Profile','الملف')}</button>
+            <button type="button" class="mx47-act-btn edit" data-late-edit="${esc(l.emp.id||l.emp.no||'')}" title="${tt('Edit Employee Status / Record','تعديل حالة وبيانات الموظف')}">✎ ${tt('Edit','تعديل')}</button>
+            <button type="button" class="mx47-act-btn wa" data-late-wa="${idx}" title="${tt('Send WhatsApp Reminder','إرسال تذكير واتساب')}">WhatsApp</button>
+          </div>
         </div>`).join('')}</div>`;
         content.insertBefore(ban, content.firstChild);
         ban.querySelector('#mx47LateWA')?.addEventListener('click', () => {
           openWA(`MaxHRM - ${tt('Overdue Leave Returns','تأخيرات العودة من الإجازة')}\n` +
             late.map(l => `• ${empPrimaryName(l.emp)} (#${l.emp.no}) · Due ${l.ret} · ${l.lateDays}d late`).join('\n'));
+        });
+        ban.querySelectorAll('[data-late-prof]').forEach(btn => {
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const id = btn.getAttribute('data-late-prof');
+            const card = document.querySelector(`[data-emp="${CSS.escape(id)}"]`);
+            if (card) { card.click(); return; }
+            if (window.MaxHRMNativeEdit && window.MaxHRMNativeEdit.openEmp) window.MaxHRMNativeEdit.openEmp(id);
+          });
+        });
+        ban.querySelectorAll('[data-late-edit]').forEach(btn => {
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const id = btn.getAttribute('data-late-edit');
+            if (window.MaxHRMNativeEdit && window.MaxHRMNativeEdit.openEmp) {
+              window.MaxHRMNativeEdit.openEmp(id);
+            }
+          });
+        });
+        ban.querySelectorAll('[data-late-wa]').forEach(btn => {
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const l = late[Number(btn.getAttribute('data-late-wa'))];
+            if (!l) return;
+            openWA(`MaxHRM - ${tt('Overdue Leave Return Reminder','تذكير عودة متأخرة من الإجازة')}\n• ${empPrimaryName(l.emp)} (#${l.emp.no||''})\n• ${tt('Due Date','تاريخ العودة المفترض')}: ${l.ret}\n• ${tt('Overdue','متأخر')}: ${l.lateDays} ${tt('days','يوم')}`);
+          });
         });
       }
     }
@@ -16252,7 +16407,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.85';
+  const CURRENT_VERSION = '4.87';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -18009,7 +18164,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.85] handled by MutationObserver directly below */
+  /* [v4.87] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -20924,7 +21079,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '4.85',
+      version: '4.87',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -21297,7 +21452,7 @@ html[data-theme="dark"] .mx47-st-term {
         : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
       bodyHtml =
         '<div class="mx-own-grid">'
-        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.85</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.87</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
         + '</div>'
@@ -21407,7 +21562,7 @@ html[data-theme="dark"] .mx47-st-term {
 </script>
 
 <style id="maxhrmFinalMobileScrollV481CSS">
-/* v4.85: Final-cascade lock for smooth iOS/Android drawer scrolling */
+/* v4.87: Final-cascade lock for smooth iOS/Android drawer scrolling */
 @media (max-width: 900px){
   html body #side{
     position:fixed !important;
