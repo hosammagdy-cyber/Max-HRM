@@ -1,5 +1,5 @@
 {
-  "version": "5.08",
-  "build": "v5.08",
+  "version": "5.09",
+  "build": "v5.09",
   "notes": "Task Team Assignment employee picker: unchecked 'Available only' by default so all 182 employees appear in search immediately (Available sorted first)"
 }
