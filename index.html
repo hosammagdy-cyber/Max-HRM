@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v5.06] removed blocking dark !important override so all 5 palettes work natively */
+/* [v5.07] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v5.06] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v5.07] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v5.06 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v5.07 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v5.06 contrast & native control alignment --- */
+/* --- v5.07 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v5.06: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v5.07: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v5.06 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v5.07 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v5.06 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v5.07 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v5.06 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v5.07 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v5.06 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v5.07 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v5.06 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v5.07 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v5.06 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v5.07 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6992,7 +6992,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v5.06 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v5.07 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7107,7 +7107,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v5.06: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v5.07: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7220,7 +7220,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmRedesignPolishV478CSS">
-/* v5.06: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
+/* v5.07: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
 @media (min-width: 901px){
   #topbar #cmdOpen{display:none !important}
 }
@@ -7232,7 +7232,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmQuietPrecisionV479CSS">
-/* v5.06: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
+/* v5.07: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
 :root{
   --qp-bg:#f4f6f8;
   --qp-card:#ffffff;
@@ -7414,7 +7414,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="maxhrmMobileScrollFixV480CSS">
-/* v5.06: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
+/* v5.07: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
 @media (max-width: 900px){
   #side{
     position:fixed !important;
@@ -7468,7 +7468,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="mxHousingFiltersV485CSS">
-/* Accommodation Search & Multi-Filters (v5.06) */
+/* Accommodation Search & Multi-Filters (v5.07) */
 .mx-hf-panel {
   background: var(--card);
   border: 1px solid var(--line);
@@ -8184,7 +8184,7 @@ html[dir="rtl"] .mx-ep-trigger { padding: 0 9px 0 30px; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v5.06</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v5.07</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -9854,50 +9854,107 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
 
     /* ---------------- CUSTODY ---------------- */
     else if(curScreen==='custody'){
-      const C = STATE.custody || [];
-      const totIss = C.reduce((s,c)=>s+Number(c.issued||0),0);
-      const totSpt = C.reduce((s,c)=>s+Number(c.spent||0),0);
+      const liveDb = window.__MAXHRM_LIVE_DB__ || {};
+      const rawCu = (Array.isArray(liveDb.custodies) && liveDb.custodies.length) ? liveDb.custodies : (STATE.custody || []);
+      const cuExp = Array.isArray(liveDb.custody_expenses) ? liveDb.custody_expenses : [];
+      const cuSet = Array.isArray(liveDb.custody_settlements) ? liveDb.custody_settlements : [];
+      const cuFiles = Array.isArray(liveDb.custody_files) ? liveDb.custody_files : [];
+
+      const normStatus = (s) => {
+        const v = String(s || 'open').toLowerCase().trim();
+        if (v === 'closed' || v === 'settled') return 'closed';
+        if (v === 'settlement_requested' || v === 'requested' || v === 'pending') return 'settlement_requested';
+        return 'open';
+      };
+
+      // Official HRMgr cuSpent rule: for permanent custodies, count only expenses after settled_through
+      const calcSpent = (c) => {
+        if (cuExp.length) {
+          return cuExp
+            .filter(x => String(x.custody_id) === String(c.id) && (String(c.type||'').toLowerCase() !== 'permanent' || !c.settled_through || String(x.inv_date||'') > String(c.settled_through)))
+            .reduce((s, x) => s + Number(x.amount || 0), 0);
+        }
+        return Number(c.spent || 0);
+      };
+
+      const C = rawCu.map(c => {
+        const st = normStatus(c.status);
+        const iss = Number(c.amount ?? c.issued ?? 0);
+        const spt = calcSpent(c);
+        const rem = Math.max(0, iss - spt);
+        const pct = iss > 0 ? Math.min(100, Math.round((spt / iss) * 100)) : 0;
+        const empNo = String(c.emp_no || '');
+        const expCnt = cuExp.filter(x => String(x.custody_id) === String(c.id)).length;
+        const filCnt = cuFiles.filter(f => String(f.custody_id) === String(c.id)).length;
+        const setCnt = cuSet.filter(x => String(x.custody_id) === String(c.id) && String(x.status||'').toLowerCase() !== 'requested').length;
+        const pendSet = cuSet.find(x => String(x.custody_id) === String(c.id) && String(x.status||'').toLowerCase() === 'requested');
+        return Object.assign({}, c, { _st: st, _iss: iss, _spt: spt, _rem: rem, _pct: pct, _empNo: empNo, _expCnt: expCnt, _filCnt: filCnt, _setCnt: setCnt, _pendSet: pendSet });
+      });
+
+      const totIss = C.reduce((s,c)=>s+c._iss,0);
+      const totSpt = C.reduce((s,c)=>s+c._spt,0);
       const totRem = Math.max(0,totIss-totSpt);
-      const activeCnt = C.filter(c=>c.status==='Active').length;
+      const activeCnt = C.filter(c=>c._st==='open').length;
+      const reqSetCnt = C.filter(c=>c._st==='settlement_requested').length;
+      const closedCnt = C.filter(c=>c._st==='closed').length;
+
       html = `
         <div class="kpis view-in">
-          <div class="kpi"><div><b class="num">${activeCnt}</b><small>${t('Active Custodies','عُهد مفتوحة')}</small></div><div class="kpi-ico">💼</div></div>
+          <div class="kpi"><div><b class="num">${activeCnt}</b><small>${t('Active / Open','عُهد مفتوحة')}</small></div><div class="kpi-ico">💼</div></div>
           <div class="kpi acc"><div><b class="num">${totIss.toLocaleString()} KWD</b><small>${t('Total Issued','إجمالي المنصرف')}</small></div><div class="kpi-ico">💳</div></div>
           <div class="kpi warn"><div><b class="num">${totSpt.toLocaleString()} KWD</b><small>${t('Total Spent','إجمالي المصروفات')}</small></div><div class="kpi-ico">🧾</div></div>
           <div class="kpi gold"><div><b class="num">${totRem.toLocaleString()} KWD</b><small>${t('Remaining Balance','الرصيد المتبقي')}</small></div><div class="kpi-ico">💰</div></div>
         </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;font-size:12px">
+          <span class="badge b-ok">${t('Open','مفتوحة')}: ${activeCnt}</span>
+          <span class="badge b-acc">${t('Settlement Requested','طلب تسوية')}: ${reqSetCnt}</span>
+          <span class="badge b-neu">${t('Closed','مغلقة/مسوّاة')}: ${closedCnt}</span>
+          <span class="badge b-neu" title="HRMgr Official Rules">${t('Permanent Limit: 1/employee','الحد: عهدة دائمة واحدة لكل موظف')}</span>
+        </div>
         <div class="cus-grid view-in">${C.map(c=>{
-          const e=findEmpByNo(c.emp_no);
-          const iss=Number(c.issued||0), spt=Number(c.spent||0), rem=Math.max(0,iss-spt);
-          const pct=iss>0?Math.min(100,Math.round(spt/iss*100)):0;
-          const settled=c.status==='Settled';
-          const cTitle=lang==='ar'?(c.title_ar||c.title_en||c.code):(c.title_en||c.title_ar||c.code);
+          const e=findEmpByNo(c._empNo);
+          const barCol = c._pct>=90?'#b3261e':(c._pct>=75?'#d98e04':'#0f6b57');
+          const stBadge = c._st==='closed'
+            ? `<span class="badge b-neu">${t('Closed','مغلقة')}</span>`
+            : (c._st==='settlement_requested'
+              ? `<span class="badge b-acc">${t('Settlement Req.','طلب تسوية')}</span>`
+              : `<span class="badge b-ok">${t('Active (Open)','مفتوحة')}</span>`);
+          const cTitle = [c.type || 'petty cash', c.project || c.dept || ''].filter(Boolean).join(' • ');
           return `<div class="cus-card">
-            <div class="cus-head ${settled?'settled':''}">
+            <div class="cus-head ${c._st==='closed'?'settled':''}">
               <div>
-                <div style="font-size:11px;opacity:.8;font-weight:700" class="mono">${esc(c.code||'CUS')} • ${esc(c.date||'')}</div>
-                <div class="cus-bal num">${rem.toLocaleString()} <span style="font-size:13px;opacity:.82">KWD</span></div>
+                <div style="font-size:11px;opacity:.85;font-weight:700" class="mono">${esc(c.number||c.code||'CUS')}${c.settled_through?` • ${t('Settled','مسوّاة حتى')} ${esc(c.settled_through)}`:''}</div>
+                <div class="cus-bal num">${c._rem.toLocaleString()} <span style="font-size:13px;opacity:.82">KWD</span></div>
                 <small style="opacity:.82">${t('Remaining Balance','الرصيد المتبقي')}</small>
               </div>
-              <span class="badge ${settled?'b-ok':'b-gold'}">${settled?t('Settled','مسوّاة'):t('Active','مفتوحة')}</span>
+              ${stBadge}
             </div>
             <div class="cus-body">
               <div style="font-weight:700;font-size:14px">${esc(cTitle)}</div>
               <div class="driver-chip" ${e?`data-emp="${e.id}"`:''}>
-                <div class="bed-mini-av" style="width:34px;height:34px;border-radius:10px;background:${avatarGrad(c.emp_no)}">${e?.photo?`<img src="${safeImgUrl(e.photo)}" alt="">`:esc(e?initials(e):'CS')}</div>
+                <div class="bed-mini-av" style="width:34px;height:34px;border-radius:10px;background:${avatarGrad(c._empNo)}">${esc((e?empName(e):'?')[0])}</div>
                 <div style="min-width:0;flex:1">
-                  <small style="color:var(--muted);font-size:10px;font-weight:700;display:block">${t('CUSTODY HOLDER','صاحب العهدة')}</small>
-                  <b style="font-size:12.8px">${esc(e?empName(e):('#'+c.emp_no))}</b>
+                  <div style="font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700">${t('Custody Holder','حامل العهدة')}</div>
+                  <div style="font-weight:700;font-size:13px">${esc(e?empName(e):('#'+c._empNo))} ${c._empNo?`<span class="badge b-neu mono">#${esc(c._empNo)}</span>`:''}</div>
                 </div>
-                <span class="badge b-neu num">#${esc(c.emp_no)}</span>
               </div>
-              <div>
-                <div class="emp-prog-label"><span>${t('Spent','المصروف')}: <b class="num">${spt} / ${iss} KWD</b></span><b class="num">${pct}%</b></div>
-                <div class="prog-track" style="margin-top:5px"><div class="prog-fill" style="width:${pct}%;background:${settled?'var(--ok-dot)':'linear-gradient(90deg,var(--pri),var(--accent))'}"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px">
+                <span>${t('Spent','المصروف')}: <b>${c._spt.toLocaleString()}</b> / ${c._iss.toLocaleString()} KWD</span>
+                <b class="num" style="color:${barCol}">${c._pct}%</b>
+              </div>
+              <div style="height:8px;background:var(--soft,rgba(148,163,184,.22));border-radius:6px;overflow:hidden;margin:6px 0">
+                <div style="height:100%;width:${c._pct}%;background:${barCol};border-radius:6px;transition:width .25s"></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px">
+                <span>🧾 ${c._expCnt} ${t('expenses','مصروف')}</span>
+                <span>•</span>
+                <span>📎 ${c._filCnt} ${t('receipts','إيصال')}</span>
+                <span>•</span>
+                <span>📜 ${c._setCnt} ${t('settlements','تسوية')}</span>
               </div>
             </div>
           </div>`;
-        }).join('') || `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">${t('No custody records.','لا توجد عُهد مسجلة.')}</div>`}</div>`;
+        }).join('') || `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">${t('No custody records found.','لا توجد عُهد مسجلة.')}</div>`}</div>`;
     }
 
     /* ---------------- APPRAISALS ---------------- */
@@ -10348,7 +10405,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v5.06] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v5.07] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -12272,7 +12329,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
   }
 
   function animateTicker(el){
-    // Disabled permanently in v5.06: KPI numbers always display exact live values immediately
+    // Disabled permanently in v5.07: KPI numbers always display exact live values immediately
     return;
     if(REDUCED) return;
     const current = (el.textContent || '').trim();
@@ -12333,7 +12390,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
     });
 
     // Number Tickers
-    // v5.06: plain exact KPI numbers (no ticker rewrite)
+    // v5.07: plain exact KPI numbers (no ticker rewrite)
   }
 
   // --- 3. Subtle Spotlight mouse tracking on KPI cards ---
@@ -12652,7 +12709,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
   // 1. NumberFlow-style Rolling Digit Reels
   // =========================================================
   function buildNumberFlow(el){
-    // Disabled permanently in v5.06: prevents 0123456789 strip race with animateTicker
+    // Disabled permanently in v5.07: prevents 0123456789 strip race with animateTicker
     return;
     if(el.dataset.nfDone) return;
     const raw = (el.textContent || '').trim();
@@ -12836,7 +12893,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
   function enhance(){
     const content = document.getElementById('content');
     if(!content) return;
-    // v5.06: plain exact KPI numbers (no rolling 0123456789 digit strips)
+    // v5.07: plain exact KPI numbers (no rolling 0123456789 digit strips)
     decorateTremorBars(content);
   }
 
@@ -12883,7 +12940,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
     '🛏': { p: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>' },
     '💬': { p: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>' },
     '🌙': { p: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>' },
-    '☀': { p: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M5.06 5.06l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 5.06l-1.41 1.41"/>' },
+    '☀': { p: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M5.07 5.07l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 5.07l-1.41 1.41"/>' },
     '🔍': { p: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>' },
     '📈': { p: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
     '🔒': { p: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
@@ -12897,7 +12954,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 15.06V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 15.06V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 15.07V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 15.07V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -13661,7 +13718,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v5.06] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v5.07] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -16879,7 +16936,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '5.06';
+  const CURRENT_VERSION = '5.07';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -18525,7 +18582,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
     }, 50);
   }
   
-  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v5.06) ----------
+  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v5.07) ----------
   function addDays90(isoDate){
     if (!isoDate) return '';
     const d = new Date(isoDate + 'T00:00:00Z');
@@ -18891,7 +18948,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v5.06] handled by MutationObserver directly below */
+  /* [v5.07] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -21811,7 +21868,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '5.06',
+      version: '5.07',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -22184,7 +22241,7 @@ html[data-theme="dark"] .mx47-st-term {
         : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
       bodyHtml =
         '<div class="mx-own-grid">'
-        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v5.06</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v5.07</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
         + '</div>'
@@ -22294,7 +22351,7 @@ html[data-theme="dark"] .mx47-st-term {
 </script>
 
 <style id="maxhrmFinalMobileScrollV481CSS">
-/* v5.06: Final-cascade lock for smooth iOS/Android drawer scrolling */
+/* v5.07: Final-cascade lock for smooth iOS/Android drawer scrolling */
 @media (max-width: 900px){
   html body #side{
     position:fixed !important;
@@ -22445,14 +22502,16 @@ html[data-theme="dark"] .mx47-st-term {
       }))
     },
     custody: {
-      table: 'custodies', key: 'id', req: ['id'],
-      en: 'Custody', ar: 'العُهد',
-      cols: ['id','emp_no','title','amount','status','issued_date'],
-      dates: ['issued_date'],
-      canImport: P => !!(P.owner || P.admin || P.petty),
-      rows: () => (db().custodies || st().custody || []).map(c => ({
-        id: c.id || '', emp_no: c.emp_no || '', title: c.title || c.label || '',
-        amount: c.amount ?? '', status: c.status || '', issued_date: String(c.issued_date||c.date||'').slice(0,10)
+      table: 'custodies', key: 'number', req: ['emp_no','amount'],
+      en: 'Custody', ar: 'العهد',
+      cols: ['id','number','emp_no','type','amount','project','status','settled_through'],
+      dates: ['settled_through'],
+      canImport: P => !!(P.owner || P.petty),
+      rows: () => ((window.__MAXHRM_LIVE_DB__ && window.__MAXHRM_LIVE_DB__.custodies) || db().custodies || []).map(c => ({
+        id: c.id || '', number: c.number || '', emp_no: c.emp_no || '',
+        type: c.type || 'permanent', amount: c.amount ?? '',
+        project: c.project || '', status: c.status || 'open',
+        settled_through: String(c.settled_through||'').slice(0,10)
       }))
     },
     appraisals: {
