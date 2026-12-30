@@ -1,5 +1,5 @@
 {
-  "version": "4.88",
-  "build": "v4.88",
-  "notes": "Clickable employee card status badge with official HRMgr Status Change rule (add90 notice_end, active clear, status_requests approval for non-admins) & Assignment/Hire rule (save_employee_revision_s)"
+  "version": "4.89",
+  "build": "v4.89",
+  "notes": "Fixed conflicting click listener on .emp-meta-top .badge that blocked the HRMgr Status & Assignment modal on employee cards, plus added capture-phase delegation for [data-emp-status]"
 }
