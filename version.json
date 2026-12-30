@@ -1,5 +1,5 @@
 {
-  "version": "4.89",
-  "build": "v4.89",
-  "notes": "Fixed conflicting click listener on .emp-meta-top .badge that blocked the HRMgr Status & Assignment modal on employee cards, plus added capture-phase delegation for [data-emp-status]"
+  "version": "4.90",
+  "build": "v4.90",
+  "notes": "Unified per-screen Excel Import & Export toolbar across all operational screens (exact templates for Housing/Fleet/Leaves/Attendance + validated unique-key upsert preview for Employees/Gate/Custody/Appraisals/Tasks + Export for Payroll/Expiries/TimePerm/Audit)"
 }
