@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.82] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.85] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.82] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.85] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.82 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.85 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.82 contrast & native control alignment --- */
+/* --- v4.85 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.82: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.85: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.82 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.85 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.82 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.85 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.82 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.85 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.82 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.85 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.82 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.85 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.82 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.85 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6989,7 +6989,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.82 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.85 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7104,7 +7104,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v4.82: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v4.85: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7217,7 +7217,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmRedesignPolishV478CSS">
-/* v4.82: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
+/* v4.85: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
 @media (min-width: 901px){
   #topbar #cmdOpen{display:none !important}
 }
@@ -7229,7 +7229,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmQuietPrecisionV479CSS">
-/* v4.82: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
+/* v4.85: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
 :root{
   --qp-bg:#f4f6f8;
   --qp-card:#ffffff;
@@ -7411,7 +7411,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="maxhrmMobileScrollFixV480CSS">
-/* v4.82: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
+/* v4.85: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
 @media (max-width: 900px){
   #side{
     position:fixed !important;
@@ -7463,6 +7463,214 @@ body, #app, #mainCol, #content{
 }
 </style>
 
+
+<style id="mxHousingFiltersV485CSS">
+/* Accommodation Search & Multi-Filters (v4.85) */
+.mx-hf-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mx-hf-row1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mx-hf-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 210px;
+}
+.mx-hf-search-ico {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1;
+}
+.mx-hf-search {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--card-alt);
+  color: var(--text);
+  font-size: 13.2px;
+  font-family: inherit;
+  padding-inline-start: 36px;
+  padding-inline-end: 34px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.mx-hf-search:focus {
+  border-color: var(--mx-nav-accent, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.mx-hf-search::placeholder { color: var(--muted); }
+.mx-hf-clear-q {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.mx-hf-clear-q:hover { background: rgba(148, 163, 184, 0.34); }
+.mx-hf-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mx-hf-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 11px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mx-hf-reset {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.2px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.mx-hf-reset.active {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.10);
+  color: #f87171;
+}
+html:not([data-theme="dark"]) .mx-hf-reset.active {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+.mx-hf-reset:hover { filter: brightness(1.08); }
+.mx-hf-reset:disabled { opacity: .45; cursor: default; }
+
+.mx-hf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.mx-hf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.mx-hf-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.mx-hf-select {
+  height: 36px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card-alt);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 0 10px;
+  outline: none;
+  cursor: pointer;
+}
+.mx-hf-select:focus {
+  border-color: var(--mx-nav-accent, #2563eb);
+}
+.mx-hf-select.has-val {
+  border-color: var(--mx-nav-accent, #2563eb);
+}
+.mx-hf-bldg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+  border-top: 1px dashed var(--line);
+}
+.mx-hf-empty {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  padding: 36px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.mx-hf-empty-ico {
+  font-size: 32px;
+  line-height: 1;
+  opacity: .85;
+}
+.mx-hf-empty h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text);
+}
+.mx-hf-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 420px;
+}
+.bed-slot.mx-hf-match {
+  box-shadow: 0 0 0 2px var(--mx-nav-accent, #38bdf8);
+  border-color: var(--mx-nav-accent, #38bdf8) !important;
+}
+@media (max-width: 640px) {
+  .mx-hf-panel { padding: 10px; gap: 8px; }
+  .mx-hf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-hf-row1 { gap: 8px; }
+  .mx-hf-meta { width: 100%; justify-content: space-between; }
+  .mx-hf-bldg-row .badge { display: none; }
+}
+@media (max-width: 390px) {
+  .mx-hf-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -7552,7 +7760,7 @@ body, #app, #mainCol, #content{
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.82</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.85</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -8202,7 +8410,7 @@ body, #app, #mainCol, #content{
     /* ---------------- HOME ---------------- */
     if(curScreen==='home'){
       const nowStr = new Intl.DateTimeFormat(lang==='ar'?'ar-KW':'en-KW',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
-      if(!window._b2Dismissed) { try{ window._b2Dismissed = new Set(JSON.parse(sessionStorage.getItem('b2_dismissed')||'[]')); }catch(_){ window._b2Dismissed = new Set(); } }
+      if(!window._b2Dismissed) { try{ window._b2Dismissed = new Set(JSON.parse(localStorage.getItem('b2_dismissed_v1')||sessionStorage.getItem('b2_dismissed')||'[]')); }catch(_){ window._b2Dismissed = new Set(); } }
       const b2CivOk = E.filter(e=>{const d=daysLeft(e.civil_exp); return d===null || d>30;}).length;
       const b2CivPct = E.length ? Math.round((b2CivOk/E.length)*100) : 100;
       const b2GpTotal = STATE.gate.length;
@@ -8281,7 +8489,11 @@ body, #app, #mainCol, #content{
         <section class="b2-inbox view-in">
           <div class="b2-inbox-hd">
             <h3>${t('Today Focus Inbox — Action Required','صندوق القرارات — ما يحتاج إجراء اليوم')}</h3>
-            <span class="badge ${b2InboxRaw.length?'bad':'ok'} num">${b2InboxRaw.length} ${t('open','معلّق')}</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="badge ${b2InboxRaw.length?'bad':'ok'} num">${b2InboxRaw.length} ${t('open','معلّق')}</span>
+              ${b2InboxRaw.length ? `<button class="btn sm" type="button" id="b2ClearAllBtn" title="${t('Clear all alerts','مسح الكل')}">${t('Clear All','مسح الكل')}</button>` : ''}
+              ${window._b2Dismissed && window._b2Dismissed.size ? `<button class="btn sm" type="button" id="b2RestoreBtn" title="${t('Restore cleared alerts','استعادة الممسوحة')}">↺ ${t('Restore','استعادة')} (${window._b2Dismissed.size})</button>` : ''}
+            </div>
           </div>
           ${b2InboxRaw.length ? b2InboxRaw.slice(0,6).map(x=>`
             <div class="b2-row">
@@ -8289,6 +8501,7 @@ body, #app, #mainCol, #content{
               <div class="b2-info"><b>${esc(x.title)}</b><small class="num">${esc(x.sub)}</small></div>
               <div class="b2-acts">
                 <a class="btn sm wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${x.ph}?text=${encodeURIComponent(x.msg)}">💬 ${t('WhatsApp','واتساب')}</a>
+                <button class="btn sm" type="button" data-b2-edit="${esc(x.key)}" data-b2-emp="${esc(x.emp||'')}" title="${t('Edit record','تعديل السجل')}">✎ ${t('Edit','تعديل')}</button>
                 ${x.emp?`<button class="btn sm" type="button" data-emp="${x.emp}">${t('Profile','الملف')}</button>`:''}
                 <button class="btn sm" type="button" data-b2-done="${esc(x.key)}" title="${t('Mark handled','تمت المعالجة')}">✓</button>
               </div>
@@ -8435,41 +8648,259 @@ body, #app, #mainCol, #content{
 
     /* ---------------- HOUSING (CREATIVE APARTMENTS) ---------------- */
     else if(curScreen==='housing'){
-      const bldgs = [...new Set(STATE.beds.map(b=>b.bldg))];
-      const filteredBeds = chipFilter==='all'?STATE.beds:STATE.beds.filter(b=>b.bldg===chipFilter);
-      const flats = {};
-      filteredBeds.forEach(b=>{
-        const key=`${b.bldg}__${b.flat}`;
-        if(!flats[key]) flats[key]={ bldg:b.bldg, flat:b.flat, rooms:{} };
-        if(!flats[key].rooms[b.room]) flats[key].rooms[b.room]=[];
-        flats[key].rooms[b.room].push(b);
+      const HF = window.__mxHouseF || (window.__mxHouseF = {
+        q: '',
+        bldg: 'all',
+        project: 'all',
+        occ: 'all',
+        empStatus: 'all',
+        floor: 'all',
+        aptState: 'all'
       });
-      const occ = STATE.beds.filter(b=>b.emp_no).length;
-      const pctAll = STATE.beds.length?Math.round(occ/STATE.beds.length*100):0;
+      // Keep building filter synced with chipFilter if user clicked a building chip
+      const allBedsRaw = STATE.beds || [];
+      const bldgs = [...new Set(allBedsRaw.map(b => String(b.bldg || '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
+      if (chipFilter !== 'all' && bldgs.includes(chipFilter) && HF.bldg !== chipFilter) {
+        HF.bldg = chipFilter;
+      }
+
+      const isSingleBed = b => !b.emp_no && String(b.remarks || '').trim().toUpperCase() === 'SINGLE';
+      const bedState = b => b.emp_no ? 'occupied' : (isSingleBed(b) ? 'single' : 'vacant');
+      const getBedEmp = b => b.emp_no ? findEmpByNo(b.emp_no) : null;
+      const getEmpProj = emp => emp ? String(emp.project || emp.dept || '').trim() : '';
+      const getEmpStat = emp => emp ? String(emp.status || '').trim() : '';
+
+      // Dynamic option lists strictly from ACTUAL loaded data
+      const projects = [...new Set(allBedsRaw.map(b => getEmpProj(getBedEmp(b))).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+      const empStatuses = [...new Set(allBedsRaw.map(b => getEmpStat(getBedEmp(b))).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+      const floors = [...new Set(allBedsRaw.map(b => String(b.floor || '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
+
+      // Normalize stale selections if data refreshed
+      if (HF.bldg !== 'all' && !bldgs.includes(HF.bldg)) HF.bldg = 'all';
+      if (HF.project !== 'all' && !projects.includes(HF.project)) HF.project = 'all';
+      if (HF.empStatus !== 'all' && !empStatuses.includes(HF.empStatus)) HF.empStatus = 'all';
+      if (HF.floor !== 'all' && !floors.includes(HF.floor)) HF.floor = 'all';
+
+      const qNorm = String(HF.q || '').trim().toLowerCase().replace(/^#/, '');
+      const hasBedCriteria = (HF.project !== 'all' || HF.occ !== 'all' || HF.empStatus !== 'all');
+      const hasAnyFilter = Boolean(qNorm) || HF.bldg !== 'all' || HF.project !== 'all' || HF.occ !== 'all' || HF.empStatus !== 'all' || HF.floor !== 'all' || HF.aptState !== 'all';
+
+      // Group ALL beds into apartments first so apartment-level metrics & capacity stay accurate
+      const allFlatsMap = {};
+      allBedsRaw.forEach(b => {
+        const key = `${b.bldg}__${b.flat}`;
+        if (!allFlatsMap[key]) allFlatsMap[key] = { key, bldg: b.bldg, flat: b.flat, floor: b.floor || '', beds: [] };
+        allFlatsMap[key].beds.push(b);
+      });
+
+      const matchBedQuery = (b) => {
+        if (!qNorm) return true;
+        const emp = getBedEmp(b);
+        const hay = [
+          b.emp_no,
+          emp ? emp.no : '',
+          emp ? empName(emp) : '',
+          emp ? emp.name_ar : '',
+          emp ? emp.name : '',
+          b.bldg,
+          `building ${b.bldg}`,
+          `مبنى ${b.bldg}`,
+          b.flat,
+          `apartment ${b.flat}`,
+          `apt ${b.flat}`,
+          `شقة ${b.flat}`,
+          b.room,
+          b.floor
+        ].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(qNorm);
+      };
+
+      const matchAptQuery = (f) => {
+        if (!qNorm) return false;
+        const aptHay = [
+          f.bldg,
+          `building ${f.bldg}`,
+          `مبنى ${f.bldg}`,
+          f.flat,
+          `apartment ${f.flat}`,
+          `apt ${f.flat}`,
+          `شقة ${f.flat}`,
+          f.floor
+        ].filter(Boolean).join(' ').toLowerCase();
+        return aptHay.includes(qNorm);
+      };
+
+      const matchBedFilters = (b) => {
+        const emp = getBedEmp(b);
+        if (HF.occ !== 'all' && bedState(b) !== HF.occ) return false;
+        if (HF.project !== 'all' && getEmpProj(emp) !== HF.project) return false;
+        if (HF.empStatus !== 'all' && getEmpStat(emp) !== HF.empStatus) return false;
+        return true;
+      };
+
+      // Build filtered apartments & rooms
+      const flats = {};
+      const matchedBedIds = new Set();
+      let visBedsCount = 0;
+      let visOccCount = 0;
+      let visVacantCount = 0;
+
+      Object.values(allFlatsMap).forEach(f => {
+        if (HF.bldg !== 'all' && String(f.bldg) !== HF.bldg) return;
+        if (HF.floor !== 'all' && f.beds.every(b => String(b.floor || '').trim() !== HF.floor)) return;
+
+        // Compute true apartment occupancy state before bed-level filter
+        const tSingle = f.beds.filter(isSingleBed).length;
+        const tEffTotal = Math.max(1, f.beds.length - tSingle);
+        const tOcc = f.beds.filter(b => b.emp_no).length;
+        const isFullApt = (tOcc >= tEffTotal);
+        if (HF.aptState === 'full' && !isFullApt) return;
+        if (HF.aptState === 'available' && isFullApt) return;
+
+        const aptMatchesQ = matchAptQuery(f);
+        let bedsForApt = f.beds;
+        if (HF.floor !== 'all') {
+          bedsForApt = bedsForApt.filter(b => String(b.floor || '').trim() === HF.floor);
+        }
+
+        if (hasBedCriteria || (qNorm && !aptMatchesQ)) {
+          bedsForApt = bedsForApt.filter(b => {
+            const okF = matchBedFilters(b);
+            const okQ = !qNorm || aptMatchesQ || matchBedQuery(b);
+            if (okF && okQ && qNorm && !aptMatchesQ) matchedBedIds.add(String(b.id));
+            return okF && okQ;
+          });
+        }
+
+        if (!bedsForApt.length) return;
+
+        const rooms = {};
+        bedsForApt.forEach(b => {
+          if (!rooms[b.room]) rooms[b.room] = [];
+          rooms[b.room].push(b);
+          visBedsCount++;
+          if (b.emp_no) visOccCount++;
+          else if (!isSingleBed(b)) visVacantCount++;
+        });
+        flats[f.key] = {
+          bldg: f.bldg,
+          flat: f.flat,
+          rooms,
+          allBeds: f.beds,
+          trueOcc: tOcc,
+          trueSingle: tSingle,
+          trueEffTotal: tEffTotal
+        };
+      });
+
+      const totalApts = Object.keys(allFlatsMap).length;
+      const visApts = Object.keys(flats).length;
+      const pctVis = visBedsCount ? Math.round(visOccCount / visBedsCount * 100) : 0;
+
+      const activeLabels = [];
+      if (qNorm) activeLabels.push(`${t('Search','بحث')}: "${HF.q.trim()}"`);
+      if (HF.bldg !== 'all') activeLabels.push(`${t('Building','مبنى')} ${HF.bldg}`);
+      if (HF.project !== 'all') activeLabels.push(`${t('Project','المشروع')}: ${HF.project}`);
+      if (HF.occ !== 'all') {
+        const occMap = { occupied: t('Occupied','مشغولة'), vacant: t('Vacant','شاغرة'), single: t('Single Room','غرفة فردية') };
+        activeLabels.push(occMap[HF.occ] || HF.occ);
+      }
+      if (HF.empStatus !== 'all') activeLabels.push(`${t('Status','الحالة')}: ${HF.empStatus}`);
+      if (HF.floor !== 'all') activeLabels.push(`${t('Floor','الطابق')}: ${HF.floor}`);
+      if (HF.aptState !== 'all') activeLabels.push(HF.aptState === 'full' ? t('Full Apartments','شقق مكتملة') : t('Space Available','يوجد شاغر'));
+
       html = `
         <div class="kpis view-in">
-          <div class="kpi"><div><b class="num">${Object.keys(flats).length}</b><small>${t('Apartments','الشقق المعروضة')}</small></div><div class="kpi-ico">🏢</div></div>
-          <div class="kpi acc"><div><b class="num">${STATE.beds.length}</b><small>${t('Total Beds','إجمالي الأسِرّة')}</small></div><div class="kpi-ico">🛏️</div></div>
-          <div class="kpi warn"><div><b class="num">${occ} <span style="font-size:14px;color:var(--muted)">(${pctAll}%)</span></b><small>${t('Occupied','مشغولة')}</small></div><div class="kpi-ico">👤</div></div>
-          <div class="kpi"><div><b class="num">${STATE.beds.length-occ}</b><small>${t('Vacant Ready','شاغرة وجاهزة')}</small></div><div class="kpi-ico">✨</div></div>
+          <div class="kpi"><div><b class="num">${visApts}${hasAnyFilter ? ` <span style="font-size:13px;color:var(--muted)">/ ${totalApts}</span>` : ''}</b><small>${t('Apartments','الشقق المعروضة')}</small></div><div class="kpi-ico">🏢</div></div>
+          <div class="kpi acc"><div><b class="num">${visBedsCount}${hasAnyFilter ? ` <span style="font-size:13px;color:var(--muted)">/ ${allBedsRaw.length}</span>` : ''}</b><small>${t('Total Beds','إجمالي الأسِرّة')}</small></div><div class="kpi-ico">🛏️</div></div>
+          <div class="kpi warn"><div><b class="num">${visOccCount} <span style="font-size:14px;color:var(--muted)">(${pctVis}%)</span></b><small>${t('Occupied','مشغولة')}</small></div><div class="kpi-ico">👤</div></div>
+          <div class="kpi"><div><b class="num">${visVacantCount}</b><small>${t('Vacant Ready','شاغرة وجاهزة')}</small></div><div class="kpi-ico">✨</div></div>
         </div>
-        <div class="fbar view-in">
-          <div class="fbar-left">
-            <button class="chip${chipFilter==='all'?' on':''}" data-ch="all">${t('All Buildings','جميع المباني')}</button>
-            ${bldgs.map(b=>`<button class="chip${chipFilter===b?' on':''}" data-ch="${esc(b)}">${t('Building','مبنى')} ${esc(b)}</button>`).join('')}
+
+        <div class="mx-hf-panel view-in" id="mxHfPanel">
+          <div class="mx-hf-row1">
+            <div class="mx-hf-search-wrap">
+              <span class="mx-hf-search-ico">🔍</span>
+              <input type="text" id="mxHfSearch" class="mx-hf-search" value="${esc(HF.q)}" placeholder="${t('Search name, #ID, building, or apartment...','ابحث بالاسم، الرقم الوظيفي، المبنى، أو رقم الشقة...')}" autocomplete="off">
+              ${HF.q ? `<button type="button" class="mx-hf-clear-q" id="mxHfClearQ" title="${t('Clear search','مسح البحث')}">×</button>` : ''}
+            </div>
+            <div class="mx-hf-meta">
+              <span class="mx-hf-count">${visApts} ${t('apts','شقة')} • ${visBedsCount} ${t('beds','سرير')}</span>
+              <button type="button" class="mx-hf-reset${hasAnyFilter ? ' active' : ''}" id="mxHfReset" ${hasAnyFilter ? '' : 'disabled'}>↺ ${t('Reset Filters','إعادة ضبط الفلاتر')}</button>
+            </div>
           </div>
-          <span class="badge b-ok">${t('Click any occupied bed to open profile','اضغط على أي سرير مشغول لفتح الملف')}</span>
+
+          <div class="mx-hf-grid">
+            <div class="mx-hf-field">
+              <label for="mxHfProj">${t('Project / Dept','المشروع / القسم')}</label>
+              <select id="mxHfProj" class="mx-hf-select${HF.project !== 'all' ? ' has-val' : ''}">
+                <option value="all">${t('All Projects','جميع المشاريع')}</option>
+                ${projects.map(p => `<option value="${esc(p)}"${HF.project === p ? ' selected' : ''}>${esc(p)}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="mx-hf-field">
+              <label for="mxHfOcc">${t('Bed Status','حالة السرير')}</label>
+              <select id="mxHfOcc" class="mx-hf-select${HF.occ !== 'all' ? ' has-val' : ''}">
+                <option value="all">${t('All Beds','جميع الأسِرّة')}</option>
+                <option value="occupied"${HF.occ === 'occupied' ? ' selected' : ''}>${t('Occupied','مشغول')}</option>
+                <option value="vacant"${HF.occ === 'vacant' ? ' selected' : ''}>${t('Vacant Ready','شاغر جاهز')}</option>
+                <option value="single"${HF.occ === 'single' ? ' selected' : ''}>${t('Single Room','غرفة فردية')}</option>
+              </select>
+            </div>
+
+            ${empStatuses.length ? `
+            <div class="mx-hf-field">
+              <label for="mxHfEmpSt">${t('Resident Status','حالة الموظف')}</label>
+              <select id="mxHfEmpSt" class="mx-hf-select${HF.empStatus !== 'all' ? ' has-val' : ''}">
+                <option value="all">${t('All Statuses','جميع الحالات')}</option>
+                ${empStatuses.map(st => `<option value="${esc(st)}"${HF.empStatus === st ? ' selected' : ''}>${esc(st)}</option>`).join('')}
+              </select>
+            </div>` : ''}
+
+            ${floors.length ? `
+            <div class="mx-hf-field">
+              <label for="mxHfFloor">${t('Floor','الطابق')}</label>
+              <select id="mxHfFloor" class="mx-hf-select${HF.floor !== 'all' ? ' has-val' : ''}">
+                <option value="all">${t('All Floors','جميع الطوابق')}</option>
+                ${floors.map(fl => `<option value="${esc(fl)}"${HF.floor === fl ? ' selected' : ''}>${esc(fl)}</option>`).join('')}
+              </select>
+            </div>` : ''}
+
+            <div class="mx-hf-field">
+              <label for="mxHfAptSt">${t('Apartment','حالة الشقة')}</label>
+              <select id="mxHfAptSt" class="mx-hf-select${HF.aptState !== 'all' ? ' has-val' : ''}">
+                <option value="all">${t('All Apartments','جميع الشقق')}</option>
+                <option value="available"${HF.aptState === 'available' ? ' selected' : ''}>${t('Space Available','يوجد شاغر')}</option>
+                <option value="full"${HF.aptState === 'full' ? ' selected' : ''}>${t('Full','مكتملة')}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mx-hf-bldg-row">
+            <div class="fbar-left">
+              <button class="chip${HF.bldg === 'all' ? ' on' : ''}" data-hbldg="all">${t('All Buildings','جميع المباني')}</button>
+              ${bldgs.map(b => `<button class="chip${HF.bldg === b ? ' on' : ''}" data-hbldg="${esc(b)}">${t('Building','مبنى')} ${esc(b)}</button>`).join('')}
+            </div>
+            <span class="badge b-ok">${t('Click any occupied bed to open profile','اضغط على أي سرير مشغول لفتح الملف')}</span>
+          </div>
         </div>
+
         <div class="apt-grid view-in">
-          ${Object.values(flats).map(f=>{
-            const allBeds=Object.values(f.rooms).flat();
-            const isSingleBed=b=>!b.emp_no&&String(b.remarks||'').trim().toUpperCase()==='SINGLE';
-            const fSingle=allBeds.filter(isSingleBed).length;
-            const fEffTotal=Math.max(1, allBeds.length - fSingle);
-            const fOcc=allBeds.filter(b=>b.emp_no).length;
-            const fPct=allBeds.length?Math.min(100, Math.round(fOcc/fEffTotal*100)):0;
-            const circ=2*Math.PI*21, dash=(circ*fPct/100).toFixed(1);
-            const ringColor=fPct===100?'#fbbf24':'#fbbf24';
+          ${visApts === 0 ? `
+            <div class="mx-hf-empty">
+              <div class="mx-hf-empty-ico">🔍</div>
+              <h3>${t('No matching accommodation records','لا توجد نتائج مطابقة في السكن')}</h3>
+              <p>${activeLabels.length ? `${t('Active filters: ','الفلاتر النشطة: ')}${activeLabels.map(esc).join(' • ')}` : t('Try adjusting your search or resetting filters.','جرّب تعديل كلمات البحث أو إعادة ضبط الفلاتر.')}</p>
+              <button type="button" class="btn pri" id="mxHfEmptyReset">↺ ${t('Reset All Filters','إعادة ضبط جميع الفلاتر')}</button>
+            </div>
+          ` : Object.values(flats).map(f => {
+            const allBeds = f.allBeds;
+            const fSingle = f.trueSingle;
+            const fOcc = f.trueOcc;
+            const fPct = allBeds.length ? Math.min(100, Math.round(fOcc / f.trueEffTotal * 100)) : 0;
+            const circ = 2 * Math.PI * 21, dash = (circ * fPct / 100).toFixed(1);
+            const ringColor = '#fbbf24';
             return `
             <div class="apt-card">
               <div class="apt-head">
@@ -8486,32 +8917,33 @@ body, #app, #mainCol, #content{
                 </div>
               </div>
               <div class="apt-body">
-                ${Object.entries(f.rooms).map(([room,rBeds])=>`
+                ${Object.entries(f.rooms).map(([room, rBeds]) => `
                   <div class="room-box">
                     <div class="room-hd">
-                      <span>🚪 ${t('Room','غرفة')} ${esc(String(room||'').replace(/^(room|غرفة)\s*/i,''))}</span>
-                      ${rBeds.some(isSingleBed) ? `<span class="badge" style="background:rgba(217,119,6,.14);color:#b45309;border:1px solid rgba(217,119,6,.32)">🔒 ${t('Single Room','غرفة فردية')}</span>` : `<span class="badge b-neu num">${rBeds.filter(x=>x.emp_no).length}/${rBeds.length}</span>`}
+                      <span>🚪 ${t('Room','غرفة')} ${esc(String(room || '').replace(/^(room|غرفة)\s*/i, ''))}</span>
+                      ${rBeds.some(isSingleBed) ? `<span class="badge" style="background:rgba(217,119,6,.14);color:#b45309;border:1px solid rgba(217,119,6,.32)">🔒 ${t('Single Room','غرفة فردية')}</span>` : `<span class="badge b-neu num">${rBeds.filter(x => x.emp_no).length}/${rBeds.length}</span>`}
                     </div>
                     <div class="bed-slots">
-                      ${rBeds.map(b=>{
-                        if(b.emp_no){
-                          const emp=findEmpByNo(b.emp_no);
-                          return `<div class="bed-slot occ" data-bed-id="${esc(b.id)}" data-emp-no="${esc(b.emp_no||'')}" ${emp?`data-emp="${emp.id}"`:''}>
-                            <div class="bed-mini-av" style="background:${avatarGrad(b.emp_no)}">${emp?.photo?`<img src="${safeImgUrl(emp.photo)}" alt="">`:esc(emp?initials(emp):b.emp_no.slice(-2))}</div>
-                            <div class="bed-slot-info"><b>${esc(emp?empName(emp):('#'+b.emp_no))}</b><small class="num">#${esc(b.emp_no)}</small></div>
+                      ${rBeds.map(b => {
+                        const hl = matchedBedIds.has(String(b.id)) ? ' mx-hf-match' : '';
+                        if (b.emp_no) {
+                          const emp = findEmpByNo(b.emp_no);
+                          return `<div class="bed-slot occ${hl}" data-bed-id="${esc(b.id)}" data-emp-no="${esc(b.emp_no || '')}" ${emp ? `data-emp="${emp.id}"` : ''}>
+                            <div class="bed-mini-av" style="background:${avatarGrad(b.emp_no)}">${emp?.photo ? `<img src="${safeImgUrl(emp.photo)}" alt="">` : esc(emp ? initials(emp) : String(b.emp_no).slice(-2))}</div>
+                            <div class="bed-slot-info"><b>${esc(emp ? empName(emp) : ('#' + b.emp_no))}</b><small class="num">#${esc(b.emp_no)}</small></div>
                           </div>`;
                         }
-                        if(isSingleBed(b)){
-                          return `<div class="bed-slot free" data-bed-id="${esc(b.id)}" data-single="1" style="cursor:pointer;border-style:solid;border-color:rgba(217,119,6,.42);background:rgba(217,119,6,.08);color:#92400e"><span style="font-size:17px">🔒</span><div class="bed-slot-info"><b>${t('Single Room','غرفة فردية')}</b><small>${t('Second bed not used','السرير الثاني محجوز')}</small></div></div>`;
+                        if (isSingleBed(b)) {
+                          return `<div class="bed-slot free${hl}" data-bed-id="${esc(b.id)}" data-single="1" style="cursor:pointer;border-style:solid;border-color:rgba(217,119,6,.42);background:rgba(217,119,6,.08);color:#92400e"><span style="font-size:17px">🔒</span><div class="bed-slot-info"><b>${t('Single Room','غرفة فردية')}</b><small>${t('Second bed not used','السرير الثاني محجوز')}</small></div></div>`;
                         }
-                        return `<div class="bed-slot free" data-bed-id="${esc(b.id)}" style="cursor:pointer"><span style="font-size:17px">🛏️</span><div class="bed-slot-info"><b>${t('Vacant','شاغر')}</b><small>${t('Ready to assign','جاهز للتسكين')}</small></div></div>`;
+                        return `<div class="bed-slot free${hl}" data-bed-id="${esc(b.id)}" style="cursor:pointer"><span style="font-size:17px">🛏️</span><div class="bed-slot-info"><b>${t('Vacant','شاغر')}</b><small>${t('Ready to assign','جاهز للتسكين')}</small></div></div>`;
                       }).join('')}
                     </div>
                   </div>`).join('')}
               </div>
               <div class="apt-foot">
-                <span>${t(`${fOcc} occupied • ${allBeds.length-fOcc-fSingle} free${fSingle?` • ${fSingle} single`:''}`,`${fOcc} مشغول • ${allBeds.length-fOcc-fSingle} شاغر${fSingle?` • ${fSingle} فردية`:''}`)}</span>
-                <span class="badge ${fOcc===allBeds.length?'b-warn':'b-ok'}">${fOcc===allBeds.length?t('Full','مكتملة'):t('Space Available','يوجد شاغر')}</span>
+                <span>${t(`${fOcc} occupied • ${allBeds.length - fOcc - fSingle} free${fSingle ? ` • ${fSingle} single` : ''}`, `${fOcc} مشغول • ${allBeds.length - fOcc - fSingle} شاغر${fSingle ? ` • ${fSingle} فردية` : ''}`)}</span>
+                <span class="badge ${fOcc >= f.trueEffTotal ? 'b-warn' : 'b-ok'}">${fOcc >= f.trueEffTotal ? t('Full','مكتملة') : t('Space Available','يوجد شاغر')}</span>
               </div>
             </div>`;
           }).join('')}
@@ -9386,7 +9818,7 @@ body, #app, #mainCol, #content{
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.82] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.85] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -9649,8 +10081,54 @@ body, #app, #mainCol, #content{
         const k = btn.getAttribute('data-b2-done');
         if(!window._b2Dismissed) window._b2Dismissed = new Set();
         window._b2Dismissed.add(k);
-        try{ sessionStorage.setItem('b2_dismissed', JSON.stringify([...window._b2Dismissed])); }catch(_){}
+        try{ localStorage.setItem('b2_dismissed_v1', JSON.stringify([...window._b2Dismissed])); }catch(_){}
         render();
+      });
+    });
+    const b2Clr = el.querySelector('#b2ClearAllBtn');
+    if(b2Clr){
+      b2Clr.addEventListener('click', ()=>{
+        if(!window._b2Dismissed) window._b2Dismissed = new Set();
+        el.querySelectorAll('[data-b2-done]').forEach(b => {
+          const k = b.getAttribute('data-b2-done');
+          if(k) window._b2Dismissed.add(k);
+        });
+        // Also dismiss every remaining visible/unrendered alert in current inbox
+        try {
+          const emps = (STATE && STATE.employees) || [];
+          emps.forEach(e => { if(!isEmpInactive(e)){ const d=daysLeft(e.civil_exp); if(d!==null && d<=30) window._b2Dismissed.add('cid-'+e.id); } });
+          ((STATE && STATE.gate) || []).forEach(g => { const e=findEmpByNo(g.emp_no); if(!isEmpInactive(e)){ const d=daysLeft(g.gp_expiry); if(d!==null && d<=30) window._b2Dismissed.add('gp-'+(g.gp_no||g.emp_no)); } });
+          ((STATE && STATE.fleet) || []).forEach(v => { const d=daysLeft(v.reg_expiry); if(d!==null && d<=30) window._b2Dismissed.add('fl-'+(v.plate||v.vehicle)); });
+          localStorage.setItem('b2_dismissed_v1', JSON.stringify([...window._b2Dismissed]));
+        }catch(_){}
+        render();
+      });
+    }
+    const b2Res = el.querySelector('#b2RestoreBtn');
+    if(b2Res){
+      b2Res.addEventListener('click', ()=>{
+        window._b2Dismissed = new Set();
+        try{ localStorage.removeItem('b2_dismissed_v1'); sessionStorage.removeItem('b2_dismissed'); }catch(_){}
+        render();
+      });
+    }
+    el.querySelectorAll('[data-b2-edit]').forEach(btn => {
+      btn.addEventListener('click', (ev)=>{
+        ev.stopPropagation();
+        const k = btn.getAttribute('data-b2-edit') || '';
+        const empId = btn.getAttribute('data-b2-emp') || '';
+        if(k.startsWith('fl-')){
+          if(window.MaxHRMNativeEdit && typeof window.MaxHRMNativeEdit.openFleet === 'function') window.MaxHRMNativeEdit.openFleet();
+          else go('fleet');
+        } else if(k.startsWith('gp-')){
+          go('gate');
+        } else if(empId){
+          const profBtn = el.querySelector('[data-emp="' + empId + '"]');
+          if(profBtn) profBtn.click();
+          else go('employees');
+        } else {
+          go('expiries');
+        }
       });
     });
     if(curScreen==='employees'){
@@ -9717,6 +10195,51 @@ body, #app, #mainCol, #content{
       });
     }
     el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{chipFilter=b.dataset.ch;render();});
+    if (curScreen === 'housing') {
+      const HF = window.__mxHouseF || (window.__mxHouseF = { q:'', bldg:'all', project:'all', occ:'all', empStatus:'all', floor:'all', aptState:'all' });
+      const resetHouse = () => {
+        HF.q = ''; HF.bldg = 'all'; HF.project = 'all'; HF.occ = 'all'; HF.empStatus = 'all'; HF.floor = 'all'; HF.aptState = 'all';
+        chipFilter = 'all';
+        render();
+      };
+      const qInp = el.querySelector('#mxHfSearch');
+      if (qInp) {
+        if (window.__mxHouseQFocus) {
+          qInp.focus();
+          const pos = Math.min(qInp.value.length, Number(window.__mxHouseQCaret ?? qInp.value.length));
+          try { qInp.setSelectionRange(pos, pos); } catch(_){}
+        }
+        let _ht;
+        qInp.addEventListener('input', () => {
+          HF.q = qInp.value;
+          window.__mxHouseQFocus = true;
+          window.__mxHouseQCaret = qInp.selectionStart ?? qInp.value.length;
+          clearTimeout(_ht);
+          _ht = setTimeout(() => render(), 130);
+        });
+        qInp.addEventListener('blur', () => {
+          window.__mxHouseQFocus = false;
+        });
+      }
+      const cq = el.querySelector('#mxHfClearQ');
+      if (cq) cq.onclick = () => { HF.q = ''; window.__mxHouseQFocus = true; window.__mxHouseQCaret = 0; render(); };
+      const bindSel = (selId, key) => {
+        const sel = el.querySelector(selId);
+        if (sel) sel.onchange = () => { HF[key] = sel.value; window.__mxHouseQFocus = false; render(); };
+      };
+      bindSel('#mxHfProj', 'project');
+      bindSel('#mxHfOcc', 'occ');
+      bindSel('#mxHfEmpSt', 'empStatus');
+      bindSel('#mxHfFloor', 'floor');
+      bindSel('#mxHfAptSt', 'aptState');
+      el.querySelectorAll('[data-hbldg]').forEach(btn => {
+        btn.onclick = () => { HF.bldg = btn.dataset.hbldg; chipFilter = HF.bldg; window.__mxHouseQFocus = false; render(); };
+      });
+      const r1 = el.querySelector('#mxHfReset');
+      if (r1) r1.onclick = () => { window.__mxHouseQFocus = false; resetHouse(); };
+      const r2 = el.querySelector('#mxHfEmptyReset');
+      if (r2) r2.onclick = () => { window.__mxHouseQFocus = false; resetHouse(); };
+    }
     el.querySelectorAll('[data-drole]').forEach(b=>b.onclick=()=>{dailyRole=b.dataset.drole;render();});
     el.querySelectorAll('[data-rtype]').forEach(b=>b.onclick=()=>{REP_CFG.type=b.dataset.rtype;render();});
     el.querySelectorAll('[data-rpreset]').forEach(b=>b.onclick=()=>{applyRepPreset(b.dataset.rpreset);render();});
@@ -11153,6 +11676,8 @@ body, #app, #mainCol, #content{
   }
 
   function animateTicker(el){
+    // Disabled permanently in v4.85: KPI numbers always display exact live values immediately
+    return;
     if(REDUCED) return;
     const current = (el.textContent || '').trim();
     if(!current || el.dataset.muTickVal === current) return;
@@ -11212,7 +11737,7 @@ body, #app, #mainCol, #content{
     });
 
     // Number Tickers
-    root.querySelectorAll(TICK_SELECTOR).forEach(animateTicker);
+    // v4.85: plain exact KPI numbers (no ticker rewrite)
   }
 
   // --- 3. Subtle Spotlight mouse tracking on KPI cards ---
@@ -11531,6 +12056,8 @@ body, #app, #mainCol, #content{
   // 1. NumberFlow-style Rolling Digit Reels
   // =========================================================
   function buildNumberFlow(el){
+    // Disabled permanently in v4.85: prevents 0123456789 strip race with animateTicker
+    return;
     if(el.dataset.nfDone) return;
     const raw = (el.textContent || '').trim();
     // Skip non-numeric tokens like "CSV" or long sentences
@@ -11713,7 +12240,7 @@ body, #app, #mainCol, #content{
   function enhance(){
     const content = document.getElementById('content');
     if(!content) return;
-    content.querySelectorAll('.kpi b.num, .eos-big').forEach(buildNumberFlow);
+    // v4.85: plain exact KPI numbers (no rolling 0123456789 digit strips)
     decorateTremorBars(content);
   }
 
@@ -11774,7 +12301,7 @@ body, #app, #mainCol, #content{
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.82V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.82V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.85V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.85V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -12538,7 +13065,7 @@ body, #app, #mainCol, #content{
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.82] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.85] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -15725,7 +16252,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.82';
+  const CURRENT_VERSION = '4.85';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -17482,7 +18009,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.82] handled by MutationObserver directly below */
+  /* [v4.85] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -20397,7 +20924,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '4.82',
+      version: '4.85',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -20770,7 +21297,7 @@ html[data-theme="dark"] .mx47-st-term {
         : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
       bodyHtml =
         '<div class="mx-own-grid">'
-        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.82</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.85</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
         + '</div>'
@@ -20880,7 +21407,7 @@ html[data-theme="dark"] .mx47-st-term {
 </script>
 
 <style id="maxhrmFinalMobileScrollV481CSS">
-/* v4.82: Final-cascade lock for smooth iOS/Android drawer scrolling */
+/* v4.85: Final-cascade lock for smooth iOS/Android drawer scrolling */
 @media (max-width: 900px){
   html body #side{
     position:fixed !important;
