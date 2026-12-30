@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v4.92] removed blocking dark !important override so all 5 palettes work natively */
+/* [v4.94] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v4.92] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v4.94] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v4.92 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v4.94 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v4.92 contrast & native control alignment --- */
+/* --- v4.94 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v4.92: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v4.94: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v4.92 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v4.94 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v4.92 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v4.94 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v4.92 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v4.94 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v4.92 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v4.94 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v4.92 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v4.94 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v4.92 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v4.94 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6992,7 +6992,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v4.92 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v4.94 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7107,7 +7107,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v4.92: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v4.94: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7220,7 +7220,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmRedesignPolishV478CSS">
-/* v4.92: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
+/* v4.94: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
 @media (min-width: 901px){
   #topbar #cmdOpen{display:none !important}
 }
@@ -7232,7 +7232,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmQuietPrecisionV479CSS">
-/* v4.92: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
+/* v4.94: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
 :root{
   --qp-bg:#f4f6f8;
   --qp-card:#ffffff;
@@ -7414,7 +7414,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="maxhrmMobileScrollFixV480CSS">
-/* v4.92: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
+/* v4.94: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
 @media (max-width: 900px){
   #side{
     position:fixed !important;
@@ -7468,7 +7468,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="mxHousingFiltersV485CSS">
-/* Accommodation Search & Multi-Filters (v4.92) */
+/* Accommodation Search & Multi-Filters (v4.94) */
 .mx-hf-panel {
   background: var(--card);
   border: 1px solid var(--line);
@@ -7507,7 +7507,7 @@ body, #app, #mainCol, #content{
   border-radius: 11px;
   border: 1px solid var(--line);
   background: var(--card-alt);
-  color: var(--text);
+  color: var(--ink);
   font-size: 13.2px;
   font-family: inherit;
   padding-inline-start: 36px;
@@ -7530,7 +7530,7 @@ body, #app, #mainCol, #content{
   border-radius: 999px;
   border: none;
   background: rgba(148, 163, 184, 0.18);
-  color: var(--text);
+  color: var(--ink);
   font-size: 14px;
   line-height: 1;
   cursor: pointer;
@@ -7608,7 +7608,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--card-alt);
-  color: var(--text);
+  color: var(--ink);
   font-size: 12.5px;
   font-weight: 600;
   font-family: inherit;
@@ -7651,7 +7651,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
 .mx-hf-empty h3 {
   margin: 0;
   font-size: 16px;
-  color: var(--text);
+  color: var(--ink);
 }
 .mx-hf-empty p {
   margin: 0;
@@ -7685,7 +7685,7 @@ html:not([data-theme="dark"]) .mx-hf-reset.active {
 .mx47-act-btn {
   border: 1px solid rgba(148, 163, 184, 0.34);
   background: rgba(148, 163, 184, 0.12);
-  color: var(--text, #e2e8f0);
+  color: var(--ink);
   font-size: 11px;
   font-weight: 700;
   padding: 4px 8px;
@@ -7796,7 +7796,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
   border-radius: 10px;
   border: 1px solid rgba(217, 119, 6, 0.35);
   background: rgba(217, 119, 6, 0.10);
-  color: var(--text);
+  color: var(--ink);
   margin: 8px 0;
 }
 .mx-sr-note.ok {
@@ -7845,7 +7845,7 @@ html:not([data-theme="dark"]) .mx47-act-btn.wa {
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--card-alt);
-  color: var(--text);
+  color: var(--ink);
   font-size: 11.8px;
   font-weight: 700;
   font-family: inherit;
@@ -7886,7 +7886,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 16px;
-  color: var(--text);
+  color: var(--ink);
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
 }
 .mx-sx-mhd {
@@ -7947,7 +7947,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
 .mx-tb-ov.open { display: flex; }
 .mx-tb-shell {
   width: min(1180px, 100%); max-height: 92vh;
-  background: var(--bg, #0b1220); color: var(--text, #e2e8f0);
+  background: var(--bg, #0b1220); color: var(--ink);
   border: 1px solid var(--line); border-radius: 18px;
   display: flex; flex-direction: column; overflow: hidden;
   box-shadow: 0 24px 64px rgba(0,0,0,0.5);
@@ -7956,7 +7956,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line);
 }
-.mx-tb-hd h2 { margin: 0; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.mx-tb-hd h2 { margin: 0; font-size: 16px; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
 .mx-tb-pill {
   font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--card-alt);
@@ -7972,13 +7972,14 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
   padding: 12px 14px; margin-bottom: 12px;
 }
-.mx-tb-card h3 { margin: 0 0 10px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mx-tb-card h3 { margin: 0 0 10px; font-size: 13.5px; color: var(--ink); display: flex; justify-content: flex-start; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mx-tb-card h3 > button { margin-inline-start: auto; }
 .mx-tb-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 9px; }
 .mx-tb-fld { display: flex; flex-direction: column; gap: 4px; }
 .mx-tb-fld label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
 .mx-tb-inp, .mx-tb-sel {
   height: 36px; border-radius: 9px; border: 1px solid var(--line);
-  background: var(--card-alt); color: var(--text); font-family: inherit;
+  background: var(--card-alt); color: var(--ink); font-family: inherit;
   font-size: 12.6px; padding: 0 9px; box-sizing: border-box; outline: none;
 }
 .mx-tb-inp:focus, .mx-tb-sel:focus { border-color: var(--mx-nav-accent, #2563eb); }
@@ -8001,7 +8002,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
 .mx-tb-mem.conflict { border-color: rgba(239,68,68,.55); background: rgba(239,68,68,.06); }
 .mx-tb-btn {
   height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line);
-  background: var(--card-alt); color: var(--text); font-family: inherit;
+  background: var(--card-alt); color: var(--ink); font-family: inherit;
   font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 .mx-tb-btn:hover { filter: brightness(1.08); }
@@ -8022,6 +8023,56 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
 @media (max-width: 860px) {
   .mx-tb-body { grid-template-columns: 1fr; }
 }
+</style>
+
+<style id="mxEmpPickerV494CSS">
+.mx-ep-wrap { position: relative; width: 100%; min-width: 170px; }
+.mx-ep-trigger {
+  width: 100%; height: 36px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--card-alt); color: var(--ink); font-family: inherit;
+  font-size: 12.6px; padding: 0 30px 0 9px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  cursor: pointer; text-align: start; overflow: hidden; white-space: nowrap;
+}
+html[dir="rtl"] .mx-ep-trigger { padding: 0 9px 0 30px; }
+.mx-ep-trigger:hover { border-color: var(--mx-nav-accent, #2563eb); }
+.mx-ep-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-ep-trigger .mx-ep-ph { color: var(--muted); }
+.mx-ep-clear {
+  position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%);
+  width: 20px; height: 20px; border-radius: 999px; border: 0;
+  background: rgba(148,163,184,0.22); color: var(--ink); font-size: 12px; line-height: 1;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+}
+.mx-ep-pop {
+  position: fixed; z-index: 100005; width: min(390px, calc(100vw - 24px)); max-height: 380px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line-strong, var(--line));
+  border-radius: 13px; box-shadow: 0 18px 48px rgba(0,0,0,0.48);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.mx-ep-hd {
+  padding: 8px; border-bottom: 1px solid var(--line); background: var(--card-alt);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.mx-ep-search {
+  width: 100%; box-sizing: border-box; height: 36px; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-family: inherit; font-size: 12.8px; padding: 0 10px; outline: none;
+}
+.mx-ep-search:focus { border-color: var(--mx-nav-accent, #2563eb); }
+.mx-ep-filt { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); }
+.mx-ep-filt label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 700; color: var(--ink); }
+.mx-ep-list { overflow-y: auto; max-height: 280px; padding: 4px; }
+.mx-ep-item {
+  width: 100%; border: 0; background: transparent; color: var(--ink); font-family: inherit;
+  text-align: start; padding: 7px 9px; border-radius: 8px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mx-ep-item:hover { background: rgba(56,189,248,0.14); }
+.mx-ep-item-main { min-width: 0; flex: 1; }
+.mx-ep-item-main b { display: block; font-size: 12.4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-ep-item-main small { display: block; font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-ep-empty { padding: 18px 12px; text-align: center; font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -8112,7 +8163,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.92</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v4.94</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -10183,7 +10234,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v4.92] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v4.94] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -12090,7 +12141,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   }
 
   function animateTicker(el){
-    // Disabled permanently in v4.92: KPI numbers always display exact live values immediately
+    // Disabled permanently in v4.94: KPI numbers always display exact live values immediately
     return;
     if(REDUCED) return;
     const current = (el.textContent || '').trim();
@@ -12151,7 +12202,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
     });
 
     // Number Tickers
-    // v4.92: plain exact KPI numbers (no ticker rewrite)
+    // v4.94: plain exact KPI numbers (no ticker rewrite)
   }
 
   // --- 3. Subtle Spotlight mouse tracking on KPI cards ---
@@ -12470,7 +12521,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   // 1. NumberFlow-style Rolling Digit Reels
   // =========================================================
   function buildNumberFlow(el){
-    // Disabled permanently in v4.92: prevents 0123456789 strip race with animateTicker
+    // Disabled permanently in v4.94: prevents 0123456789 strip race with animateTicker
     return;
     if(el.dataset.nfDone) return;
     const raw = (el.textContent || '').trim();
@@ -12654,7 +12705,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
   function enhance(){
     const content = document.getElementById('content');
     if(!content) return;
-    // v4.92: plain exact KPI numbers (no rolling 0123456789 digit strips)
+    // v4.94: plain exact KPI numbers (no rolling 0123456789 digit strips)
     decorateTremorBars(content);
   }
 
@@ -12701,7 +12752,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
     '🛏': { p: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>' },
     '💬': { p: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>' },
     '🌙': { p: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>' },
-    '☀': { p: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>' },
+    '☀': { p: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.94 4.94l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.94l-1.41 1.41"/>' },
     '🔍': { p: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>' },
     '📈': { p: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
     '🔒': { p: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
@@ -12715,7 +12766,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.92V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.92V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.94V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.94V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -13479,7 +13530,7 @@ html:not([data-theme="dark"]) .mx-sx-btn.imp { color: #0369a1; }
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v4.92] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v4.94] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -16697,7 +16748,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '4.92';
+  const CURRENT_VERSION = '4.94';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -18343,7 +18394,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
     }, 50);
   }
   
-  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v4.92) ----------
+  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v4.94) ----------
   function addDays90(isoDate){
     if (!isoDate) return '';
     const d = new Date(isoDate + 'T00:00:00Z');
@@ -18709,7 +18760,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v4.92] handled by MutationObserver directly below */
+  /* [v4.94] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -21629,7 +21680,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '4.92',
+      version: '4.94',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -22002,7 +22053,7 @@ html[data-theme="dark"] .mx47-st-term {
         : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
       bodyHtml =
         '<div class="mx-own-grid">'
-        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.92</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v4.94</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
         + '</div>'
@@ -22112,7 +22163,7 @@ html[data-theme="dark"] .mx47-st-term {
 </script>
 
 <style id="maxhrmFinalMobileScrollV481CSS">
-/* v4.92: Final-cascade lock for smooth iOS/Android drawer scrolling */
+/* v4.94: Final-cascade lock for smooth iOS/Android drawer scrolling */
 @media (max-width: 900px){
   html body #side{
     position:fixed !important;
@@ -22677,6 +22728,112 @@ html[data-theme="dark"] .mx47-st-term {
     return ov;
   }
 
+
+  function pickerBtnHtml(key, empId, placeholder){
+    const e = findEmp(empId);
+    const label = e ? empLabel(e) : '';
+    const sk = e ? empStatusKey(e) : '';
+    const badge = sk === 'leave' ? ' 🌴' : (sk === 'exit' ? ' ⛔' : '');
+    return `<div class="mx-ep-wrap">
+      <button type="button" class="mx-ep-trigger" data-tb-pick="${esc(key)}">
+        <span class="${e?'':'mx-ep-ph'}">${e ? ('🔍 ' + esc(label + badge)) : ('🔍 ' + esc(placeholder))}</span>
+      </button>
+      ${e ? `<button type="button" class="mx-ep-clear" data-tb-pick-clr="${esc(key)}" title="${tr('Clear','مسح')}">×</button>` : ''}
+    </div>`;
+  }
+
+  function closeEmpPop(){
+    const old = document.getElementById('mxEpPop');
+    if (old) old.remove();
+  }
+
+  function openEmpSearchPopover(anchorEl, onSelect){
+    closeEmpPop();
+    const pop = document.createElement('div');
+    pop.id = 'mxEpPop';
+    pop.className = 'mx-ep-pop';
+    let availOnly = true;
+    pop.innerHTML = `
+      <div class="mx-ep-hd">
+        <input type="text" class="mx-ep-search" id="mxEpInp" placeholder="${tr('Search name, #ID, job title, dept, phone...','ابحث بالاسم، الرقم الوظيفي، الوظيفة، القسم، الهاتف...')}" autocomplete="off">
+        <div class="mx-ep-filt">
+          <label><input type="checkbox" id="mxEpAvailOnly" checked> ${tr('Available only','المتاحون فقط')}</label>
+          <span id="mxEpCount"></span>
+        </div>
+      </div>
+      <div class="mx-ep-list" id="mxEpList"></div>`;
+    document.body.appendChild(pop);
+
+    const r = anchorEl.getBoundingClientRect();
+    const pw = pop.offsetWidth || 380;
+    const left = Math.max(10, Math.min(window.innerWidth - pw - 10, r.left));
+    const spaceBelow = window.innerHeight - r.bottom;
+    const top = spaceBelow > 240 ? (r.bottom + 6) : Math.max(10, r.top - Math.min(370, r.top - 10));
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+
+    const inp = pop.querySelector('#mxEpInp');
+    const chk = pop.querySelector('#mxEpAvailOnly');
+    const listEl = pop.querySelector('#mxEpList');
+    const cntEl = pop.querySelector('#mxEpCount');
+
+    const draw = () => {
+      const q = (inp.value || '').trim().toLowerCase().replace(/^#/, '');
+      const emps = getEmps().slice().sort((a,b) => {
+        const rank = e => empStatusKey(e) === 'ok' ? 0 : (empStatusKey(e) === 'leave' ? 1 : 2);
+        return rank(a) - rank(b);
+      });
+      const hits = emps.filter(e => {
+        const sk = empStatusKey(e);
+        if (availOnly && sk !== 'ok') return false;
+        if (!q) return true;
+        const hay = [
+          e.no, e.emp_no, e.en, e.name, e.ar, e.name_ar,
+          e.title, e.title_ar, e.dept, e.project, e.team, e.phone, e.civil
+        ].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+      cntEl.textContent = hits.length + ' ' + tr('found','نتيجة');
+      if (!hits.length) {
+        listEl.innerHTML = `<div class="mx-ep-empty">${tr('No matching employees. Uncheck "Available only" to see all.','لا يوجد موظفون مطابقون. ألغِ "المتاحون فقط" لعرض الجميع.')}</div>`;
+        return;
+      }
+      listEl.innerHTML = hits.slice(0, 60).map(e => {
+        const sk = empStatusKey(e);
+        const val = String(e.id || e.no);
+        const pill = sk === 'ok'
+          ? `<span class="mx-tb-pill ok">${tr('Available','متاح')}</span>`
+          : (sk === 'leave' ? `<span class="mx-tb-pill warn">${tr('On leave','إجازة')}</span>` : `<span class="mx-tb-pill bad">${tr('Inactive','غير نشط')}</span>`);
+        const sub = [e.title || e.title_ar, e.dept || e.project, e.phone].filter(Boolean).join(' • ');
+        return `<button type="button" class="mx-ep-item" data-ep-val="${esc(val)}">
+          <div class="mx-ep-item-main"><b>${esc(empLabel(e))}</b><small>${esc(sub || '—')}</small></div>
+          ${pill}
+        </button>`;
+      }).join('');
+      listEl.querySelectorAll('[data-ep-val]').forEach(btn => {
+        btn.onclick = () => { closeEmpPop(); onSelect(btn.getAttribute('data-ep-val')); };
+      });
+    };
+
+    inp.oninput = draw;
+    chk.onchange = () => { availOnly = chk.checked; draw(); };
+    inp.onkeydown = ev => {
+      if (ev.key === 'Escape') closeEmpPop();
+      if (ev.key === 'Enter') { const first = listEl.querySelector('[data-ep-val]'); if (first) first.click(); }
+    };
+    setTimeout(() => {
+      const onOut = ev => {
+        if (!pop.contains(ev.target) && !anchorEl.contains(ev.target)) {
+          closeEmpPop();
+          document.removeEventListener('mousedown', onOut);
+        }
+      };
+      document.addEventListener('mousedown', onOut);
+    }, 10);
+    draw();
+    inp.focus();
+  }
+
   function renderModal(){
     const ov = ensureModal();
     const sh = ov.querySelector('#mxTbShell');
@@ -22720,8 +22877,8 @@ html[data-theme="dark"] .mx47-st-term {
           <div class="mx-tb-card">
             <h3>🧭 ${tr('Core Leadership & Driver','القيادة والنقل الأساسي')}</h3>
             <div class="mx-tb-grid2">
-              <div class="mx-tb-fld"><label>${tr('Primary Team Leader','قائد الفريق الأساسي')}</label><select class="mx-tb-sel" id="tbPrimLead">${empOptionsHtml(draft.primaryLeader)}</select></div>
-              <div class="mx-tb-fld"><label>${tr('Assigned Driver','السائق المعيّن')}</label><select class="mx-tb-sel" id="tbDriver">${empOptionsHtml(draft.driver)}</select></div>
+              <div class="mx-tb-fld"><label>${tr('Primary Team Leader','قائد الفريق الأساسي')}</label>${pickerBtnHtml('prim', draft.primaryLeader, tr('Search leader by name, #ID, title...','ابحث عن القائد بالاسم أو الرقم أو الوظيفة...'))}</div>
+              <div class="mx-tb-fld"><label>${tr('Assigned Driver','السائق المعيّن')}</label>${pickerBtnHtml('driver', draft.driver, tr('Search driver by name, #ID, title...','ابحث عن السائق بالاسم أو الرقم أو الوظيفة...'))}</div>
             </div>
           </div>
 
@@ -22734,13 +22891,12 @@ html[data-theme="dark"] .mx47-st-term {
               <div class="mx-tb-grp">
                 <div class="mx-tb-grid2">
                   <div class="mx-tb-fld"><label>${tr('Group Name','اسم المجموعة')}</label><input class="mx-tb-inp" data-tb-gname="${gi}" value="${esc(g.name)}"></div>
-                  <div class="mx-tb-fld"><label>${tr('Sub-Group Leader','قائد المجموعة')}</label><select class="mx-tb-sel" data-tb-glead="${gi}">${empOptionsHtml(g.leader)}</select></div>
+                  <div class="mx-tb-fld"><label>${tr('Sub-Group Leader','قائد المجموعة')}</label>${pickerBtnHtml('glead:' + gi, g.leader, tr('Search group leader...','ابحث عن قائد المجموعة...'))}</div>
                   <div class="mx-tb-fld"><label>${tr('Reports To (Auto)','التبعية التنظيمية (تلقائي)')}</label><input class="mx-tb-inp" value="${esc(primEmp ? empLabel(primEmp) : tr('Select Primary Leader first','اختر القائد الأساسي أولًا'))}" readonly></div>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
                   <select class="mx-tb-sel" data-tb-mrole="${gi}" style="height:32px">${draft.roles.filter(r => r.name !== 'Driver').map(r => `<option value="${esc(r.name)}">${esc(r.name)}</option>`).join('')}</select>
-                  <select class="mx-tb-sel" data-tb-memp="${gi}" style="height:32px;flex:1;min-width:180px">${empOptionsHtml('')}</select>
-                  <button type="button" class="mx-tb-btn ok" data-tb-madd="${gi}">+ ${tr('Add Member','إضافة عضو')}</button>
+                  <button type="button" class="mx-tb-btn ok" data-tb-madd="${gi}">+ ${tr('Search & Add Member','بحث وإضافة عضو')}</button>
                   ${draft.groups.length > 1 ? `<button type="button" class="mx-tb-btn bad" data-tb-gdel="${gi}">${tr('Remove Group','حذف المجموعة')}</button>` : ''}
                 </div>
                 <div>
@@ -22836,15 +22992,39 @@ html[data-theme="dark"] .mx47-st-term {
     sh.querySelectorAll('[data-tb-gname]').forEach(inp => inp.onchange = () => { draft.groups[Number(inp.dataset.tbGname)].name = inp.value; dirty = true; renderModal(); });
     sh.querySelectorAll('[data-tb-glead]').forEach(sel => sel.onchange = () => { draft.groups[Number(sel.dataset.tbGlead)].leader = sel.value; dirty = true; renderModal(); });
     sh.querySelectorAll('[data-tb-gdel]').forEach(b => b.onclick = () => { draft.groups.splice(Number(b.dataset.tbGdel), 1); dirty = true; renderModal(); });
-    sh.querySelectorAll('[data-tb-madd]').forEach(b => b.onclick = () => {
+    sh.querySelectorAll('[data-tb-pick]').forEach(btn => {
+      btn.onclick = (ev) => {
+        ev.stopPropagation();
+        const key = btn.getAttribute('data-tb-pick');
+        openEmpSearchPopover(btn, (val) => {
+          if (key === 'prim') draft.primaryLeader = val;
+          else if (key === 'driver') draft.driver = val;
+          else if (key.startsWith('glead:')) draft.groups[Number(key.split(':')[1])].leader = val;
+          dirty = true;
+          renderModal();
+        });
+      };
+    });
+    sh.querySelectorAll('[data-tb-pick-clr]').forEach(btn => {
+      btn.onclick = (ev) => {
+        ev.stopPropagation();
+        const key = btn.getAttribute('data-tb-pick-clr');
+        if (key === 'prim') draft.primaryLeader = '';
+        else if (key === 'driver') draft.driver = '';
+        else if (key.startsWith('glead:')) draft.groups[Number(key.split(':')[1])].leader = '';
+        dirty = true;
+        renderModal();
+      };
+    });
+    sh.querySelectorAll('[data-tb-madd]').forEach(b => b.onclick = (ev) => {
+      ev.stopPropagation();
       const gi = Number(b.dataset.tbMadd);
       const roleSel = sh.querySelector(`[data-tb-mrole="${gi}"]`);
-      const empSel = sh.querySelector(`[data-tb-memp="${gi}"]`);
-      const empId = empSel ? empSel.value : '';
-      if (!empId) { toast(tr('Select an employee first.','اختر موظفًا أولًا.'), 'warn'); return; }
-      if (analysis.seen.has(empId)) { toast(tr('This employee is already assigned in this team.','هذا الموظف مضاف بالفعل في هذا الفريق.'), 'warn'); return; }
-      draft.groups[gi].members.push({ empId, role: roleSel ? roleSel.value : 'Helper' });
-      dirty = true; renderModal();
+      openEmpSearchPopover(b, (empId) => {
+        if (analysis.seen.has(empId)) { toast(tr('This employee is already assigned in this team.','هذا الموظف مضاف بالفعل في هذا الفريق.'), 'warn'); return; }
+        draft.groups[gi].members.push({ empId, role: roleSel ? roleSel.value : 'Helper' });
+        dirty = true; renderModal();
+      });
     });
     sh.querySelectorAll('[data-tb-mdel]').forEach(b => b.onclick = () => {
       const [gi, mi] = b.dataset.tbMdel.split(':').map(Number);
@@ -22858,6 +23038,7 @@ html[data-theme="dark"] .mx47-st-term {
     };
 
     const closeSafe = () => {
+      closeEmpPop();
       if (dirty && !confirm(tr('Discard unsaved team changes?','هل تريد تجاهل التغييرات غير المحفوظة؟'))) return;
       ov.classList.remove('open');
     };

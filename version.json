@@ -1,5 +1,5 @@
 {
-  "version": "4.92",
-  "build": "v4.92",
-  "notes": "Fixed collapsed dashed dropzone inside Excel Hub modal (.mx-xl-drop label missing display:block; width:100%; box-sizing:border-box)"
+  "version": "4.94",
+  "build": "v4.94",
+  "notes": "Task Team Assignment: replaced plain <select> dropdowns with instant searchable employee picker (name, #ID, job title, dept, phone, civil ID) + Available-only filter toggle"
 }
