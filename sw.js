@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maxhrm-shell-v5.01';
+const CACHE_NAME = 'maxhrm-shell-v5.02';
 const SHELL_ASSETS = ['./', './manifest.webmanifest', './hxm-icon.svg', './config.js', './hxm-bridge.jpg', './xlsx.full.min.js', './acc-template.xlsx',
   './manpower-leaves.xlsx',
   './timesheet.xlsx',
