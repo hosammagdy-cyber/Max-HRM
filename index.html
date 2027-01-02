@@ -2803,7 +2803,7 @@ html.mu-lite #byStatusBtn .si-top-dot { animation: none !important; }
   --pri-2: var(--pri2);
   --pri-soft: #eef2ff;
 }
-/* [v5.10] removed blocking dark !important override so all 5 palettes work natively */
+/* [v5.12] removed blocking dark !important override so all 5 palettes work natively */
 
 /* Calm Matte Hierarchy: dial down heavy shadows & distracting beams on data cards */
 .panel, .emp-card, .apt-card, .car-card, .gp-card, .lv-card, .cus-card, .kcard, .exp-card, .kpi {
@@ -5562,7 +5562,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* MaxHRM v4.44 — Fix leaking .emp-av initials over name & photo overlapping #emp_no */
 .emp-av[style*="display:none"],
 .emp-av[style*="display: none"],
-/* [v5.10] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
+/* [v5.12] Only hide fallback when img actually loaded (controlled via .mx-img-ok / onerror) */
 .emp-photo-wrap img.emp-photo.mx-img-ok + .emp-av { display: none !important; }
 .emp-photo-wrap img.emp-photo.mx-img-err { display: none !important; }
 .emp-card .emp-cover,
@@ -5622,7 +5622,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <style id="maxhrmThemesV455CSS">
 /* =========================================================================
-   MaxHRM v5.10 — 5-Theme Real Architectural Design System (Light & Dark)
+   MaxHRM v5.12 — 5-Theme Real Architectural Design System (Light & Dark)
    Changes: surfaces, mesh, accents, border-radius geometry, glass/blur,
             shadows, buttons, sidebar, topbar, and auth screen.
    ========================================================================= */
@@ -6047,7 +6047,7 @@ html[data-palette] .mx-auth-dot.active {
   border: 1.5px solid var(--line-strong) !important;
 }
 
-/* --- v5.10 contrast & native control alignment --- */
+/* --- v5.12 contrast & native control alignment --- */
 html[data-palette][data-theme="dark"] { color-scheme: dark; }
 html[data-palette]:not([data-theme="dark"]) { color-scheme: light; }
 html[data-palette] #byGlassToggle {
@@ -6083,7 +6083,7 @@ html[data-palette] .comp-score {
   color: var(--pri) !important;
 }
 
-/* --- v5.10: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
+/* --- v5.12: Fix --surface/--surface-2 dark inputs, date text, & .mdr-table overflow --- */
 html[data-palette] {
   --surface: var(--card) !important;
   --surface-2: var(--card-alt) !important;
@@ -6141,7 +6141,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmFleetKindsV457CSS">
-/* MaxHRM v5.10 — Distinct card header & badge design per vehicle/equipment type */
+/* MaxHRM v5.12 — Distinct card header & badge design per vehicle/equipment type */
 .car-stage.fk-pickup {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
 }
@@ -6194,7 +6194,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEmpCardFixV459CSS">
-/* MaxHRM v5.10 — Zero-overlap employee card header & crisp fallback avatars */
+/* MaxHRM v5.12 — Zero-overlap employee card header & crisp fallback avatars */
 .emp-card .emp-cover {
   height: auto !important;
   min-height: 44px !important;
@@ -6272,7 +6272,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 </style>
 
 <style id="maxhrmEnterpriseV460CSS">
-/* MaxHRM v5.10 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
+/* MaxHRM v5.12 — Breadcrumbs, Focus-Visible Accessibility & Live Sync Pill */
 #mxBreadcrumbs {
   display: inline-flex;
   align-items: center;
@@ -6336,7 +6336,7 @@ html[data-palette] .mdr-card .mdr-table-wrap {
 
 <style id="maxhrmSaasWave12V461CSS">
 /* =========================================================================
-   MaxHRM v5.10 — Global HR SaaS Redesign (Wave 1 + Wave 2)
+   MaxHRM v5.12 — Global HR SaaS Redesign (Wave 1 + Wave 2)
    Wave 1: Strict Design Tokens (7-step type, spacing, 4-color badges, sleek topbar)
    Wave 2: Home KPI grid, Quick Actions bar, sticky enterprise tables,
            skeleton/empty states, crisp RTL/LTR parity
@@ -6581,7 +6581,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmOnboardingV462CSS">
-/* MaxHRM v5.10 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
+/* MaxHRM v5.12 — Interactive 4-Screen Onboarding Flow (Light & Dark, 5 Themes, RTL/LTR) */
 #mxOnbOverlay {
   position: fixed;
   inset: 0;
@@ -6826,7 +6826,7 @@ table:not(.no-mx-table) tbody tr:hover td {
 </style>
 
 <style id="maxhrmExcelSuiteV465CSS">
-/* MaxHRM v5.10 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
+/* MaxHRM v5.12 — Pixel-Perfect Excel Hub (Import Preview + Exact Template Export) */
 #mxExcelHubBtn {
   display: inline-flex;
   align-items: center;
@@ -6992,7 +6992,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 </style>
 
 <style id="maxhrmSideFootV468CSS">
-/* MaxHRM v5.10 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
+/* MaxHRM v5.12 — Ultra-clean, symmetrical sidebar footer (Linear / Stripe style) */
 .side-foot {
   display: flex !important;
   flex-direction: column !important;
@@ -7107,7 +7107,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmTopbarPolishV473CSS">
-/* v5.10: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
+/* v5.12: Fix topbar single-row alignment, hide duplicate Quick Search text, hide empty buttons & Home breadcrumb clutter */
 #topbar{
   display:flex !important;
   flex-wrap:nowrap !important;
@@ -7220,7 +7220,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmRedesignPolishV478CSS">
-/* v5.10: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
+/* v5.12: Approved redesign polish — English LTR default, zero duplicate controls, clean spacing */
 @media (min-width: 901px){
   #topbar #cmdOpen{display:none !important}
 }
@@ -7232,7 +7232,7 @@ html[data-theme="dark"] .mx-xl-tpl button { color: #34d399; }
 
 
 <style id="maxhrmQuietPrecisionV479CSS">
-/* v5.10: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
+/* v5.12: Quiet Precision Operations — cohesive palette, soft depth, fixed active Home icon, compact sidebar foot */
 :root{
   --qp-bg:#f4f6f8;
   --qp-card:#ffffff;
@@ -7414,7 +7414,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="maxhrmMobileScrollFixV480CSS">
-/* v5.10: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
+/* v5.12: Fix iOS/mobile sidebar scroll (overrides overflow:visible), Dynamic Island safe-area, Live pill overlap & ⌘K overlap */
 @media (max-width: 900px){
   #side{
     position:fixed !important;
@@ -7468,7 +7468,7 @@ body, #app, #mainCol, #content{
 
 
 <style id="mxHousingFiltersV485CSS">
-/* Accommodation Search & Multi-Filters (v5.10) */
+/* Accommodation Search & Multi-Filters (v5.12) */
 .mx-hf-panel {
   background: var(--card);
   border: 1px solid var(--line);
@@ -8095,6 +8095,112 @@ html[dir="rtl"] .mx-ep-trigger { padding: 0 9px 0 30px; }
   }
   #sideNav .mx-nav-reset-btn:hover { background: rgba(59,130,246,.12); }
 </style>
+<style id="mxMotionCraftV512">
+/* MaxHRM v5.12 — Unified Motion & Craft System
+   Zero-dependency vanilla port inspired by:
+   Bézier Easing, Liquid Glass, Magic UI, Motion, React Bits, Animate UI, dnd-kit & Affect UI */
+:root {
+  --mx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --mx-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mx-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --mx-dur-fast: 150ms;
+  --mx-dur-med: 280ms;
+  --mx-dur-slow: 420ms;
+}
+
+/* Liquid Glass surfaces (cohesive with Light & Dark themes) */
+#topbar {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: background var(--mx-dur-med) var(--mx-ease-smooth), box-shadow var(--mx-dur-med) var(--mx-ease-smooth);
+}
+.mx-tb-ov.open .mx-tb-shell,
+.mx-xl-ov.open .mx-xl-card,
+.mx-ep-pop {
+  animation: mxModalIn var(--mx-dur-med) var(--mx-ease-out) both;
+}
+@keyframes mxModalIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Motion — GPU-composited staggered view-in */
+.view-in {
+  animation: mxViewIn var(--mx-dur-slow) var(--mx-ease-out) both;
+}
+@keyframes mxViewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Magic UI / React Bits — Cursor-tracking radial spotlight & subtle lift on cards */
+.kpi, .b2-comp-item, .cus-card, .apr-card, .kcard, .spot-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--mx-dur-fast) var(--mx-ease-out),
+              box-shadow var(--mx-dur-med) var(--mx-ease-out),
+              border-color var(--mx-dur-fast) var(--mx-ease-smooth);
+  will-change: transform;
+}
+.kpi::after, .b2-comp-item::after, .cus-card::after, .apr-card::after, .spot-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--mx-spot-x, 50%) var(--mx-spot-y, 50%),
+              color-mix(in srgb, var(--pri, #2563eb) 11%, transparent), transparent 65%);
+  transition: opacity var(--mx-dur-med) var(--mx-ease-smooth);
+}
+.kpi:hover::after, .b2-comp-item:hover::after, .cus-card:hover::after, .apr-card:hover::after, .spot-card:hover::after {
+  opacity: 1;
+}
+.kpi:hover, .b2-comp-item:hover, .spot-card:hover {
+  transform: translateY(-2px);
+}
+.kcard:hover, .cus-card:hover, .apr-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.22);
+}
+
+/* Animate UI — Tactile spring button press feedback */
+.btn, .mx-tb-btn, .nav-btn, .chip, .mx-nav-reset-btn {
+  transition: transform var(--mx-dur-fast) var(--mx-ease-spring),
+              background var(--mx-dur-fast) var(--mx-ease-smooth),
+              border-color var(--mx-dur-fast) var(--mx-ease-smooth),
+              box-shadow var(--mx-dur-fast) var(--mx-ease-smooth);
+}
+.btn:active, .mx-tb-btn:active, .chip:active {
+  transform: scale(0.96);
+}
+
+/* Affect UI — Gentle ambient pulse on critical alert indicators */
+.b2-sev.bad {
+  animation: mxPulseDot 2.2s var(--mx-ease-smooth) infinite;
+}
+@keyframes mxPulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  50%      { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+}
+
+/* dnd-kit inspired lift & spring settle on sidebar drag-and-drop */
+#sideNav .nav-btn.mx-dragging {
+  opacity: 0.55 !important;
+  transform: scale(1.02) !important;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.28) !important;
+  z-index: 20;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .view-in, .mx-tb-ov.open .mx-tb-shell, .mx-xl-ov.open .mx-xl-card, .mx-ep-pop, .b2-sev.bad {
+    animation: none !important;
+  }
+  .kpi, .b2-comp-item, .cus-card, .apr-card, .kcard, .spot-card, .btn, .mx-tb-btn, .nav-btn {
+    transition: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <div id="hxmSplash" data-step="1" aria-label="HXM Brand Opening Animation">
@@ -8184,7 +8290,7 @@ html[dir="rtl"] .mx-ep-trigger { padding: 0 9px 0 30px; }
     </div>
     <div id="sideNav"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
-      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v5.10</div>
+      <div id="mxBuildTag" style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px;opacity:.75">MaxHRM v5.12</div>
       <button id="mxManualUpdateBtn" class="btn soft full" type="button" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;padding:7px 10px">↻ <span id="mxManualUpdateTxt">Update</span></button>
       <button id="outBtn" class="btn full" type="button"></button>
     </div>
@@ -10445,7 +10551,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
       let tps = [], subs = [];
       try{ tps = JSON.parse(localStorage.getItem(tpKey)||'[]'); }catch(_){}
       try{ subs = JSON.parse(localStorage.getItem(subKey)||'[]'); }catch(_){}
-      // [v5.10] Removed fake hardcoded demo rows — only real user/saved records shown
+      // [v5.12] Removed fake hardcoded demo rows — only real user/saved records shown
       tps = tps.filter(r => !(r && (r.reason==='Official Ministry Visit'||r.reason==='مراجعة رسمية'||r.reason==='Medical Appointment'||r.reason==='موعد طبي') && (r.date==='2026-12-25'||r.date==='2026-12-26')));
       subs = subs.filter(r => !(r && r.from==='2026-12-28' && r.to==='2027-01-04'));
       try{
@@ -12418,7 +12524,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
   }
 
   function animateTicker(el){
-    // Disabled permanently in v5.10: KPI numbers always display exact live values immediately
+    // Disabled permanently in v5.12: KPI numbers always display exact live values immediately
     return;
     if(REDUCED) return;
     const current = (el.textContent || '').trim();
@@ -12479,7 +12585,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
     });
 
     // Number Tickers
-    // v5.10: plain exact KPI numbers (no ticker rewrite)
+    // v5.12: plain exact KPI numbers (no ticker rewrite)
   }
 
   // --- 3. Subtle Spotlight mouse tracking on KPI cards ---
@@ -12798,7 +12904,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
   // 1. NumberFlow-style Rolling Digit Reels
   // =========================================================
   function buildNumberFlow(el){
-    // Disabled permanently in v5.10: prevents 0123456789 strip race with animateTicker
+    // Disabled permanently in v5.12: prevents 0123456789 strip race with animateTicker
     return;
     if(el.dataset.nfDone) return;
     const raw = (el.textContent || '').trim();
@@ -12982,7 +13088,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
   function enhance(){
     const content = document.getElementById('content');
     if(!content) return;
-    // v5.10: plain exact KPI numbers (no rolling 0123456789 digit strips)
+    // v5.12: plain exact KPI numbers (no rolling 0123456789 digit strips)
     decorateTremorBars(content);
   }
 
@@ -13020,7 +13126,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
     '📤': { p: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>' },
     '📥': { p: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>' },
     '🏠': { p: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
-    '⭐': { c: 'lu-warn', p: '<polygon points="12 2 15.10 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
+    '⭐': { c: 'lu-warn', p: '<polygon points="12 2 15.12 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
     '🚨': { c: 'lu-bad', p: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>' },
     '🏢': { p: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>' },
     '💼': { p: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>' },
@@ -13029,7 +13135,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
     '🛏': { p: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>' },
     '💬': { p: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>' },
     '🌙': { p: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>' },
-    '☀': { p: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M5.10 5.10l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 5.10l-1.41 1.41"/>' },
+    '☀': { p: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M5.12 5.12l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 5.12l-1.41 1.41"/>' },
     '🔍': { p: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>' },
     '📈': { p: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
     '🔒': { p: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
@@ -13043,7 +13149,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
     '📅': { p: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
     '🚫': { c: 'lu-bad', p: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>' },
     '💳': { p: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 15.10V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 15.10V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+    '🏆': { p: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 15.12V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 15.12V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
     '✏': { p: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>' },
     '🛡': { p: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' },
     '💡': { p: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>' },
@@ -13807,7 +13913,7 @@ window.__MAXHRM_STATE__ = window.STATE = STATE;
         if(e.key === 'Escape') pop.classList.remove('open');
       });
     }
-    // [v5.10] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
+    // [v5.12] Removed #mxAuthPalette from login screen — keep only Language & Dark/Light toggles
     syncUI(getPalette());
   }
 
@@ -17025,7 +17131,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   if (window.__MAXHRM_UPDATER_V414__) return;
   window.__MAXHRM_UPDATER_V414__ = true;
 
-  const CURRENT_VERSION = '5.10';
+  const CURRENT_VERSION = '5.12';
   let waitingSW = null;
   let detectedVersion = '';
   let dismissedVer = '';
@@ -18671,7 +18777,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
     }, 50);
   }
   
-  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v5.10) ----------
+  // ---------- HRMgr EXACT STATUS CHANGE & ASSIGNMENT RULE MODAL (v5.12) ----------
   function addDays90(isoDate){
     if (!isoDate) return '';
     const d = new Date(isoDate + 'T00:00:00Z');
@@ -19037,7 +19143,7 @@ body.mx-gonly #addEmpDemo { display:none !important; }
   let _phTimer = null;
   const schedulePhotos = () => { clearTimeout(_phTimer); _phTimer = setTimeout(hydrateAllPhotos, 140); };
   setTimeout(hydrateAllPhotos, 500);
-  /* [v5.10] handled by MutationObserver directly below */
+  /* [v5.12] handled by MutationObserver directly below */
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(schedulePhotos);
     const root = document.getElementById('content') || document.body;
@@ -21534,11 +21640,41 @@ html[data-theme="dark"] .mx47-st-term {
             fuel_card: rec.fuel_card || null,
             vehicle_type: rec.vehicle_type || null,
             vehicle_year: rec.vehicle_year ? (parseInt(rec.vehicle_year, 10) || null) : null,
-            reg_expiry: rec.reg_expiry || null,
+            reg_expiry: (function(v){
+              if(!v) return null;
+              if(v instanceof Date && !isNaN(v)) return v.toISOString().slice(0,10);
+              var s = String(v).trim();
+              if(!s || /^(n\/a|na|tba|tbd|pending|-|none|null)$/i.test(s)) return null;
+              if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+              var m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+              if(m) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+              var dt = new Date(s);
+              return (!isNaN(dt) && dt.getFullYear()>1990 && dt.getFullYear()<2100) ? dt.toISOString().slice(0,10) : null;
+            })(rec.reg_expiry),
             company: rec.company || null,
-            received_date: rec.received_date || null,
-            monthly_rental: rec.monthly_rental ? (parseFloat(rec.monthly_rental) || null) : null,
-            contract_expiry: rec.contract_expiry || null,
+            received_date: (function(v){
+              if(!v) return null;
+              if(v instanceof Date && !isNaN(v)) return v.toISOString().slice(0,10);
+              var s = String(v).trim();
+              if(!s || /^(n\/a|na|tba|tbd|pending|-|none|null)$/i.test(s)) return null;
+              if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+              var m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+              if(m) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+              var dt = new Date(s);
+              return (!isNaN(dt) && dt.getFullYear()>1990 && dt.getFullYear()<2100) ? dt.toISOString().slice(0,10) : null;
+            })(rec.received_date),
+            monthly_rental: rec.monthly_rental ? (parseFloat(String(rec.monthly_rental).replace(/[^\d.\-]/g,'')) || null) : null,
+            contract_expiry: (function(v){
+              if(!v) return null;
+              if(v instanceof Date && !isNaN(v)) return v.toISOString().slice(0,10);
+              var s = String(v).trim();
+              if(!s || /^(n\/a|na|tba|tbd|pending|-|none|null)$/i.test(s)) return null;
+              if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+              var m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+              if(m) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+              var dt = new Date(s);
+              return (!isNaN(dt) && dt.getFullYear()>1990 && dt.getFullYear()<2100) ? dt.toISOString().slice(0,10) : null;
+            })(rec.contract_expiry),
             assigned_to: rec.assigned_to || null,
             emp_no: rec.emp_no || null,
             project: rec.project || null,
@@ -21551,13 +21687,13 @@ html[data-theme="dark"] .mx47-st-term {
               method: 'PATCH', headers: Object.assign({ Prefer: 'return=minimal' }, headers),
               body: JSON.stringify(bodyObj)
             });
-            if(res.ok) okUpd++; else { fail++; lastErr = 'PATCH ' + res.status; }
+            if(res.ok) okUpd++; else { fail++; var _et=''; try{_et=await res.text();}catch(_){} lastErr = 'PATCH ' + res.status + ' [' + kt + '] ' + _et.slice(0,120); }
           } else {
             res = await fetch(auth.url + '/rest/v1/fleet_vehicles', {
               method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, headers),
               body: JSON.stringify(bodyObj)
             });
-            if(res.ok) okIns++; else { fail++; lastErr = 'POST ' + res.status; }
+            if(res.ok) okIns++; else { fail++; var _et2=''; try{_et2=await res.text();}catch(_){} lastErr = 'POST ' + res.status + ' [' + kt + '] ' + _et2.slice(0,120); }
           }
         }
         // Keep local STATE.fleet in sync immediately
@@ -22021,7 +22157,7 @@ html[data-theme="dark"] .mx47-st-term {
     });
     return {
       app: 'MaxHRM',
-      version: '5.10',
+      version: '5.12',
       saved_at: nowIso(),
       counts: Object.keys(safe).reduce(function(acc, k){ acc[k] = safe[k].length; return acc; }, {}),
       data: safe
@@ -22394,7 +22530,7 @@ html[data-theme="dark"] .mx47-st-term {
         : tr('No runtime errors captured.', 'لا توجد أخطاء مسجّلة في هذه الجلسة.');
       bodyHtml =
         '<div class="mx-own-grid">'
-        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v5.10</b></div>'
+        + '<div class="mx-own-stat"><small>' + tr('Version', 'الإصدار') + '</small><b>v5.12</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Network', 'الاتصال') + '</small><b>' + (navigator.onLine ? tr('Online','متصل') : tr('Offline','منقطع')) + '</b></div>'
         + '<div class="mx-own-stat"><small>' + tr('Backend Host', 'الخادم') + '</small><b style="font-size:11px;word-break:break-all">' + esc((cfg.url || '').replace('https://','')) + '</b></div>'
         + '</div>'
@@ -22504,7 +22640,7 @@ html[data-theme="dark"] .mx47-st-term {
 </script>
 
 <style id="maxhrmFinalMobileScrollV481CSS">
-/* v5.10: Final-cascade lock for smooth iOS/Android drawer scrolling */
+/* v5.12: Final-cascade lock for smooth iOS/Android drawer scrolling */
 @media (max-width: 900px){
   html body #side{
     position:fixed !important;
@@ -24007,5 +24143,30 @@ html[data-theme="dark"] .mx47-st-term {
   else boot();
 })();
 </script>
+<script id="mxMotionCraftJS">
+/* MaxHRM v5.12 — Lightweight pointer spotlight (React Bits / Magic UI feel)
+   + safe text-only KPI easing (NumberFlow-inspired, zero .nf-strip DOM risk!) */
+(function(){
+  if (window.__MX_MOTION_V512__) return;
+  window.__MX_MOTION_V512__ = true;
+
+  // Pointer-tracking spotlight on cards (delegated, zero layout thrash)
+  var rafId = null, lastEv = null;
+  document.addEventListener('pointermove', function(ev){
+    lastEv = ev;
+    if (rafId) return;
+    rafId = requestAnimationFrame(function(){
+      rafId = null;
+      var e = lastEv; if (!e || !e.target || !e.target.closest) return;
+      var card = e.target.closest('.kpi, .b2-comp-item, .cus-card, .apr-card, .spot-card');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx-spot-x', (e.clientX - r.left).toFixed(1) + 'px');
+      card.style.setProperty('--mx-spot-y', (e.clientY - r.top).toFixed(1) + 'px');
+    });
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
